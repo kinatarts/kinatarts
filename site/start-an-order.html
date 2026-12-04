@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commission a VTuber Model or Mascot · Kinatarts</title>
+<meta name="description" content="Order a Live2D VTuber model, mascot, anime illustration or GTA 6 YCH from Kinatarts. Send your brief, get your total confirmed, then pay by PayPal, card or Ko-fi.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Commission a VTuber Model or Mascot · Kinatarts">
+<meta property="og:description" content="Send your brief, get your total confirmed, pay, and watch your character come to life.">
+<meta property="og:image" content="/works/share-card.jpg">
+<link rel="icon" href="works/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="works/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&amp;family=Zen+Maru+Gothic:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="skyroom.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="frame topbar-in">
+    <a href="/" class="wordmark">Kinatarts</a>
+    <nav class="menu" aria-label="Main">
+      <a href="/gallery">Gallery</a>
+      <a href="/commission-prices">Prices</a>
+      <a href="/commission-terms">Terms</a>
+      <a href="/faq">FAQ</a>
+      <a href="/the-skyroom">The Skyroom</a>
+    </nav>
+    <a href="/start-an-order" class="pill pill-coral">Start an order</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="sky page-sky">
+  <div aria-hidden="true" class="puff" style="top:28px;width:200px;height:54px;opacity:.9;animation-duration:54s"></div>
+  <div aria-hidden="true" class="puff" style="top:130px;width:260px;height:66px;opacity:.75;animation-duration:80s;animation-delay:-38s"></div>
+  <div class="frame">
+    <p class="slot-tag" data-slots style="margin-bottom:16px">Commissions: [OPEN / CLOSED · X slots left]</p>
+    <h1>Start an order</h1>
+    <p class="lede">Tell me about your character. I'll read your brief, confirm the total and your slot, and only then ask you to pay.</p>
+  </div>
+</section>
+
+<section class="frame band">
+  <ol class="steps">
+    <li><h3>Choose</h3><p>Pick a service and package on <a href="/commission-prices">Prices</a>.</p></li>
+    <li><h3>Send your brief</h3><p>Fill in the form below with your character and references.</p></li>
+    <li><h3>Pay</h3><p>I confirm the total and slot, then you pay 100% by PayPal, card or Ko-fi.</p></li>
+    <li><h3>Sketch, revise, deliver</h3><p>Unlimited sketch revisions, updates along the way, then your files.</p></li>
+  </ol>
+</section>
+
+<section class="frame order-grid" style="padding-bottom:72px">
+  <form class="brief" id="brief" method="post" enctype="multipart/form-data">
+    <h2>Your brief</h2>
+    <p class="small">Fields marked * are needed. Prices are in USD.</p>
+
+    <div class="two">
+      <div class="field"><label for="f-name">Name or nickname *</label><input type="text" id="f-name" name="name" autocomplete="nickname" required></div>
+      <div class="field"><label for="f-email">Email *</label><input type="email" id="f-email" name="email" autocomplete="email" required></div>
+    </div>
+    <div class="field"><label for="f-contact">X or Discord username *</label><input type="text" id="f-contact" name="contact" placeholder="@yourname or yourname on Discord" required></div>
+
+    <div class="two">
+      <div class="field">
+        <label for="f-service">Service *</label>
+        <select id="f-service" name="service" required>
+          <option value="">Choose a service</option>
+          <option value="live2d">Live2D model (art)</option>
+          <option value="live2d-rig">Live2D model (art + rigging)</option>
+          <option value="rigging">Live2D rigging only</option>
+          <option value="mascot">Mascot design</option>
+          <option value="illustration">Anime illustration</option>
+          <option value="ych">GTA 6 YCH</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-package">Size or package *</label>
+        <select id="f-package" name="package" required>
+          <option value="">Choose a service first</option>
+          <option data-for="live2d" data-price="150" value="Bust up art $150">Bust up · $150</option>
+          <option data-for="live2d" data-price="250" value="Half body art $250">Half body · $250</option>
+          <option data-for="live2d" data-price="400" value="Full body art $400">Full body · $400</option>
+          <option data-for="live2d-rig" data-price="315" value="Bust up art $150 + Basic rigging $165">Bust up + basic rig · $150 + $165</option>
+          <option data-for="live2d-rig" data-price="470" value="Half body art $250 + Standard rigging $220">Half body + standard rig · $250 + $220</option>
+          <option data-for="live2d-rig" data-price="700" value="Full body art $400 + Advance rigging $300">Full body + advance rig · $400 + $300</option>
+          <option data-for="rigging" data-price="165" value="Basic rigging (bust up) $165">Basic rigging (bust up) · $165</option>
+          <option data-for="rigging" data-price="220" value="Standard rigging (half body) $220">Standard rigging (half body) · $220</option>
+          <option data-for="rigging" data-price="300" value="Advance rigging (full body) $300">Advance rigging (full body) · $300</option>
+          <option data-for="mascot" data-price="55" value="Front $55">Front · $55</option>
+          <option data-for="mascot" data-price="85" value="Front and back $85">Front and back · $85</option>
+          <option data-for="mascot" data-price="125" value="Front, back and side $125">Front, back and side · $125</option>
+          <option data-for="illustration" data-price="60" value="Headshot $60">Headshot · $60</option>
+          <option data-for="illustration" data-price="70" value="Bust up $70">Bust up · $70</option>
+          <option data-for="illustration" data-price="80" value="Half body $80">Half body · $80</option>
+          <option data-for="illustration" data-price="110" value="Full body $110">Full body · $110</option>
+          <option data-for="ych" data-price="45" value="GTA 6 YCH $45">GTA 6 YCH · $45</option>
+        </select>
+      </div>
+    </div>
+
+    <fieldset class="field" id="addon-box" hidden>
+      <legend>Add-ons</legend>
+      <div class="checks">
+        <label data-addon-for="live2d-rig rigging"><input type="checkbox" name="addons" value="VBridger $300" data-price="300"> VBridger · +$300</label>
+        <label data-addon-for="live2d live2d-rig rigging"><input type="checkbox" name="addons" value="Extra expression $30" data-price="30"> Extra expression · +$30</label>
+        <label data-addon-for="live2d live2d-rig rigging"><input type="checkbox" name="addons" value="Extra mascot/pet $75" data-price="75"> Extra mascot / pet · +$75</label>
+        <label data-addon-for="live2d live2d-rig rigging"><input type="checkbox" name="addons" value="Extra hairstyle $75" data-price="75"> Extra hairstyle · +$75</label>
+        <label data-addon-for="live2d live2d-rig rigging"><input type="checkbox" name="addons" value="Extra outfit $100" data-price="100"> Extra outfit · +$100</label>
+        <label data-addon-for="mascot"><input type="checkbox" name="addons" value="Mascot rigging $100" data-price="100"> Rigging · +$100</label>
+        <label data-addon-for="mascot illustration"><input type="checkbox" name="addons" value="Animation $80" data-price="80"> Animation · $80</label>
+        <label data-addon-for="mascot ych"><input type="checkbox" name="addons" value="Accessories $15" data-price="15"> Accessories (wings, horn…) · $15</label>
+        <label data-addon-for="mascot ych"><input type="checkbox" name="addons" value="Extra expression $10" data-price="10"> Extra expression · $10 each</label>
+        <label data-addon-for="ych"><input type="checkbox" name="addons" value="Tattoo $5" data-price="5"> Tattoo · +$5</label>
+        <label data-addon-for="illustration"><input type="checkbox" name="addons" value="Additional character $60" data-price="60"> Additional character · $60</label>
+        <label data-addon-for="illustration"><input type="checkbox" name="addons" value="Background simple $40" data-price="40"> Background, simple · $40</label>
+        <label data-addon-for="illustration"><input type="checkbox" name="addons" value="Background medium $80" data-price="80"> Background, medium · $80</label>
+        <label data-addon-for="illustration"><input type="checkbox" name="addons" value="Background complex from $130" data-price="130"> Background, complex · from $130</label>
+        <label data-addon-for="live2d live2d-rig rigging mascot"><input type="checkbox" name="addons" value="PSD source files (on request)"> PSD source files · on request</label>
+      </div>
+    </fieldset>
+
+    <div class="field">
+      <label for="f-character">About your character *</label>
+      <p class="hint" id="f-character-hint">Personality, colours, outfit, things you love about them, and anything I should not change.</p>
+      <textarea id="f-character" name="character" aria-describedby="f-character-hint" required></textarea>
+    </div>
+    <div class="field"><label for="f-links">Reference links</label><input type="url" id="f-links" name="reference_link" placeholder="https://"></div>
+    <div class="field"><label for="f-files">Or upload references</label><input type="file" id="f-files" name="reference_files" accept="image/*,.pdf" multiple></div>
+    <div class="field"><label for="f-deadline">Deadline, if you have one</label><input type="date" id="f-deadline" name="deadline"></div>
+
+    <div class="trap" aria-hidden="true"><label for="f-website">Leave this empty</label><input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
+
+    <div class="estimate" aria-live="polite">Rough estimate: <b id="estimate-total">—</b><br><span class="small">Only a guide from the price list. I'll confirm the final total before you pay.</span></div>
+
+    <label class="agree"><input type="checkbox" name="agree_terms" required> I have read the <a href="/commission-terms">Terms</a>, including 100% upfront payment and no refunds.</label>
+    <p class="small" style="margin-top:14px">Your details are only used to reply to your order, and only I read them.</p>
+    <p style="margin:20px 0 0"><button type="submit" class="pill pill-coral">Send my request</button></p>
+    <p class="form-msg" id="form-msg" role="status"></p>
+  </form>
+
+  <aside>
+    <div class="side-card">
+      <h2>How payment works</h2>
+      <p>No payment through this form. After I read your brief, I send you the total and a payment link.</p>
+      <ul>
+        <li>PayPal: credit and debit cards work too, no PayPal account needed. [PayPal link]</li>
+        <li>Ko-fi, if you prefer: [Ko-fi link]</li>
+      </ul>
+      <p>Payment is 100% upfront and non refundable. See <a href="/commission-terms">Terms</a>.</p>
+    </div>
+    <div class="side-card">
+      <h2>Rather chat first?</h2>
+      <p>Message me and we can talk about your idea before you send a brief.</p>
+      <ul>
+        <li>X / Twitter [@handle]</li>
+        <li>Discord [server link]</li>
+      </ul>
+    </div>
+  </aside>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="frame foot-in">
+    <div class="foot-col">
+      <a href="/" class="wordmark">Kinatarts</a>
+      <span>Live2D models, mascots and anime illustration.</span>
+    </div>
+    <div class="foot-col">
+      <strong>PAGES</strong>
+      <a href="/gallery">Gallery</a>
+      <a href="/commission-prices">Prices</a>
+      <a href="/commission-terms">Terms</a>
+      <a href="/faq">FAQ</a>
+    </div>
+    <div class="foot-col">
+      <strong>SAY HELLO</strong>
+      <span>X / Twitter [@handle]</span>
+      <span>Discord [server link]</span>
+      <span>Ko-fi [link]</span>
+    </div>
+    <p class="foot-note">Every piece is hand-drawn by Kinata. No AI.</p>
+  </div>
+</footer>
+<script src="slots.js"></script>
+<script src="skyroom.js"></script>
+</body>
+</html>

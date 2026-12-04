@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinatarts — Live2D models and mascot design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1E2A4A;--sky:#9ED8F5;--paper:#FFFDF7;--coral:#E8604F;--butter:#FFD45C;--blush:#FFE9E4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Zen Maru Gothic',sans-serif}
+a{color:var(--ink)}a:hover{color:var(--coral)}
+.disp{font-family:'Dela Gothic One',sans-serif;font-weight:400}
+.wrap{max-width:1280px;margin:0 auto;padding-left:32px;padding-right:32px}
+.btn{display:inline-block;text-decoration:none;font-weight:700;padding:15px 26px;border-radius:999px;font-size:16px}
+.btn-coral{background:var(--coral);color:#fff}.btn-coral:hover{color:#fff;background:#d4513f}
+.btn-ink{background:var(--ink);color:var(--paper)}.btn-ink:hover{color:var(--paper)}
+.row{display:flex;flex-wrap:wrap}
+.sky{background:var(--sky);position:relative;overflow:hidden;border-bottom:3px solid var(--ink)}
+.cloud{position:absolute;left:0;background:#fff;border-radius:999px;animation:drift linear infinite}
+@keyframes drift{from{transform:translateX(-320px)}to{transform:translateX(110vw)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-16px) rotate(4deg)}}
+@keyframes breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.012)}}
+@keyframes eq{0%,100%{height:5px}50%{height:22px}}
+.bob{position:absolute;object-fit:cover;border-radius:50%;border:3px solid var(--ink);animation:bob 4.5s ease-in-out infinite}
+.playing .bob{animation-duration:1.3s}
+.breathe{animation:breathe 5s ease-in-out infinite;border:3px solid var(--ink);border-radius:28px;overflow:hidden;background:#fff}
+.eq{display:inline-block;width:5px;height:5px;background:var(--coral);border-radius:3px;animation:eq .7s ease-in-out infinite;animation-play-state:paused}
+.playing .eq{animation-play-state:running}
+.radio{display:inline-flex;align-items:center;gap:14px;background:var(--ink);color:var(--paper);border-radius:20px;padding:12px 18px 12px 12px;max-width:100%}
+.radio button{width:48px;height:48px;border-radius:50%;border:none;background:var(--butter);cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none}
+.pick{font-family:inherit;text-align:left;display:flex;align-items:center;gap:12px;padding:8px;border-radius:16px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;min-height:56px;width:100%}
+.pick[aria-pressed="true"]{background:var(--butter)}
+.pick img{width:64px;height:40px;object-fit:cover;border-radius:8px}
+.card{margin:0;background:#fff;border:3px solid var(--ink);border-radius:22px;overflow:hidden}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;transition:transform .35s ease}
+.card:hover img{transform:translateY(-6px) rotate(-1.5deg)}
+.card figcaption{padding:10px 16px;font-weight:700}
+#stage{transition:opacity .25s ease}
+@media (prefers-reduced-motion:reduce){.cloud,.bob,.breathe,.eq{animation:none}.card img,#stage{transition:none}}
+@media (max-width:640px){.wrap{padding-left:18px;padding-right:18px}nav.main{display:none}}
+</style>
+</head>
+<body>
+
+<section class="sky" id="hero">
+  <div aria-hidden="true" class="cloud" style="top:70px;width:200px;height:60px;opacity:.95;animation-duration:48s"></div>
+  <div aria-hidden="true" class="cloud" style="top:210px;width:280px;height:80px;opacity:.8;animation-duration:70s;animation-delay:-30s"></div>
+  <div aria-hidden="true" class="cloud" style="top:460px;width:160px;height:48px;opacity:.9;animation-duration:55s;animation-delay:-12s"></div>
+  <div aria-hidden="true" class="cloud" style="top:560px;width:240px;height:66px;opacity:.75;animation-duration:85s;animation-delay:-50s"></div>
+
+  <header class="wrap row" style="position:relative;padding-top:20px;padding-bottom:20px;align-items:center;justify-content:space-between;gap:16px">
+    <a href="#" class="disp" style="font-size:26px;text-decoration:none">Kinatarts</a>
+    <nav class="main row" style="gap:22px;font-size:15px;font-weight:700">
+      <a href="#" style="text-decoration:none">Portfolio</a><a href="#" style="text-decoration:none">Prices</a><a href="#" style="text-decoration:none">Terms</a><a href="#" style="text-decoration:none">FAQ</a><a href="#" style="text-decoration:none">About</a>
+    </nav>
+    <a href="#" class="btn btn-coral" style="padding:12px 22px;font-size:15px">Start an order</a>
+  </header>
+
+  <div class="wrap row" style="position:relative;padding-top:36px;padding-bottom:64px;gap:40px;align-items:center">
+    <div style="flex:1 1 400px;display:flex;flex-direction:column;gap:22px">
+      <p style="margin:0;font-weight:700;font-size:15px;background:var(--paper);border:2px solid var(--ink);align-self:flex-start;padding:6px 14px;border-radius:999px">Commissions: [OPEN / CLOSED · slots left]</p>
+      <h1 class="disp" style="margin:0;font-size:clamp(38px,5.2vw,70px);line-height:1.06">A little skyroom where characters learn to move.</h1>
+      <p style="margin:0;font-size:18px;line-height:1.7;max-width:470px">I'm Kinata. I draw and rig Live2D models and design mascots, with bright colours, small details, and a song always playing at my desk.</p>
+      <div class="row" style="gap:12px;align-items:center">
+        <a href="#" class="btn btn-ink">Start an order</a>
+        <a href="#live2d" style="font-weight:700;font-size:16px;padding:12px 6px">See Live2D work</a>
+      </div>
+      <div class="radio" style="align-self:flex-start">
+        <button id="play" aria-label="Play music">
+          <svg id="ic-play" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2 L16 9 L4 16 Z" fill="#1E2A4A"/></svg>
+          <svg id="ic-pause" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" style="display:none"><rect x="3" y="2" width="4" height="14" rx="1" fill="#1E2A4A"/><rect x="11" y="2" width="4" height="14" rx="1" fill="#1E2A4A"/></svg>
+        </button>
+        <div style="display:flex;flex-direction:column;gap:2px">
+          <span style="font-size:12px;font-weight:700;color:var(--butter)">SKYROOM RADIO</span>
+          <span id="track" style="font-size:15px;font-weight:700">Press play for a desk song</span>
+        </div>
+        <div aria-hidden="true" style="display:flex;align-items:flex-end;gap:3px;height:24px;margin-left:6px">
+          <span class="eq"></span><span class="eq" style="animation-delay:-.2s"></span><span class="eq" style="animation-delay:-.45s"></span><span class="eq" style="animation-delay:-.1s"></span>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1.1 1 480px;position:relative;padding:24px 0">
+      <div class="breathe"><img src="img/l2d-kina.jpg" alt="Kina, Kinata's own Live2D model sheet" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block"></div>
+      <img class="bob" src="img/crop-sakuno.jpg" alt="Sakuno mascot" style="top:-18px;left:-20px;width:120px;height:120px">
+      <img class="bob" src="img/crop-volty.jpg" alt="Volty mascot" style="bottom:-10px;right:-14px;width:132px;height:132px;animation-delay:-1s">
+      <img class="bob" src="img/crop-yuna.jpg" alt="Yuna mascot" style="bottom:-22px;left:30%;width:96px;height:96px;animation-delay:-2s">
+    </div>
+  </div>
+</section>
+
+<section id="live2d" class="wrap" style="padding-top:72px;padding-bottom:56px">
+  <div class="row" style="justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px">
+    <div>
+      <h2 class="disp" style="margin:0 0 6px;font-size:42px">Live2D models</h2>
+      <p style="margin:0;font-size:16px">Art from <b>$150</b> · rigging from <b>$165</b> · VBridger on request</p>
+    </div>
+    <a href="#" style="font-weight:700;font-size:15px">All Live2D work</a>
+  </div>
+  <div class="row" style="gap:24px">
+    <div style="flex:3 1 520px;border:3px solid var(--ink);border-radius:24px;overflow:hidden;background:#fff;position:relative">
+      <img id="stage" src="img/l2d-kina.jpg" alt="Kina Live2D model sheet" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block">
+      <span style="position:absolute;left:14px;bottom:14px;background:var(--ink);color:var(--paper);font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px">Rigging preview loops here on the live site</span>
+    </div>
+    <div id="picks" style="flex:1 1 220px;display:flex;flex-direction:column;gap:8px" role="group" aria-label="Pick a model"></div>
+  </div>
+</section>
+
+<section style="background:var(--blush);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)">
+  <div class="wrap" style="padding-top:64px;padding-bottom:64px">
+    <div class="row" style="justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:26px">
+      <div>
+        <h2 class="disp" style="margin:0 0 6px;font-size:42px">Mascots</h2>
+        <p style="margin:0;font-size:16px">From <b>$55</b> · commercial use · rig-ready on request</p>
+      </div>
+      <a href="#" style="font-weight:700;font-size:15px">All mascot work</a>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px">
+      <figure class="card"><img src="img/mascot-sakuno.jpg" alt="Sakuno mascot design sheet"><figcaption>Sakuno</figcaption></figure>
+      <figure class="card"><img src="img/mascot-volty.jpg" alt="Volty mascot design sheet"><figcaption>Volty</figcaption></figure>
+      <figure class="card"><img src="img/mascot-yuna.jpg" alt="Yuna mascot design sheet"><figcaption>Yuna</figcaption></figure>
+      <figure class="card"><img src="img/mascot-ryuukaan.jpg" alt="Ryuukaan mascot design sheet"><figcaption>Ryuukaan</figcaption></figure>
+      <figure class="card"><img src="img/mascot-sember.jpg" alt="Sember mascot design sheet"><figcaption>Sember</figcaption></figure>
+      <figure class="card"><img src="img/mascot-hana.jpg" alt="HanaKokka mascot design sheet"><figcaption>HanaKokka</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="wrap row" style="padding-top:64px;padding-bottom:64px;gap:28px;align-items:center">
+  <blockquote style="flex:2 1 480px;margin:0;background:#FFF3C7;border:3px solid var(--ink);border-radius:24px;padding:30px">
+    <p style="margin:0 0 14px;font-size:21px;line-height:1.6">“Seeing my silly vtuber model come to life like this was amazing! She went above and beyond to adapt the model to what I requested.”</p>
+    <cite style="font-style:normal;font-size:14px;font-weight:700">Valdwynn · Oct 2026</cite>
+  </blockquote>
+  <div style="flex:1 1 260px;display:flex;flex-direction:column;gap:14px">
+    <p class="disp" style="margin:0;font-size:28px;line-height:1.2">Got an OC waiting to move?</p>
+    <a href="#" class="btn btn-coral" style="align-self:flex-start">Start an order</a>
+    <p style="margin:0;font-size:14px;line-height:1.6">Pay by PayPal or card on the order page, or through Ko-fi. Also open for anime illustration (from $60) and GTA 6 YCH ($45), see <a href="#">Prices</a>.</p>
+  </div>
+</section>
+
+<footer style="background:var(--ink);color:var(--paper)">
+  <div class="wrap row" style="padding-top:36px;padding-bottom:36px;justify-content:space-between;gap:18px;font-size:15px">
+    <span class="disp" style="font-size:22px">Kinatarts</span>
+    <span class="row" style="gap:20px"><a href="#" style="color:var(--paper)">X / Twitter [@handle]</a><a href="#" style="color:var(--paper)">Discord [server]</a><a href="#" style="color:var(--paper)">Ko-fi</a></span>
+    <span style="color:#C9D3EA">Every piece is hand-drawn by Kinata. No AI.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var models=[['Kina','l2d-kina'],['Kizza','l2d-kizza'],['Velen','l2d-velen'],['Valdwynn','l2d-valdwynn'],['Kaz','l2d-kaz'],['Pixel','l2d-pixel']];
+  var picks=document.getElementById('picks'), stage=document.getElementById('stage');
+  models.forEach(function(m,i){
+    var b=document.createElement('button'); b.className='pick'; b.setAttribute('aria-pressed', i===0?'true':'false');
+    b.innerHTML='<img src="img/'+m[1]+'.jpg" alt=""><span style="font-size:16px;font-weight:700">'+m[0]+'</span>';
+    b.onclick=function(){
+      picks.querySelectorAll('.pick').forEach(function(x){x.setAttribute('aria-pressed','false')});
+      b.setAttribute('aria-pressed','true');
+      stage.style.opacity=0;
+      setTimeout(function(){stage.src='img/'+m[1]+'.jpg';stage.alt=m[0]+' Live2D model sheet';stage.style.opacity=1},200);
+    };
+    picks.appendChild(b);
+  });
+
+  var ac=null, tick=null, hero=document.getElementById('hero'), btn=document.getElementById('play');
+  var N=[523.25,659.25,783.99,880,783.99,659.25,587.33,659.25,523.25,587.33,659.25,783.99,659.25,587.33,523.25,392];
+  function note(f,vol,len){
+    var t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();
+    o.type='triangle';o.frequency.value=f;
+    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+len);
+    o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+len+0.05);
+  }
+  function setUI(on){
+    hero.classList.toggle('playing',on);
+    document.getElementById('ic-play').style.display=on?'none':'block';
+    document.getElementById('ic-pause').style.display=on?'block':'none';
+    btn.setAttribute('aria-label',on?'Pause music':'Play music');
+    document.getElementById('track').textContent=on?'Now playing · desk mix':'Press play for a desk song';
+  }
+  btn.onclick=function(){
+    if(tick){clearInterval(tick);tick=null;setUI(false);return;}
+    var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
+    ac=ac||new AC(); ac.resume();
+    var i=0;
+    tick=setInterval(function(){note(N[i%N.length],0.09,0.9);if(i%4===0)note(N[i%N.length]/4,0.05,1.4);i++;},330);
+    setUI(true);
+  };
+})();
+</script>
+</body>
+</html>

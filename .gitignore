@@ -1,0 +1,11 @@
+# Bahan asli (besar, termasuk video ratusan MB). Simpan cadangannya di Drive.
+bahan/
+
+# Kunci rahasia, jangan pernah masuk repo
+.env
+.env.*
+
+# File sistem
+Thumbs.db
+desktop.ini
+.DS_Store
