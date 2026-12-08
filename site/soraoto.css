@@ -327,3 +327,56 @@ html{overflow-x:clip}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 @media (prefers-reduced-motion:reduce){.opening *,.opening{animation:none!important;transition:none!important}}
+
+/* ---------- music player (tidak pernah autoplay) ---------- */
+.mplayer{display:none;position:relative;flex-direction:column;align-items:center;gap:2px}
+.js .mplayer{display:flex}
+.mp-start,.mp-on{display:flex;align-items:center;gap:8px;min-height:44px;border:2px solid var(--ink);border-radius:999px;font:inherit;font-weight:700;color:var(--ink)}
+.mp-start{padding:8px 16px;background:#E2D6FA;cursor:pointer;font-size:14px}
+.mp-start:hover{transform:translateY(-2px)}
+.mp-start[hidden],.mp-on[hidden]{display:none}
+.mp-on{position:relative;background:#E3F1FB;padding:3px 10px 3px 3px}
+.mp-play{width:38px;height:38px;border-radius:50%;border:none;background:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none}
+.mp-play .i-pause,.mplayer.playing .mp-play .i-play{display:none}
+.mplayer.playing .mp-play .i-pause{display:block}
+.mp-text{display:flex;flex-direction:column;line-height:1.15}
+.mp-text small{font-size:9px;letter-spacing:.08em;color:var(--ink-soft)}
+.mp-text b{font-size:12px}
+.mp-wave{display:flex;align-items:flex-end;gap:2px;height:18px;width:26px}
+.mp-wave i{display:block;width:4px;height:4px;border-radius:3px;background:linear-gradient(#8C7BD6,#7FC3F0);animation:wave 1.1s ease-in-out infinite;animation-play-state:paused}
+.mp-wave i:nth-child(2){animation-delay:-.3s}.mp-wave i:nth-child(3){animation-delay:-.6s}.mp-wave i:nth-child(4){animation-delay:-.15s}.mp-wave i:nth-child(5){animation-delay:-.45s}
+.mp-mute{width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);background:var(--cloud);cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none}
+.mp-mute .i-muted,.mplayer.muted .mp-mute .i-sound{display:none}
+.mplayer.muted .mp-mute .i-muted{display:inline}
+.mp-vol input{width:76px;accent-color:#8C7BD6}
+.mp-spark{position:absolute;top:-6px;font-size:11px;color:#8C7BD6;pointer-events:none;opacity:0;animation:spark 2.4s ease-out infinite;animation-play-state:paused}
+.mplayer.playing:not(.muted) .mp-wave i,.mplayer.playing:not(.muted) .mp-spark{animation-play-state:running}
+.mp-credit{font-size:10px;font-weight:700;color:var(--ink-soft)}
+@keyframes wave{0%,100%{height:4px}50%{height:18px}}
+@keyframes spark{0%{transform:translateY(0) scale(.4);opacity:0}30%{opacity:1}100%{transform:translateY(-24px) scale(1);opacity:0}}
+@media (max-width:600px){.mp-vol{display:none}}
+@media (prefers-reduced-motion:reduce){.mp-spark{display:none}}
+
+/* ---------- estimator (Yet To Come Station) ---------- */
+.estimator{display:flex;flex-direction:column;gap:12px;padding-bottom:18px;border-bottom:3px dashed var(--ink);margin-bottom:6px}
+.estimator[hidden]{display:none}
+.estimator fieldset{border:0;margin:0;padding:0}
+.estimator legend{font-family:var(--dela);font-size:17px;margin-bottom:8px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;cursor:pointer}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:var(--line);border-radius:999px;background:var(--cloud);font-weight:700;font-size:14px}
+.chip input:checked+span{background:var(--butter)}
+.chip input:focus-visible+span{outline:3px solid var(--coral);outline-offset:2px}
+.addon{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:2px dashed var(--ink);font-size:15px}
+.qty{display:flex;align-items:center;gap:8px;flex:none}
+.qty b{min-width:18px;text-align:center}
+.qty button{width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:var(--butter);color:var(--ink);font:inherit;font-size:18px;font-weight:700;cursor:pointer}
+.qty button[data-d="-1"]{background:var(--cloud)}
+.qty button:disabled{opacity:.35;cursor:default}
+.est-ticket[hidden]{display:none}
+.est-ticket ul{list-style:none;margin:4px 0 0;padding:0;font-size:13px;color:#CFE4FF}
+.t-total{font-family:var(--dela);font-size:40px;line-height:1;margin-top:10px!important}
+.t-total small{font-family:'Zen Maru Gothic',sans-serif;font-size:14px}
+.t-note{font-size:12px!important;color:#CFE4FF}
+@media (min-width:901px){.est-ticket{position:sticky;top:16px}}

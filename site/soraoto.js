@@ -88,6 +88,132 @@
     label();
   }
 
+  // ---------- Music player ----------
+  // Tidak pernah menyala sendiri pada kunjungan pertama. Status (nyala, volume, bisu, posisi lagu)
+  // diingat di browser supaya bisa lanjut saat pindah halaman.
+  var player = document.querySelector('[data-player]');
+  if (player) {
+    var KEY = 'soraoto-music';
+    var st = { on: false, vol: 0.6, muted: false, pos: 0 };
+    try { var saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved) for (var k in saved) st[k] = saved[k]; } catch (e) {}
+    var q = function (n) { return player.querySelector('[data-mp="' + n + '"]'); };
+    var startBtn = q('start'), onBox = player.querySelector('.mp-on'), playBtn = q('toggle'), muteBtn = q('mute'), vol = q('vol'), titleEl = q('title');
+    var ac = null, gain = null, buf = null, src = null, startedAt = 0, offset = 0;
+    var save = function () {
+      if (src && ac && buf) st.pos = (offset + ac.currentTime - startedAt) % buf.duration;
+      try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+    };
+    var setGain = function () { if (gain) gain.gain.setTargetAtTime(st.muted ? 0 : st.vol * 0.9, ac.currentTime, 0.05); };
+    var paint = function (playing, label) {
+      startBtn.hidden = true; onBox.hidden = false;
+      player.classList.toggle('playing', playing);
+      player.classList.toggle('muted', st.muted);
+      playBtn.setAttribute('aria-label', playing ? 'Pause music' : 'Play music');
+      muteBtn.setAttribute('aria-label', st.muted ? 'Unmute music' : 'Mute music');
+      muteBtn.setAttribute('aria-pressed', st.muted ? 'true' : 'false');
+      titleEl.textContent = label;
+    };
+    var load = function () {
+      var tryFile = function (url) {
+        return fetch(url).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); })
+          .then(function (ab) { return new Promise(function (ok, no) { ac.decodeAudioData(ab, ok, no); }); });
+      };
+      return tryFile('music/soraoto-mikrokosmos.ogg').catch(function () { return tryFile('music/soraoto-mikrokosmos.mp3'); });
+    };
+    var play = function () {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) { titleEl.textContent = 'Not supported here'; return; }
+      if (!ac) { ac = new AC(); gain = ac.createGain(); gain.connect(ac.destination); setGain(); }
+      st.on = true; save();
+      if (src) { ac.resume(); paint(true, 'Town Theme'); return; }
+      paint(false, 'Loading…');
+      (buf ? Promise.resolve(buf) : load()).then(function (b) {
+        buf = b;
+        if (!st.on) return;
+        src = ac.createBufferSource(); src.buffer = buf; src.loop = true; src.connect(gain);
+        offset = (st.pos || 0) % buf.duration; startedAt = ac.currentTime;
+        src.start(0, offset);
+        ac.resume();
+        // Browser bisa menahan suara sampai pengunjung menekan sesuatu: tampilkan ajakan menekan ▶
+        setTimeout(function () {
+          if (ac.state === 'running') paint(true, 'Town Theme');
+          else paint(false, 'Tap ▶ to keep listening');
+        }, 250);
+      }).catch(function () { paint(false, 'Could not load'); st.on = false; save(); });
+    };
+    var pause = function () { st.on = false; save(); if (ac) ac.suspend(); paint(false, 'Paused'); };
+    vol.value = Math.round(st.vol * 100);
+    startBtn.addEventListener('click', play);
+    playBtn.addEventListener('click', function () { player.classList.contains('playing') ? pause() : play(); });
+    muteBtn.addEventListener('click', function () { st.muted = !st.muted; setGain(); save(); player.classList.toggle('muted', st.muted); muteBtn.setAttribute('aria-pressed', st.muted ? 'true' : 'false'); muteBtn.setAttribute('aria-label', st.muted ? 'Unmute music' : 'Mute music'); });
+    vol.addEventListener('input', function () { st.vol = Number(vol.value) / 100; if (st.vol > 0) st.muted = false; player.classList.toggle('muted', st.muted); setGain(); save(); });
+    window.addEventListener('pagehide', save);
+    // Lanjut dari halaman sebelumnya hanya kalau pengunjung sendiri yang menyalakannya tadi
+    if (st.on) play();
+  }
+
+  // ---------- Estimator harga (Yet To Come Station) ----------
+  var est = document.getElementById('estimator');
+  if (est && typeof priceList !== 'undefined') {
+    var sel = { svc: 0, size: 0, add: {} };
+    var money = function (n) { return '$' + n; };
+    var ticket = document.getElementById('ticket');
+    var out = function (id) { return document.getElementById(id); };
+    var fromUrl = (location.search.match(/[?&]service=(\d+)/) || [])[1];
+    if (fromUrl && priceList[fromUrl]) sel.svc = Number(fromUrl);
+
+    var radios = function (name, items, current, label) {
+      return items.map(function (it, i) {
+        return '<label class="chip"><input type="radio" name="' + name + '" value="' + i + '"' + (i === current ? ' checked' : '') + '><span>' + label(it) + '</span></label>';
+      }).join('');
+    };
+    var draw = function () {
+      var s = priceList[sel.svc];
+      est.querySelector('[data-est="services"]').innerHTML = radios('est-service', priceList, sel.svc, function (p) { return p.name; });
+      est.querySelector('[data-est="sizes"]').innerHTML = radios('est-size', s.sizes, sel.size, function (z) { return z[0] + ' · ' + money(z[1]); });
+      est.querySelector('[data-est="addons"]').innerHTML = s.addons.map(function (a, i) {
+        var n = sel.add[i] || 0;
+        return '<div class="addon"><span>' + a[0] + ' <b>' + (a[2] ? 'from ' : '') + money(a[1]) + '</b></span>' +
+          '<span class="qty"><button type="button" data-i="' + i + '" data-d="-1" aria-label="Less ' + a[0] + '"' + (n === 0 ? ' disabled' : '') + '>−</button>' +
+          '<b aria-live="polite">' + n + '</b>' +
+          '<button type="button" data-i="' + i + '" data-d="1" aria-label="More ' + a[0] + '"' + (n >= a[3] ? ' disabled' : '') + '>+</button></span></div>';
+      }).join('');
+      total();
+    };
+    var total = function () {
+      var s = priceList[sel.svc], z = s.sizes[sel.size], sum = z[1], from = false, lines = [];
+      s.addons.forEach(function (a, i) {
+        var n = sel.add[i] || 0;
+        if (n) { sum += a[1] * n; lines.push((n > 1 ? n + '× ' : '') + a[0] + ' ' + money(a[1] * n)); if (a[2]) from = true; }
+      });
+      var head = s.name + (s.sizes.length > 1 ? ' · ' + z[0] : '') + ' ' + money(z[1]);
+      out('t-summary').textContent = head;
+      out('t-lines').innerHTML = lines.map(function (l) { return '<li>+ ' + l + '</li>'; }).join('');
+      out('t-total').textContent = money(sum);
+      out('t-from').textContent = from ? ' · starting estimate' : '';
+      out('f-ticket').value = head + (lines.length ? ' + ' + lines.join(', ') : '') + ' = ' + money(sum) + (from ? ' (starting estimate)' : '');
+      out('f-total').value = sum;
+      ticket.hidden = false;
+    };
+    est.addEventListener('change', function (e) {
+      if (e.target.name === 'est-service') { sel = { svc: Number(e.target.value), size: 0, add: {} }; draw(); est.querySelector('input[name="est-service"]:checked').focus(); }
+      if (e.target.name === 'est-size') { sel.size = Number(e.target.value); total(); }
+    });
+    est.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-i]');
+      if (!b) return;
+      var i = Number(b.dataset.i), a = priceList[sel.svc].addons[i];
+      sel.add[i] = Math.max(0, Math.min(a[3], (sel.add[i] || 0) + Number(b.dataset.d)));
+      draw();
+      var again = est.querySelector('button[data-i="' + i + '"][data-d="' + b.dataset.d + '"]');
+      (again && !again.disabled ? again : est.querySelector('button[data-i="' + i + '"]:not([disabled])') || est).focus();
+    });
+    est.hidden = false;
+    var fallback = document.getElementById('service-fallback');
+    if (fallback) fallback.remove();
+    draw();
+  }
+
   // Form brief: belum tersambung ke layanan form (Tahap 4)
   var brief = document.getElementById('brief');
   if (brief) {

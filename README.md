@@ -32,6 +32,9 @@ Alamat lama dari Tahap 1 (`/gallery`, `/commission-prices`, `/commission-terms`,
 | `site/works/` | Gambar karya ukuran web (maksimal 1600px), satu subfolder per jenis: `live2d`, `mascot`, `anime`, `couple`, `simple`, `skeb`, `gta6`, `boba`. File `-small` (680px) dipakai di halaman |
 | `site/soraoto.css`, `site/soraoto.js` | Tampilan dan gerak (awan, kelopak, zoom peta, tab, tombol review) |
 | `site/slots.js` | Satu baris status slot komisi |
+| `site/harga.js` | Data harga untuk estimator di Yet To Come Station |
+| `site/opening.js` | Opening beranda (sekali per pengunjung) |
+| `site/music/` | Lagu tema `soraoto-mikrokosmos.ogg` (cadangan `.mp3`), placeholder buatan AI |
 | `bagian-bersama/` | Menu atas (`header.html`, termasuk menu "Town map") dan footer (`footer.html`), sumber untuk semua halaman |
 | `data/reviews.json` | 42 review klien (teks asli, jangan diubah). Sumber kartu review |
 | `rakit.ps1` | Menyalin menu dan footer ke semua halaman |
@@ -63,7 +66,7 @@ Minta ke Claude Code dengan bahasa biasa, misalnya:
 
 Karya baru: taruh di subfolder ASSET yang sesuai, salin ke `bahan/ASSET`, lalu jalankan `powershell -ExecutionPolicy Bypass -File kompres.ps1`. Setelah itu gambar dipasang di halaman room (dengan teks alternatif).
 
-Harga muncul di beberapa tempat: halaman room layanannya, `price-board.html`, kartu "Starting prices" di beranda, dan nanti estimator di Yet To Come Station (Tahap 4). Claude Code harus mengubah semuanya sekaligus. Sumber resmi harga: `bahan/DESKRIPSI & TOS/Price list and TOS.md`.
+Harga muncul di beberapa tempat: halaman room layanannya, `price-board.html`, kartu "Starting prices" di beranda, dan data estimator `site/harga.js`. Claude Code harus mengubah semuanya sekaligus. Sumber resmi harga: `bahan/DESKRIPSI & TOS/Price list and TOS.md`.
 
 Kalau menu atau footer diubah, ubah di `bagian-bersama/` lalu jalankan `powershell -ExecutionPolicy Bypass -File rakit.ps1`.
 
@@ -71,8 +74,13 @@ Kalau review di `data/reviews.json` berubah, jalankan `powershell -ExecutionPoli
 
 ## Yang masih "belum ada"
 - Handle X, link Discord, link Ko-fi, link PayPal (tertulis dalam kurung siku di web)
-- Fitur Tahap 4: opening sekali per pengunjung, music player lagu tema, estimator harga, tombol bayar PayPal/Ko-fi, form review + Google Sheet, video rigging
+- Fitur Tahap 4 yang belum: tombol bayar PayPal/Ko-fi, form review + Google Sheet, video rigging
 - Layanan form untuk brief order (sementara form menampilkan pesan agar klien menghubungi lewat X atau Discord)
 - Video preview rigging versi web (perlu alat kompres video)
 - Hak pakai komersial untuk Live2D model (tertulis `[commercial use terms to be confirmed]`)
 - Logo (sementara wordmark teks "Kinatarts")
+
+## Fitur yang sudah jalan (Tahap 4, putaran 1)
+- **Opening:** muncul sekali per pengunjung di beranda, selalu ada tombol "Skip intro". Untuk melihatnya lagi di laptopmu: buka beranda, tekan F12 → Console, ketik `localStorage.removeItem('soraoto-opening-seen')`, lalu muat ulang halaman.
+- **Music player:** tombol "♫ Play Music" di menu atas semua halaman. Tidak pernah menyala sendiri pada kunjungan pertama. Setelah pengunjung menyalakannya, status (nyala, volume, bisu, posisi lagu) diingat saat pindah halaman. Kalau browser menahan suara, player menampilkan "Tap ▶ to keep listening". Lagu diganti dengan menaruh file baru bernama sama di `site/music/`, lalu hapus tulisan "Music: placeholder theme" di `bagian-bersama/header.html` dan jalankan `rakit.ps1`.
+- **Estimator harga:** di Yet To Come Station. Pilih layanan → ukuran → add-on (− dan +), total langsung muncul di tiket. Add-on "from" ditandai "starting estimate". Ringkasan tiket ikut terkirim bersama form brief (kolom `ticket` dan `estimate_usd`). Harga diambil dari `site/harga.js`.

@@ -21,8 +21,9 @@ Kinata, artist (Live2D, maskot, ilustrasi), bukan programmer. Jelaskan setiap la
 - Gambar: `kompres.ps1` (PowerShell System.Drawing) mengubah `bahan/ASSET` ke JPG maksimal 1600px + `-small` 680px di `site/works/<jenis>/`. Asli tetap di `bahan/` (di-ignore git). `bahan/ASSET` harus sama persis dengan `D:\KINATA\Website\ASSET`; ASSET asli tidak boleh diubah.
 - Review: `data/reviews.json` → `ulasan.ps1` menulis kartu di `spring-day-memory-garden.html` di antara penanda `REVIEW:START/END`. Jumlah dan rata-rata dihitung skrip, tidak ditulis manual. Teks review tidak boleh diubah. Di Tahap 4 sumbernya pindah ke Google Sheet.
 - Skrip `.ps1` harus berisi huruf ASCII saja (PowerShell 5.1 salah membaca simbol seperti ♡ dan ·). Pakai kode HTML (`&#9825;`, `&middot;`) kalau perlu.
+- Opening: `site/opening.js`, hanya di beranda, diingat lewat `localStorage` kunci `soraoto-opening-seen`. Music player dan estimator ada di `site/soraoto.js`; status musik diingat di kunci `soraoto-music`. Lagu diputar lewat Web Audio API (AudioBufferSourceNode, loop) dari `site/music/`, coba `.ogg` dulu lalu `.mp3`.
 - Pratinjau: `pratinjau.ps1` (server PowerShell, http://localhost:8080), atau `.claude/launch.json` nama `pratinjau`. Git terpasang di `C:\Program Files\Git\cmd\git.exe`. Laptop belum punya Python, Node, ffmpeg.
-- Harga ada di halaman room layanannya, `price-board.html`, kartu "Starting prices" di beranda, dan nanti estimator Tahap 4. Ubah semuanya sekaligus. Sumber resmi: `bahan/DESKRIPSI & TOS/Price list and TOS.md`.
+- Harga ada di halaman room layanannya, `price-board.html`, kartu "Starting prices" di beranda, dan `site/harga.js` (estimator). Ubah semuanya sekaligus. Sumber resmi: `bahan/DESKRIPSI & TOS/Price list and TOS.md`.
 
 ## Aturan
 - Setiap selesai mengubah kode, perbarui `README.md`, `CLAUDE.md`, dan `BLUEPRINT.md`, lalu commit.
