@@ -5,7 +5,7 @@ param([int]$Port = 8080)
 $root = Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) 'site'
 $types = @{ '.html'='text/html; charset=utf-8'; '.css'='text/css; charset=utf-8'; '.js'='text/javascript; charset=utf-8';
   '.jpg'='image/jpeg'; '.jpeg'='image/jpeg'; '.png'='image/png'; '.webp'='image/webp'; '.svg'='image/svg+xml';
-  '.mp4'='video/mp4'; '.webm'='video/webm'; '.ico'='image/x-icon'; '.xml'='application/xml'; '.txt'='text/plain; charset=utf-8' }
+  '.mp4'='video/mp4'; '.ogg'='audio/ogg'; '.mp3'='audio/mpeg'; '.json'='application/json'; '.webm'='video/webm'; '.ico'='image/x-icon'; '.xml'='application/xml'; '.txt'='text/plain; charset=utf-8' }
 $listener = New-Object System.Net.HttpListener
 $listener.Prefixes.Add("http://localhost:$Port/")
 $listener.Start()
@@ -28,7 +28,8 @@ try {
     $res.ContentType = $(if ($types.ContainsKey($ext)) { $types[$ext] } else { 'application/octet-stream' })
     $bytes = [IO.File]::ReadAllBytes($full)
     $res.ContentLength64 = $bytes.Length
-    $res.OutputStream.Write($bytes, 0, $bytes.Length)
-    $res.Close()
+    # Permintaan HEAD (cek saja) tidak boleh diberi isi. Kalau browser menutup koneksi, abaikan.
+    try { if ($ctx.Request.HttpMethod -ne 'HEAD') { $res.OutputStream.Write($bytes, 0, $bytes.Length) } } catch {}
+    try { $res.Close() } catch {}
   }
 } finally { $listener.Stop() }

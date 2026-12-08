@@ -3,53 +3,78 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Page Not Found · Kinatarts</title>
+<title>Lost in town · Kinatarts</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/works/icon-32.png" sizes="32x32">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&amp;family=Zen+Maru+Gothic:wght@400;500;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/skyroom.css">
+<link rel="stylesheet" href="/soraoto.css">
 </head>
-<body>
+<body data-room="notice">
 <a class="skip" href="#main">Skip to content</a>
+<div class="sky-bits" aria-hidden="true"></div>
 <header class="topbar">
-  <div class="frame topbar-in">
-    <a href="/" class="wordmark">Kinatarts</a>
-    <nav class="menu" aria-label="Main">
-      <a href="/gallery">Gallery</a>
-      <a href="/commission-prices">Prices</a>
-      <a href="/commission-terms">Terms</a>
-      <a href="/faq">FAQ</a>
-      <a href="/the-skyroom">The Skyroom</a>
-    </nav>
-    <a href="/start-an-order" class="pill pill-coral">Start an order</a>
+  <div class="topbar-in">
+    <a href="/" class="brand">
+      <span class="wordmark">Kinatarts</span>
+      <span class="tagline">⁺ your cheerful artist friend | drawing with love &amp; endless music</span>
+    </a>
+    <div class="top-actions">
+      <span class="status" data-slots>Commissions [OPEN / CLOSED] · [X] slots left</span>
+      <details class="rooms-menu">
+        <summary class="pill">Town map</summary>
+        <ul class="rooms-list">
+          <li><a href="/"><span class="dot" style="--d:#AFCBFF"></span><span><b>SORAOTO TOWN</b><small>Home · the whole town</small></span></a></li>
+          <li><a href="/euphoria-studio"><span class="dot" style="--d:#8FC1FF"></span><span><b>EUPHORIA STUDIO</b><small>Live2D Model</small></span></a></li>
+          <li><a href="/magic-shop-workshop"><span class="dot" style="--d:#7FD8B5"></span><span><b>MAGIC SHOP WORKSHOP</b><small>Rigging Model</small></span></a></li>
+          <li><a href="/serendipity-gallery"><span class="dot" style="--d:#FFE58A"></span><span><b>SERENDIPITY GALLERY</b><small>Anime Illustration</small></span></a></li>
+          <li><a href="/mascot-lab"><span class="dot" style="--d:#FFB38A"></span><span><b>ANPANMAN MASCOT LAB</b><small>Mascot Design</small></span></a></li>
+          <li><a href="/paradise-corner"><span class="dot" style="--d:#FF9F8E"></span><span><b>PARADISE CORNER</b><small>Other Services · YCH</small></span></a></li>
+          <li><a href="/price-board"><span class="dot" style="--d:#FFD55C"></span><span><b>PRICE BOARD</b><small>Commission Price List</small></span></a></li>
+          <li><a href="/notice-board"><span class="dot" style="--d:#7FCFE6"></span><span><b>NOTICE BOARD</b><small>Terms of Service · FAQ</small></span></a></li>
+          <li><a href="/mikrokosmos-room"><span class="dot" style="--d:#BCA2E5"></span><span><b>MIKROKOSMOS ROOM</b><small>About Kinata</small></span></a></li>
+          <li><a href="/spring-day-memory-garden"><span class="dot" style="--d:#FFB7D0"></span><span><b>SPRING DAY MEMORY GARDEN</b><small>Client Reviews</small></span></a></li>
+          <li><a href="/yet-to-come-station"><span class="dot" style="--d:#B9CB92"></span><span><b>YET TO COME STATION</b><small>Order Desk · Start an Order</small></span></a></li>
+        </ul>
+      </details>
+      <a href="/yet-to-come-station" class="pill pill-coral">Start an Order</a>
+    </div>
   </div>
 </header>
 
 <main id="main">
-<section class="sky page-sky">
-  <div aria-hidden="true" class="puff" style="top:40px;width:220px;height:58px;opacity:.9;animation-duration:50s"></div>
-  <div class="frame" style="padding-bottom:90px">
-    <span class="sheet-no">404</span>
-    <h1>This page floated away.</h1>
-    <p class="lede">The link may be old. Try the <a href="/gallery">Gallery</a> or go back <a href="/">home</a>.</p>
+<article class="paper">
+  <span class="tape tape-l" aria-hidden="true"></span><span class="tape tape-r" aria-hidden="true"></span>
+  <div class="lost">
+    <h1>Oops, this street doesn't exist T_T</h1>
+    <p>Maybe the sign blew away in the wind. Let's head back to the town map and find your way from there.</p>
+    <a href="/" class="pill pill-butter pill-big">Back to Soraoto Town</a>
   </div>
-</section>
+</article>
 </main>
 
 <footer class="foot">
-  <div class="frame foot-in">
+  <div class="foot-in">
     <div class="foot-col">
-      <a href="/" class="wordmark">Kinatarts</a>
-      <span>Live2D models, mascots and anime illustration.</span>
+      <a href="/" class="brand"><span class="wordmark">Kinatarts</span></a>
+      <span>Live2D models, mascots and anime illustration, drawn in Soraoto Town.</span>
+      <span class="kana">ソラオトタウン</span>
     </div>
-    <div class="foot-col">
-      <strong>PAGES</strong>
-      <a href="/gallery">Gallery</a>
-      <a href="/commission-prices">Prices</a>
-      <a href="/commission-terms">Terms</a>
-      <a href="/faq">FAQ</a>
+    <div class="foot-col wide">
+      <strong>THE TOWN</strong>
+      <ul class="foot-rooms">
+        <li><a href="/euphoria-studio">Euphoria Studio · Live2D Model</a></li>
+        <li><a href="/magic-shop-workshop">Magic Shop Workshop · Rigging</a></li>
+        <li><a href="/serendipity-gallery">Serendipity Gallery · Illustration</a></li>
+        <li><a href="/mascot-lab">Anpanman Mascot Lab · Mascot</a></li>
+        <li><a href="/paradise-corner">Paradise Corner · YCH</a></li>
+        <li><a href="/price-board">Price Board · Prices</a></li>
+        <li><a href="/notice-board">Notice Board · Terms &amp; FAQ</a></li>
+        <li><a href="/mikrokosmos-room">Mikrokosmos Room · About</a></li>
+        <li><a href="/spring-day-memory-garden">Spring Day Memory Garden · Reviews</a></li>
+        <li><a href="/yet-to-come-station">Yet To Come Station · Order</a></li>
+      </ul>
     </div>
     <div class="foot-col">
       <strong>SAY HELLO</strong>
@@ -57,8 +82,10 @@
       <span>Discord [server link]</span>
       <span>Ko-fi [link]</span>
     </div>
-    <p class="foot-note">Every piece is hand-drawn by Kinata. No AI.</p>
+    <p class="foot-note">All artwork is hand-drawn by Kinata. Prices in USD.</p>
   </div>
 </footer>
+<script src="/slots.js"></script>
+<script src="/soraoto.js"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
-// Commission status shown on the home page and the order page.
-// Change only the text between the quotes, for example:
-//   "Commissions: OPEN · 3 slots left"
-//   "Commissions: CLOSED"
-var commissionStatus = "Commissions: [OPEN / CLOSED · X slots left]";
+// Status komisi yang tampil di bagian atas semua halaman.
+// Ganti hanya teks di antara tanda kutip, misalnya:
+//   "Commissions OPEN · 3 slots left"
+//   "Commissions CLOSED · see you soon!"
+var commissionStatus = "Commissions [OPEN / CLOSED] · [X] slots left";
