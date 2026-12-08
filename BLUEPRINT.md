@@ -1,128 +1,129 @@
-# Blueprint Website Kinatarts — A Little Skyroom
+# Blueprint Website Kinatarts — SORAOTO TOWN
 
-Disusun: 4 Desember 2026
+Disusun: 4 Desember 2026 · Diperbarui: 8 Desember 2026 (konsep baru Soraoto Town)
 Pemilik: Kinata (Kinatarts)
 
 ## 0. Petunjuk untuk Claude Code
 Pemilik web ini artist, bukan programmer. Jelaskan setiap langkah dengan bahasa sehari-hari dan tanya dulu kalau ada pilihan.
 
-Saat diminta "Baca BLUEPRINT.md lalu bangun websitenya", kerjakan sekaligus tanpa berhenti di tengah:
-1. Baca seluruh file ini. Folder `desain-kasar/` (berisi `index.html` dan `img/`) adalah acuan tampilan beranda yang sudah disetujui: buka dan tiru suasana, warna, huruf, dan semua geraknya. Salin bahan asli ke subfolder `bahan/` di proyek:
-   - `D:\KINATA\Website\ASSET\` (karya: Anime Illustration, Live2d Model, Mascot Design, Preview Rigging, YCH Boba Book, YCH GTA 6)
-   - `D:\KINATA\Website\DESKRIPSI & TOS\DESKRIPSI KINATARTS.docx` (harga, layanan, ToS)
-   - `D:\KINATA\Website\REVIEW CLIENT\` (screenshot review klien)
-   Kalau folder itu tidak bisa dibaca dari folder kerja, minta pemilik menyalinnya ke `bahan/` dan lanjutkan dengan gambar di `desain-kasar/img/` dulu.
-2. Buat `README.md`, `CLAUDE.md`, dan `.gitignore`, lalu `git init`. Di `CLAUDE.md` tulis aturan ini: setiap selesai mengubah kode, perbarui `README.md`, `CLAUDE.md`, dan `BLUEPRINT.md` lalu commit. Sebelum sesi ditutup, atau saat pemilik bilang selesai, catat semua keputusan dan perubahan hari ini ke tiga file itu lalu commit, walaupun belum ada kode yang berubah. Kalau git belum terpasang, lewati git dan catat di README.md, jangan berhenti karena itu. Tidak boleh ada password, token, atau kunci API di file mana pun.
-3. Bangun semua halaman di bagian 3 sebagai file terpisah di folder `site/`, dengan menu yang sama di setiap halaman dan beranda yang pendek. Link antarhalaman ditulis tanpa `.html` (misalnya `/gallery`, beranda `/`), dan semua halaman mengikuti `references/tampil-profesional.md` di skill bangun-website-code. HTML, CSS, dan JavaScript biasa yang bisa dibuka dengan klik dua kali, tanpa memasang apa pun. `bahan/` dan `desain-kasar/` tetap di luar `site/`. Gambar karya dikecilkan dan dikompres untuk web (lebar maksimal sekitar 1600px, format WebP atau JPG) dan disimpan di dalam `site/`, file aslinya tidak diubah. Jangan membuat file pengaturan hosting dulu, karena hosting di bagian 8 masih "belum ditentukan". Sebutkan di ringkasan akhir sebagai keputusan yang perlu diambil. Pakai gaya di bagian 6 dan aturan di `references/desain-dan-fitur.md` dari skill bangun-website-code: tampilan tidak boleh disederhanakan jadi template umum, dan fitur unggulan di bagian 5 ikut dibuat. Semua teks publik berbahasa Inggris, tanpa huruf Jepang. Pakai isi asli dari bagian 1, 4, dan 7. Bagian yang bahannya belum ada ditandai "belum ada" atau dengan kurung siku seperti `[@handle]`, tidak dikarang.
-4. Commit di laptop. Belum perlu GitHub atau hosting.
-5. Buka pratinjau di browser (boleh lewat server lokal sederhana kalau tersedia, supaya link tanpa `.html` bisa dicoba) dan jelaskan cara melihatnya.
-6. Perbarui status Tahap 1 di bagian 9 dan Catatan perubahan, lalu tulis ringkasan pendek: apa yang dibuat, cara mengecek, dan apa yang perlu keputusan pemilik.
+Konsep web sudah berubah dari "A Little Skyroom" (Versi 2, yang dibangun di Tahap 1) menjadi **SORAOTO TOWN**: kota kecil ilustrasi bergaya Jepang dengan 10 tempat yang bisa dikunjungi. Saat diminta melanjutkan dengan blueprint ini, kerjakan berurutan dan tunjukkan rencana dulu:
+1. Baca seluruh file ini, lalu baca acuan desain:
+   - `desain-kasar-soraoto/Versi4.dc.html`: desain kasar yang disetujui. Ini file desain dari kanvas Claude (format Design Component), bukan halaman siap pakai. Pakai sebagai acuan: gambar kota (SVG), warna, huruf, teks, animasi (CSS keyframes), logika estimator harga, review, dan music player ada di dalamnya. Gambar di file itu memakai alamat `/_blob/...` yang tidak bisa dibuka di laptop; pakai karya asli dari `bahan/`.
+   - `D:\KINATA\Website\DESKRIPSI & TOS\Soraoto Town brief.md`: brief lengkap dari pemilik.
+   - `D:\KINATA\Website\DESKRIPSI & TOS\Price list and TOS.md`: harga, add-on, dan TOS terbaru. Menggantikan `DESKRIPSI KINATARTS.docx`.
+   - `D:\KINATA\Website\REVIEW CLIENT\reviews.json`: 42 review klien yang sudah diketik ulang dari screenshot. Jangan ubah teksnya.
+   - `D:\KINATA\Website\MUSIC\`: lagu tema "Soraoto Mikrokosmos — Town Theme" (loop 60 detik; pakai `.ogg`, cadangan `.mp3`).
+2. Salin ulang `D:\KINATA\Website\ASSET\` ke `bahan/` supaya sama persis (nama file dan subfolder sudah diubah pemilik), hapus file lama di `bahan/` yang sudah tidak ada di ASSET. File asli di ASSET tidak boleh diubah.
+3. Tunjukkan rencana perubahan `site/` per halaman dalam tabel (halaman lama yang diganti, dihapus, atau dialihkan), lalu tunggu persetujuan pemilik sebelum mengubah kode.
+4. Setelah disetujui, bangun ulang `site/` sesuai bagian 3, 5, dan 6. Tetap HTML, CSS, dan JavaScript biasa tanpa instalasi. Menu dan footer tetap lewat `bagian-bersama/` dan `rakit.ps1`.
+5. Setiap selesai mengubah kode: perbarui `README.md`, `CLAUDE.md`, dan Catatan perubahan di file ini, lalu commit. Tidak boleh ada password, token, secret, atau kunci API di file mana pun. Client ID PayPal dan site key Turnstile boleh, karena memang publik; secret key tidak boleh.
+6. Buka pratinjau lewat `pratinjau.ps1` dan tulis ringkasan: apa yang dibuat, cara mengecek, dan apa yang perlu keputusan pemilik.
 
 ## 1. Brand dan tujuan
-- Niche dan layanan: Live2D model (art dan rigging) untuk VTuber, mascot design, anime illustration, dan GTA 6 YCH.
-- Model bisnis: komisi langsung lewat web. Ko-fi hanya pilihan bayar tambahan. VGen tidak disebut di web.
-- Positioning satu kalimat: Live2D models and mascots full of colour and small details, made in a cheerful little skyroom.
-- Pembeda dari studio lain: tema "A Little Skyroom" (Cheerful Sky × Japanese Editorial × Creative Workspace). Ruang kerja pribadi artist yang ceria, suka musik, langit, dan keindahan hal kecil. Model sheet Kinata sudah punya gaya editorial khas (nama besar, kotak ekspresi bernomor, warna latar cerah). Dari review klien: proaktif memberi update, komunikatif, menyesuaikan model dengan permintaan klien, dan membantu soal teknis.
-- Fokus beranda: Live2D model dan Mascot. Ilustrasi dan YCH cukup disebut singkat dengan link ke halaman harga.
-- Tindakan utama pengunjung: Start an order (isi brief di halaman order).
+- Niche dan layanan: Live2D model (art dan rigging) untuk VTuber, mascot design, anime illustration (anime, couple, simple, skeb), YCH (GTA 6 dan Boba Book).
+- Model bisnis: komisi langsung lewat web dengan estimasi harga dan pembayaran PayPal (kartu juga bisa) atau Ko-fi. VGen tidak disebut di web.
+- Tagline: "⁺ your cheerful artist friend | drawing with love & endless music"
+- Kepribadian: ceria dan ekspresif, ramah, pendengar yang baik, rendah hati tapi percaya diri, profesional saat komisi, sedikit jahil dengan klien yang sudah akrab. Suka biru dan ungu, langit indah, alam, musik tenang, dan matcha.
+- Gaya bahasa teks web: hangat dan seperti ngobrol dengan teman artist. Ekspresif tapi tidak berlebihan, emoji sedikit. Sesekali pakai >"<, T_T, U_U, dan 💜.
+- Pembeda: web berupa kota kecil ilustrasi yang bisa dijelajahi, dengan opening seperti masuk ke dunia anime, dialog dari Kina, lagu tema sendiri, dan review dengan rating cangkir matcha.
+- Tindakan utama pengunjung: Start an Order (Yet To Come Station).
 - Ukuran berhasil: belum ditentukan.
 
 ## 2. Pembeli
-- Siapa: VTuber (pemula maupun yang ganti model), streamer, pemilik OC yang ingin model, maskot, atau ilustrasi.
+- Siapa: VTuber (pemula maupun yang ganti model), streamer, pemilik OC yang ingin model, maskot, ilustrasi, logo, atau banner.
 - Datang dari mana: X/Twitter dan Discord, lalu Google.
-- Yang mereka cari: contoh model Live2D dan maskot, harga yang jelas, cara order, dan bukti klien puas.
-- Kata yang mereka ketik di Google: usulan di kolom Kata kunci bagian 3, menunggu persetujuan pemilik.
-- Bahasa publik dan pasar: Inggris, pasar global, harga dalam USD.
+- Yang mereka cari: contoh karya, harga yang jelas, cara order dan bayar, dan bukti klien puas.
+- Bahasa publik dan pasar: Inggris, pasar global, harga dalam USD. Aksen teks Jepang hanya sebagai hiasan kecil (misalnya ソラオトタウン), tidak untuk isi.
 
-## 3. Halaman
-| Halaman | Isi | Tombol utama | Kata kunci utama dan pendukung (usulan) |
-|---|---|---|---|
-| Beranda | Hero langit dengan model Kina, awan bergerak, maskot melayang, Skyroom Radio. Bagian Live2D (pilih model, gambar besar atau video preview rigging). Bagian Mascot (6 karya). Satu review. Ajakan order dan sebutan singkat ilustrasi dan YCH | Start an order | live2d model commission · vtuber model artist, mascot design commission |
-| Gallery | Semua karya dengan filter: Live2D, Mascot, Illustration, YCH. Klik untuk tampilan besar, bisa digeser di HP | Start an order | live2d vtuber model portfolio · mascot design portfolio |
-| Commission Prices | Daftar harga lengkap keempat layanan, termasuk yang didapat dan add-on (bagian 4) | Start an order | live2d commission price · vtuber model rigging price |
-| Commission Terms | ToS: Payment, Revisions, Turnaround, Refund (teks asli di bagian 4) | Start an order | vtuber commission terms of service |
-| FAQ | Tanya jawab yang disusun dari ToS dan daftar harga. Draf, dicek pemilik | Start an order | live2d commission faq |
-| The Skyroom (About) | Cerita singkat Kinata, gaya karya, suka musik dan langit, review klien lain, tautan X, Discord, Ko-fi | Start an order | vtuber artist kinata · kinatarts |
-| Start an Order | Langkah order, form brief, status slot, cara bayar (PayPal atau kartu, Ko-fi opsional), kontak X dan Discord | Send my request | commission a vtuber model · order live2d model |
+## 3. Halaman (10 room + kota)
+Setiap room adalah halaman sungguhan dengan alamat sendiri supaya bisa ditemukan Google dan dibagikan. Peta kota dan efek zoom hanya lapisan pengalaman di atasnya. Label layanan selalu terlihat di bawah nama room.
 
-Alamat halaman: `/` (beranda), `/gallery`, `/commission-prices`, `/commission-terms`, `/faq`, `/the-skyroom`, `/start-an-order`. Nama di menu: Gallery, Prices, Terms, FAQ, The Skyroom, lalu tombol Start an order.
+| Room (nama kreatif) | Label layanan | Alamat | Isi | Kata kunci (usulan) |
+|---|---|---|---|---|
+| Soraoto Town (beranda) | — | `/` | Opening (sekali per pengunjung, bisa Skip), dialog Kina, peta kota dengan 10 tempat. Di HP berubah jadi daftar kartu | live2d model commission · vtuber model artist |
+| EUPHORIA STUDIO | Live2D Model | `/euphoria-studio` | 12 model sheet, harga art, includes, add-on | live2d model commission |
+| MAGIC SHOP WORKSHOP | Rigging Model | `/magic-shop-workshop` | Video preview rigging (Kina, Kizza, Calvin), harga rigging dan VBridger | live2d rigging commission |
+| SERENDIPITY GALLERY | Anime Illustration | `/serendipity-gallery` | 4 tab: Anime, Couple, Simple, Skeb, masing-masing dengan karya dan harganya | anime illustration commission · couple illustration commission |
+| MIKROKOSMOS ROOM | About Kinata | `/mikrokosmos-room` | Kepribadian, cara kerja, tautan X, Discord, Ko-fi | vtuber artist kinata · kinatarts |
+| PARADISE CORNER | Other Services | `/paradise-corner` | 2 tab: GTA 6 YCH (8 karya) dan Boba Book YCH (14 karya) | gta 6 ych · boba book ych |
+| NOTICE BOARD | Terms of Service | `/notice-board` | TOS lengkap dan FAQ pendek | commission terms of service |
+| ANPANMAN MASCOT LAB | Mascot Design | `/mascot-lab` | 10 maskot, harga, add-on | mascot design commission |
+| YET TO COME STATION | Order Desk · Start an Order | `/yet-to-come-station` | Estimator harga, form brief, persetujuan TOS, tombol bayar PayPal dan Ko-fi | commission a vtuber model |
+| PRICE BOARD | Commission Price List | `/price-board` | Ringkasan semua harga mulai | live2d commission price |
+| SPRING DAY MEMORY GARDEN | Client Reviews | `/spring-day-memory-garden` | Ringkasan, kartu review, rating cangkir matcha, form review | kinatarts reviews |
+
+Nama room terinspirasi judul lagu BTS sebagai referensi halus. Jangan memakai lirik, logo, artwork album, atau aset resmi. Nama "ANPANMAN MASCOT LAB" juga nama karakter anak-anak Jepang yang terdaftar sebagai merek, dan room ini menjual jasa maskot. Pemilik sudah diberi tahu risikonya; nama ditampilkan sesuai keputusan pemilik, tetapi alamat halaman memakai `/mascot-lab` yang netral. Alternatif kalau pemilik berubah pikiran: "Hero Mascot Lab".
+
+Halaman lama dari Tahap 1 (`/gallery`, `/commission-prices`, `/commission-terms`, `/faq`, `/the-skyroom`, `/start-an-order`) dialihkan ke room yang sesuai.
 
 ## 4. Layanan dan harga
-Semua harga dalam USD, dari dokumen DESKRIPSI KINATARTS.
+Sumber resmi: `D:\KINATA\Website\DESKRIPSI & TOS\Price list and TOS.md` (8 Desember 2026). Ringkasan harga mulai, dalam USD:
 
-| Layanan | Harga | Yang didapat | Contoh karya |
-|---|---|---|---|
-| Mascot Design | Front $55 · Front and back $85 · Front, back and side $125 | JPG dan PNG transparan, commercial use. Desain maskot saja, belum siap rig (+Rigging $100). Add-on: Animation $80, Accessories (wings, horn, dll.) $15, Extra expression $10 each, PSD on request | Sakuno, Volty, Yuna, Ryuukaan, Sember, HanaKokka, Nyra, Lev Velichor, Majestic, Sister Anemone |
-| Live2D Model, art only | Bust up $150 · Half body $250 · Full body $400 | Neutral + 3 facial expressions, JPG dan PNG transparan, artboard up to 6000px 300 DPI, Moc3 for rigging | Kina, Kizza, Velen, Valdwynn, Kaz, Pixel, Azriel, Calvin, Dutch, Karolis, Marggy, Ur Hand |
-| Live2D Rigging | Basic (bust up) $165 · Standard (half body) $220 · Advance (full body) $300 · Add VBridger $300 | Add-on model: Extra expression +$30, Extra mascot/pet +$75, Extra hairstyle +$75, Extra outfit +$100, PSD on request, others can be requested | Video di Preview Rigging (Comp KIZA, Preview Song, Revisi) |
-| Anime Illustration | Headshot $60 · Bust up $70 · Half body $80 · Full body $110 | JPG dan PNG transparan, full rendered, commercial use, unlimited revisions for sketch, pose dan ekspresi bisa diatur. Add-on: Additional character $60, Background simple $40, medium $80, complex from $130, Animation $80 | Ur Hand, Sister Anemone, Spidernado, Voltybat, Melurfith, Glitchedpixel |
-| GTA 6 YCH | $45 | Minor edits (rambut, warna mata, fitur kecil), JPG dan PNG, commercial use, unlimited revision. Horn, telinga hewan, sayap, dan sejenisnya lewat add-on. Add-on: Accessories $15, Extra expression $10 each, Tattoo +$5 | Kryarc, Hikaru, Lucifin, Taddy, Azrielsakura |
+| Layanan | Harga | Folder karya |
+|---|---|---|
+| Mascot Design | Front $55 · Front and back $85 · Front, back and side $125 | `Mascot Design` |
+| Live2D Model (art only) | Bust up $150 · Half body $250 · Full body $400 | `Live2d Model` |
+| Live2D Rigging | Basic $165 · Standard $220 · Advance $300 · VBridger $300 | `Preview Rigging` |
+| Anime Illustration | Headshot $60 · Bust up $70 · Half body $80 · Full body $110 | `Anime Illustration/Illustrations` |
+| Couple Illustration | 2 bust up $100 · 2 half body $125 · 2 knee up $160 · 2 full body $185 | `Anime Illustration/Couple Illustration` |
+| Simple Illustration | Headshot $30 · Bust up $35 · Half body $45 · Knee up $50 · Full body $60 | `Anime Illustration/Simple Color` |
+| Skeb Illustration | Headshot $35 · Bust up $40 · Half body $55 · Full body $80 | `Anime Illustration/SKEB` |
+| GTA 6 YCH | $45 | `YCH GTA 6` |
+| YCH Boba Book | $55 | `YCH Boba Book` |
 
-YCH Boba Book ada di folder bahan tapi belum ada harganya, dan tidak dipasang di beranda. Harga dan tempatnya di Gallery: belum ditentukan, tanyakan ke pemilik.
-
-Aturan order (teks asli ToS):
-- Payment: 100% upfront payment before work begins. Extra fees may apply for additional details or major changes. (Dokumen asli menyebut "via Ko-fi". Karena pembayaran utama pindah ke web lewat PayPal atau kartu, kalimat ini perlu disetujui ulang pemilik.)
-- Revisions: unlimited revisions during the sketch stage. Major changes after sketch approval may incur additional fees.
-- Turnaround: regular commissions 1–2 weeks. Live2D models up to 1 month. TAT starts once payment and project details are confirmed. Rush orders may be available for an additional fee.
-- Refund: all payments are strictly non refundable.
+Includes, details, dan add-on setiap layanan: lihat file sumber. TOS: 100% upfront via PayPal or Ko-fi before work begins; unlimited revisions during sketch; regular 1–2 weeks, Live2D up to 1 month; all payments non-refundable.
 
 ## 5. Fitur dan jalur order
-| Fitur | Keterangan | Perlu simpan data? |
+| Fitur | Keterangan | Data disimpan di |
 |---|---|---|
-| Form brief order | Di `/start-an-order`: nama, email, kontak X atau Discord, layanan, ukuran atau paket, add-on, deskripsi karakter, link atau unggahan referensi, deadline. Layanan form (Tally atau Formspree) yang mendukung unggah file. Pilihan layanan form: belum ditentukan | Ya, di layanan form |
-| Pembayaran PayPal dan kartu | Alur yang disarankan: klien kirim brief → Kinata cek dan konfirmasi total serta slot → klien bayar 100% di web lewat tombol atau link PayPal (kartu kredit atau debit bisa lewat PayPal tanpa akun). Ko-fi tetap ada sebagai pilihan. Tidak ada pemrosesan kartu di server sendiri. Akun PayPal Business dan tombolnya dibuat pemilik sendiri, Claude Code hanya memasang tombol atau link yang diberikan | Tidak, diurus PayPal |
-| Status slot komisi | Baris "Commissions: OPEN / CLOSED · X slots left" di beranda dan halaman order, diubah lewat satu baris di satu file. Caranya ditulis di README.md | Tidak |
-| Langkah order | 4 langkah: Choose → Send your brief → Pay → Sketch, revise, deliver | Tidak |
-| Galeri dengan filter dan tampilan besar | Live2D, Mascot, Illustration, YCH. Setiap karya tetap tag `img` dengan alt | Tidak |
-| Fitur unggulan 1: Skyroom Radio | Pemutar musik kecil di hero. Tombol Play/Pause, judul lagu, equalizer bergerak, dan maskot melayang lebih cepat saat musik diputar. Tidak pernah diputar otomatis. Musiknya pakai file lagu atau BGM milik pemilik. File musik: belum ada, jadi sementara pakai nada contoh dari Web Audio seperti di `desain-kasar/` | Tidak |
-| Fitur unggulan 2: Langit yang hidup | Awan bergerak pelan, maskot (crop dari sheet Sakuno, Volty, Yuna) melayang, model di hero "bernapas", kartu maskot terangkat saat disentuh. Live2D di beranda: pilih nama model untuk ganti tampilan besar. Di web jadi, tampilan besar diganti video preview rigging yang diputar berulang tanpa suara. Semua gerak berhenti kalau perangkat pengunjung memakai pengaturan kurangi gerak | Tidak |
-| Tautan kontak | X/Twitter dan Discord di header atau footer dan halaman order. Handle dan link: belum ada | Tidak |
+| Opening | Jalan perumahan Jepang 2.5D (berlapis, bergeser mengikuti kursor), langit biru, gunung, kereta lewat, tiang listrik, vending machine, zebra cross, kelopak berjatuhan. Tombol "Walk into town" → kamera maju → pintu shoji terbuka → dialog Kina (3 baris, teks muncul huruf demi huruf). Hanya sekali per pengunjung (diingat di browser); kunjungan berikutnya langsung ke peta kota. Selalu ada tombol Skip intro | Browser pengunjung |
+| Peta kota | Pusat kota bergaya Tokyo: gedung berwarna dengan papan nama tiap room, billboard Euphoria dan Magic Shop, ticker Serendipity, pesawat lewat, awan. Label tiap room bercahaya dan berdenyut; klik → zoom ke tempat itu → buka halaman room. Di HP (di bawah 760px) peta diganti daftar 10 kartu | — |
+| Header | Wordmark Kinatarts + tagline, status "Commissions [OPEN/CLOSED] · [X] slots left" (diubah di satu file, caranya di README), tombol ♫ Play Music, tombol Start an Order | — |
+| Music player | Tombol kecil "♫ Play Music", tidak pernah autoplay. Play/pause, mute, slider volume, gelombang dan ✦ bergerak saat diputar. Lagu `Soraoto Mikrokosmos (loop).ogg` diputar lewat Web Audio API (AudioBufferSourceNode, loop = true) supaya tanpa jeda. Status (nyala, volume) diingat saat pindah halaman, tapi tidak menyala sendiri pada kunjungan pertama. Lagu ini dibuat oleh AI (Claude), jadi tulis keterangan kecil "Music: placeholder theme" di dekat player sampai diganti lagu buatan manusia | Browser pengunjung |
+| Estimator harga | Di Yet To Come Station: pilih layanan → ukuran → add-on (tombol − dan +) → total estimasi langsung. Add-on "from" ditandai "starting estimate". Data harga dari bagian 4 disimpan di satu file data supaya gampang diubah | — |
+| Pembayaran | Form brief (nama, email, kontak X/Discord, cerita karakter, link referensi), centang persetujuan TOS, lalu tombol PayPal resmi (JS SDK, kartu juga bisa, nominal dari estimator) dan link Ko-fi. Ringkasan tiket dan brief dikirim ke email pemilik lewat layanan form. Belum diputuskan: lihat bagian 10 soal refund | PayPal, Ko-fi, layanan form |
+| Review | Data awal dari `reviews.json` (42 review; 41 tampil, review id 20 berstatus Pending karena menyebut "Vgen service"). Ringkasan "X happy memories and counting!" dan rata-rata cangkir dihitung dari review yang disetujui, tidak pernah ditulis manual. Rating cangkir matcha 1–5 (terisi hijau matcha, sisanya garis), tanpa ikon bintang di mana pun. Kartu review tampil 9 dulu lalu "Show more memories". Form review: nama, layanan, rating cangkir, teks, gambar opsional, honeypot, Cloudflare Turnstile, cek duplikat. Teks ajakan dan tombol "Send My Little Review ♡" sesuai brief | Google Sheet (lihat bawah) |
+| Kelola review tanpa kode | Kiriman form masuk ke Google Sheet dengan kolom Status. Pemilik mengubah Status jadi Approved, mengedit, atau menghapus baris di Sheet. Web hanya menampilkan baris Approved. Review lama dari `reviews.json` dimasukkan ke Sheet yang sama | Google Sheet |
+| Video rigging | 3 video dikompres jadi loop 20 detik tanpa suara (720p, sekitar 1–2 MB). Video asli punya watermark "vgen.co/kinatarts" di pojok kanan bawah; pemilik akan mengirim versi tanpa watermark, sampai itu tiba pojok tersebut dipotong | — |
+| Gerak | Semua animasi berhenti kalau pengunjung memakai pengaturan kurangi gerak | — |
 
 ## 6. Gaya visual
-- Warna: biru langit #9ED8F5, kertas #FFFDF7, tinta navy #1E2A4A (teks dan garis), coral #E8604F (tombol utama), butter #FFD45C (sorotan dan tombol play), blush #FFE9E4 dan krem #FFF3C7 (latar bagian).
-- Huruf: judul Dela Gothic One, isi Zen Maru Gothic (Google Fonts). Dipakai untuk teks Latin saja, tanpa huruf Jepang.
-- Kesan: ceria, rapi seperti majalah, hangat seperti meja kerja.
-- Contoh web artist yang disukai: belum ada.
-- Arah desain: "cheerful, editorial, cosy". Warna diambil dari model sheet Kina dan latar sheet maskot. Elemen khas: jendela langit dengan awan bergerak, garis navy tebal 3px dengan sudut membulat, dan Skyroom Radio.
-- Desain kasar yang disetujui: Versi 2 "Skyroom Radio" di folder `desain-kasar/`. Urutan beranda: header di atas langit → hero (status slot, judul "A little skyroom where characters learn to move.", intro, tombol, Skyroom Radio, model Kina dengan 3 maskot melayang) → Live2D models (pemilih model) → Mascots (6 kartu) → review Valdwynn dan ajakan order → footer.
-- Catatan koreksi: teks bahasa Inggris saja, tanpa huruf Jepang. Beranda fokus Live2D dan Mascot. Tema langit dengan gerak dan musik.
-- Nilai kedekatan terakhir (skala 1–10): belum diberikan.
+- Kesan: ceria, berwarna-warni, ilustratif, editorial Jepang, bersih dan mudah dibaca. Bukan template korporat, tanpa glassmorphism berat.
+- Warna dasar: langit biru (#AFCBFF, gradasi #1F68D0 → #D6EEFB), Cloud White #F7F8FF, tinta navy #2D3561 untuk teks dan garis, tombol utama coral #FF8A73 dengan teks navy.
+- Warna per room: Euphoria #8FC1FF/#CFE4FF · Magic Shop #7FD8B5/#BFF0DA · Mascot Lab #FFB38A/#FFE3D1 · Price Board #FFD55C/#FFF1B8 · Serendipity #FFE58A/#FFF6CC · Paradise #FF9F8E/#FFE0D9 · Mikrokosmos #BCA2E5/#E2D6FA · Notice Board #7FCFE6/#D3F1F8 · Spring Day #FFB7D0/#FFE6EF · Yet To Come #B9CB92/#E4EFCD. Matcha #9CC26A untuk cangkir rating.
+- Huruf: judul Dela Gothic One, isi Zen Maru Gothic.
+- Elemen khas: garis navy 3px, sudut membulat, panel room seperti kertas bergaris dengan selotip, karya ditempel miring seperti polaroid, halftone tipis di judul kota, not ♪ dan ✦ kecil.
+- Pemilik meminta warna lebih ceria dan tidak hanya ungu (8 Desember 2026).
 
 ## 7. Bahan
-| Bahan | Status | Lokasi file |
+| Bahan | Status | Lokasi |
 |---|---|---|
-| Karya Live2D (12 sheet) | Ada | `D:\KINATA\Website\ASSET\Live2d Model\` |
-| Karya Mascot (10 sheet) | Ada | `D:\KINATA\Website\ASSET\Mascot Design\` |
-| Anime Illustration (11) | Ada | `D:\KINATA\Website\ASSET\Anime Illustration\` |
-| YCH GTA 6 (8) | Ada | `D:\KINATA\Website\ASSET\YCH GTA 6\` |
-| YCH Boba Book (16) | Ada, belum ada harga | `D:\KINATA\Website\ASSET\YCH Boba Book\` |
-| Video preview rigging (3, 62–225 MB) | Ada, perlu dikompres jadi loop pendek tanpa suara | `D:\KINATA\Website\ASSET\Preview Rigging\` |
-| Harga, layanan, ToS | Ada | `D:\KINATA\Website\DESKRIPSI & TOS\DESKRIPSI KINATARTS.docx` |
-| Review klien (35 screenshot) | Ada, dari Jun–Okt 2026. Kutip singkat, tanpa menyebut platform asalnya | `D:\KINATA\Website\REVIEW CLIENT\` |
-| Logo dan foto profil | Belum ada (sementara memakai teks "Kinatarts") | — |
-| Bio dan cerita About | Belum ada (draf dari blueprint ini, dicek pemilik) | — |
-| FAQ | Belum ada (draf dari ToS, dicek pemilik) | — |
-| File musik untuk Skyroom Radio | Belum ada | — |
-| Handle X, link Discord, link Ko-fi, akun PayPal | Belum ada | — |
+| Live2D (12), Mascot (10) | Ada | `ASSET\Live2d Model`, `ASSET\Mascot Design` |
+| Anime Illustration (16, 4 subfolder) | Ada | `ASSET\Anime Illustration\...` |
+| YCH GTA 6 (8), YCH Boba Book (14, nama klien) | Ada | `ASSET\YCH GTA 6`, `ASSET\YCH Boba Book` |
+| Video rigging (3) | Ada, ada watermark | `ASSET\Preview Rigging` |
+| Harga dan TOS | Ada | `DESKRIPSI & TOS\Price list and TOS.md` |
+| Brief Soraoto Town | Ada | `DESKRIPSI & TOS\Soraoto Town brief.md` |
+| Review (42) | Ada | `REVIEW CLIENT\reviews.json` (+ screenshot asli) |
+| Lagu tema | Ada (placeholder buatan AI) | `MUSIC\` |
+| Logo | Belum ada (pakai wordmark teks) | — |
+| Handle X, link Discord, link Ko-fi, akun PayPal Business | Belum ada | — |
+| Jumlah slot | Belum ada | — |
+| Ilustrasi kota buatan pemilik (lapisan PNG) | Opsional, belum ada. Kalau ada, menggantikan gambar kota SVG | — |
 
 ## 8. Teknologi dan tempat tayang
-- Tingkat web: 2, statis dengan layanan (form brief dari layanan form, pembayaran lewat PayPal dan Ko-fi). Tidak perlu server sendiri.
-- Yang mengganti isi: lewat Claude Code (belum ditanyakan, anggapan awal).
-- Hosting: belum ditentukan. Pilihan yang ditawarkan di Tahap 7: Cloudflare Pages, Rumahweb (paket dengan SSH), atau VPS Hostinger.
-- Akses Claude Code ke hosting: belum ditentukan.
-- Email domain: belum ditentukan.
-- Video: belum ditentukan. Video preview rigging dikompres dulu. Kalau memilih Cloudflare, video disematkan dari YouTube atau Vimeo.
+- Tingkat web: 2, statis dengan layanan luar (PayPal, Ko-fi, layanan form, Google Sheet untuk review, Cloudflare Turnstile). Tidak perlu server sendiri.
+- Hosting: belum ditentukan (Cloudflare Pages, Rumahweb, atau VPS Hostinger).
 - Domain: belum ada.
-- Form dan fitur data: layanan form untuk brief (belum dipilih). Pembayaran di PayPal.
-- Crawler AI: belum ditentukan. Usulan: izinkan pencarian AI, tolak pelatihan model. Googlebot tidak diblokir.
+- Crawler AI: usulan izinkan pencarian AI, tolak pelatihan model. Googlebot tidak diblokir.
 
 ## 9. Rencana tahap
 | No | Tahap | Status |
 |---|---|---|
-| 1 | Menyiapkan proyek dan semua halaman | Selesai 2026-12-04, menunggu dicek pemilik |
-| 2 | Kerangka dan tampilan halaman lain | Belum |
-| 3 | Isi halaman | Belum |
-| 4 | Fitur (form brief, PayPal, galeri, Skyroom Radio, video rigging) | Belum |
+| 1 | Menyiapkan proyek dan semua halaman | Selesai 2026-12-04 (konsep lama Versi 2) |
+| 2 | Bangun ulang ke konsep Soraoto Town (kota, 10 room, header, gaya) | Belum |
+| 3 | Isi halaman (harga baru, karya dari subfolder baru, teks bergaya Kinata) | Belum |
+| 4 | Fitur (estimator, PayPal/Ko-fi, review + Google Sheet, music player, video rigging, opening sekali) | Belum |
 | 5 | Rapi di HP | Belum |
 | 6 | SEO dasar dan kecepatan | Belum |
 | 7 | Tayang | Belum |
@@ -131,19 +132,26 @@ Aturan order (teks asli ToS):
 | 10 | Panduan merawat | Belum |
 
 ## 10. Catatan keputusan
-- 2026-12-04 Tema "A Little Skyroom" dengan desain Versi 2 "Skyroom Radio" karena pemilik ingin tema langit dengan gerak dan musik.
-- 2026-12-04 Semua teks publik berbahasa Inggris tanpa huruf Jepang, karena permintaan pemilik dan pasar global (USD).
-- 2026-12-04 Beranda fokus Live2D dan Mascot, karena permintaan pemilik.
-- 2026-12-04 Order dan pembayaran utama di web (PayPal atau kartu), Ko-fi opsional, kontak lewat X dan Discord, VGen tidak disebut, karena permintaan pemilik.
-- 2026-12-04 Pembayaran lewat PayPal (tombol atau link), bukan pemrosesan kartu sendiri, supaya web tetap statis dan aman.
+- 2026-12-04 Tema awal "A Little Skyroom", Versi 2, dibangun di Tahap 1.
+- 2026-12-05 Opening diganti menjadi kota anime 2.5D dengan gaya cahaya ala film anime (inspirasi gaya saja, tanpa memakai adegan atau gambar dari film). Pilihan room dibuat sebagai kota, bukan ruangan.
+- 2026-12-05 Video rigging dimasukkan; watermark VGen akan diganti pemilik.
+- 2026-12-08 Konsep resmi menjadi SORAOTO TOWN sesuai brief pemilik: 10 room bernama kreatif dengan label layanan, header baru, gaya bahasa Kinata. Aksen teks Jepang boleh sebagai hiasan kecil.
+- 2026-12-08 Warna dibuat lebih ceria dan beragam, tidak didominasi ungu.
+- 2026-12-08 Harga dan TOS baru (termasuk Couple, Simple, Skeb; Boba Book $55; bayar via PayPal or Ko-fi).
+- 2026-12-08 Lagu tema dibuat AI sebagai placeholder. Klaim "no AI" di web khusus untuk karya gambar ("All artwork is hand-drawn by Kinata").
+- 2026-12-08 Review memakai rating cangkir matcha; teks review asli dipertahankan; username ditampilkan hanya kalau ada di sumber; layanan diisi hanya kalau disebut klien.
+- Belum diputuskan: klien bayar langsung sebelum brief dicek, padahal TOS non-refundable. Usulan: tambahkan "If I can't accept your request, you get a full refund" ke TOS, atau tombol bayar baru aktif setelah pemilik konfirmasi.
+- Belum diputuskan: tetap memakai nama "Anpanman" atau ganti.
 
 ## 11. Catatan perubahan
 - 2026-12-04 Blueprint dibuat dari chat. Desain kasar Versi 2 disimpan di `desain-kasar/`.
 - 2026-12-04 Tahap 1 dikerjakan Claude Code: bahan disalin ke `bahan/`; 7 halaman + halaman 404 dibuat di `site/` (beranda, gallery, commission-prices, commission-terms, faq, the-skyroom, start-an-order) mengikuti desain kasar Versi 2; 82 gambar karya dikecilkan ke maksimal 1600px JPG (data tersembunyi ikut terhapus saat dikompres) di `site/works/`; menu dan footer disimpan di `bagian-bersama/` dan disalin ke semua halaman dengan `rakit.ps1`; pratinjau lokal lewat `pratinjau.ps1` (http://localhost:8080).
 - 2026-12-04 Gambar disimpan sebagai JPG, belum WebP, karena laptop belum punya alat pembuat WebP. Bisa diubah ke WebP di Tahap 6.
 - 2026-12-04 Video preview rigging belum dipasang karena laptop belum punya alat kompres video (ffmpeg). Beranda sementara memakai gambar model sheet.
-- 2026-12-04 Tidak dipasang di Gallery (menunggu keputusan pemilik): YCH Boba Book (belum ada harga) dan `LAYOUT SKEB (2).png` (tampak seperti render 3D, perlu dicek apakah ini karya Kinata). Tiga gambar YCH GTA 6 tanpa nama klien (Luca, IMG_5292, FANART) dipasang dengan keterangan umum.
+- 2026-12-04 Tidak dipasang di Gallery (menunggu keputusan pemilik): YCH Boba Book (belum ada harga) dan `LAYOUT SKEB (2).png`. Tiga gambar YCH GTA 6 tanpa nama klien dipasang dengan keterangan umum.
 - 2026-12-04 Kalimat Payment di Terms ditulis "100% upfront payment before work begins" ditambah cara bayar PayPal/kartu atau Ko-fi. Menunggu persetujuan pemilik.
-- 2026-12-04 Draf yang perlu dicek pemilik: cerita About, kutipan review (nama klien tidak disebut kecuali Valdwynn), dan 8 FAQ. Hak pakai komersial untuk Live2D belum ada di dokumen, jadi ditulis `[commercial use terms to be confirmed]`.
+- 2026-12-04 Draf yang perlu dicek pemilik: cerita About, kutipan review, dan 8 FAQ. Hak pakai komersial untuk Live2D belum ada di dokumen, jadi ditulis `[commercial use terms to be confirmed]`.
 - 2026-12-04 Git dipasang atas persetujuan pemilik, repo lokal dibuat (cabang `main`), dan commit pertama disimpan. Folder `bahan/` tidak ikut masuk repo karena besar. Belum terhubung ke GitHub.
-- 2026-12-04 Form brief belum tersambung ke layanan form (Tally atau Formspree belum dipilih). Saat dikirim, form menampilkan pesan agar klien menghubungi lewat X atau Discord.
+- 2026-12-04 Form brief belum tersambung ke layanan form. Saat dikirim, form menampilkan pesan agar klien menghubungi lewat X atau Discord.
+- 2026-12-08 Blueprint diperbarui dari chat ke konsep Soraoto Town. Desain kasar Versi 4 disimpan di `desain-kasar-soraoto/Versi4.dc.html`. Pemilik mengganti nama file dan subfolder di ASSET; `LAYOUT SKEB (2).png` dan Boba Book 2 dan 3 sudah dihapus pemilik. Bahan baru: `Price list and TOS.md`, `Soraoto Town brief.md`, `reviews.json`, folder `MUSIC`.
+- 2026-12-08 Claude Code membaca blueprint Soraoto Town, desain kasar Versi 4, brief, harga dan TOS baru, dan `reviews.json`. Isi `kinatarts-soraoto.zip` sama persis dengan file yang sudah ada di folder. `bahan/ASSET` disamakan dengan `ASSET` (63 file; 37 file lama yang sudah tidak ada di ASSET dihapus dari `bahan/`, ASSET asli tidak diubah). Folder `MUSIC` serta file harga, brief, dan review terbaru ikut disalin ke `bahan/`. Rencana perubahan `site/` ditunjukkan ke pemilik, menunggu persetujuan.

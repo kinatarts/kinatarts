@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kinatarts — Skyroom Town, golden hour</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&amp;family=Zen+Maru+Gothic:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#AFCBFF}
+a{color:#2D3561}a:hover{color:#929DEB}
+@keyframes drift{from{transform:translateX(-320px)}to{transform:translateX(1700px)}}
+@keyframes fall{0%{transform:translate(0,-40px) rotate(0)}100%{transform:translate(120px,1000px) rotate(540deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+@keyframes sway{0%,100%{transform:skewX(0)}50%{transform:skewX(-2deg)}}
+.cloud{position:absolute;left:0;background:#fff;border-radius:999px;animation:drift linear infinite}
+.petal{position:absolute;z-index:7;pointer-events:none;top:0;width:14px;height:10px;background:#BCA2E5;border-radius:80% 0 80% 0;animation:fall linear infinite}
+.shoji{position:absolute;top:0;bottom:0;width:50%;background-color:#F7F8FF;background-image:linear-gradient(#2D3561 3px,transparent 3px),linear-gradient(90deg,#2D3561 3px,transparent 3px);background-size:120px 150px;border:6px solid #2D3561;box-sizing:border-box;transition:transform 1.3s cubic-bezier(.7,0,.2,1)}
+.bob{animation:bob 4s ease-in-out infinite}
+.blink{animation:blink 1s steps(2) infinite}
+.door:hover .noren{animation:sway .8s ease-in-out infinite}
+.door:hover{transform:translateY(-6px)}
+.door{transition:transform .25s ease}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes draw{0%{stroke-dashoffset:1700}60%,100%{stroke-dashoffset:0}}
+@keyframes fly{from{transform:translateX(-200px)}to{transform:translateX(1700px)}}
+@keyframes train{0%{transform:translateX(1600px)}45%,100%{transform:translateX(-1200px)}}
+@keyframes rise{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(-420px);opacity:0}}
+.rays{transform-origin:1100px 200px;animation:spin 140s linear infinite}
+.contrail{stroke-dasharray:1700;animation:draw 22s ease-out infinite}
+.birds{animation:fly 26s linear infinite}
+.train{animation:train 16s linear infinite}
+.mote{animation:rise ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(188,162,229,.95)}50%{box-shadow:0 0 0 9px rgba(188,162,229,0)}}
+@keyframes shaftp{0%,100%{opacity:.75}50%{opacity:1}}
+@keyframes planef{0%{transform:translate(-120px,260px) rotate(-12deg)}100%{transform:translate(1560px,-40px) rotate(-12deg)}}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-150px)}}
+.plane{animation:planef 18s linear infinite}
+.ticker{animation:tick 5s linear infinite}
+.pulse{animation:pulse 1.8s ease-out infinite}
+.shaftp{animation:shaftp 6s ease-in-out infinite}
+.spot{transition:transform .2s ease}.spot:hover{transform:translate(-50%,-50%) scale(1.08)}
+@keyframes wave{0%,100%{height:4px}50%{height:18px}}
+@keyframes spark{0%{transform:translateY(0) scale(.4);opacity:0}30%{opacity:1}100%{transform:translateY(-26px) scale(1);opacity:0}}
+.wave{display:inline-block;width:4px;height:4px;border-radius:3px;background:linear-gradient(#8C7BD6,#7FC3F0);animation:wave 1.1s ease-in-out infinite}
+.spark{position:absolute;top:-4px;font-size:11px;color:#8C7BD6;pointer-events:none;animation:spark 2.4s ease-out infinite}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.halftone{background-color:rgba(247,248,255,.85);background-image:radial-gradient(rgba(146,157,235,.28) 1.2px,transparent 1.3px);background-size:9px 9px}
+.mlist{display:none}
+@media (max-width:760px){.spot{display:none!important}.mlist{display:grid}}
+.cupbtn{transition:transform .2s ease}.cupbtn:hover{transform:translateY(-3px) rotate(-6deg)}
+@media (prefers-reduced-motion:reduce){.cupbtn{transition:none}}
+.layer{position:absolute;inset:0;transform-origin:50% 62%;transition:transform .3s ease-out,opacity .6s ease}
+.walking .layer{transition:transform 1.7s cubic-bezier(.6,0,.3,1),opacity 1.7s ease}
+@media (prefers-reduced-motion:reduce){.layer,.walking .layer{transition:none}.rays,.contrail,.birds,.train,.mote,.pulse,.shaftp,.plane,.ticker,.wave,.spark{animation:none}.spot{transition:none}}
+@media (prefers-reduced-motion:reduce){.cloud,.petal,.bob,.blink,.door:hover .noren{animation:none}.shoji,.door{transition:none}}
+</style>
+</helmet>
+<div onMouseMove="{{onMove}}" style="font-family:'Zen Maru Gothic',sans-serif;color:#2D3561;background:#AFCBFF;min-height:900px;position:relative;overflow:hidden">
+
+  <div aria-hidden="true" class="cloud" style="top:80px;width:220px;height:64px;opacity:.95;animation-duration:50s"></div>
+  <div aria-hidden="true" class="cloud" style="top:260px;width:300px;height:84px;opacity:.8;animation-duration:72s;animation-delay:-30s"></div>
+  <div aria-hidden="true" class="cloud" style="top:560px;width:180px;height:52px;opacity:.9;animation-duration:58s;animation-delay:-14s"></div>
+  <sc-for list="{{petals}}" as="p" hint-placeholder-count="14">
+    <span aria-hidden="true" class="petal" style="left:{{p.left}};animation-duration:{{p.dur}};animation-delay:{{p.delay}};opacity:{{p.op}}"></span>
+  </sc-for>
+
+  <header style="position:relative;z-index:8;max-width:1320px;margin:0 auto;padding:18px 28px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
+    <div style="display:flex;flex-direction:column;line-height:1.1">
+      <span style="font-family:'Dela Gothic One';font-size:24px;color:#2D3561">Kinatarts</span>
+      <span style="font-size:12px;font-weight:700;color:#2D3561">⁺ your cheerful artist friend | drawing with love &amp; endless music</span>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <div class="mplayer" style="display:flex;align-items:center;gap:8px;background:{{mpBg}};border:2px solid #2D3561;border-radius:999px;padding:4px;position:relative">
+        <sc-if value="{{mpIdle}}" hint-placeholder-val="{{ true }}">
+          <button onClick="{{mpStart}}" style="font-family:inherit;font-weight:700;font-size:14px;padding:8px 16px;border-radius:999px;border:none;background:#E2D6FA;color:#2D3561;cursor:pointer;min-height:40px">♫ Play Music</button>
+        </sc-if>
+        <sc-if value="{{mpOn}}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{mpToggle}}" aria-label="{{mpPlayLabel}}" style="width:40px;height:40px;border-radius:50%;border:none;background:#2D3561;color:#F7F8FF;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none">
+            <sc-if value="{{playing}}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1" fill="#F7F8FF"></rect><rect x="8.5" y="1" width="3.5" height="12" rx="1" fill="#F7F8FF"></rect></svg></sc-if>
+            <sc-if value="{{paused}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1 L13 7 L3 13 Z" fill="#F7F8FF"></path></svg></sc-if>
+          </button>
+          <div style="display:flex;flex-direction:column;line-height:1.15;padding:0 2px">
+            <span style="font-size:10px;font-weight:700;letter-spacing:.08em;color:#5A6488">SORAOTO MIKROKOSMOS</span>
+            <span style="font-size:13px;font-weight:700">{{mpTitle}}</span>
+          </div>
+          <div aria-hidden="true" style="display:flex;align-items:flex-end;gap:2px;height:20px;width:30px">
+            <span class="wave" style="animation-play-state:{{waveState}}"></span><span class="wave" style="animation-play-state:{{waveState}};animation-delay:-.3s"></span><span class="wave" style="animation-play-state:{{waveState}};animation-delay:-.6s"></span><span class="wave" style="animation-play-state:{{waveState}};animation-delay:-.15s"></span><span class="wave" style="animation-play-state:{{waveState}};animation-delay:-.45s"></span>
+          </div>
+          <button onClick="{{mpMute}}" aria-label="{{mpMuteLabel}}" style="width:36px;height:36px;border-radius:50%;border:2px solid #2D3561;background:#F7F8FF;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#2D3561" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7 H6 L10 3.5 V14.5 L6 11 H3 Z" fill="#BFE3F5"></path><path d="{{muteIcon}}"></path></svg>
+          </button>
+          <label style="display:flex;align-items:center;gap:6px;padding-right:10px;font-size:12px;font-weight:700">
+            <span class="sr">Volume</span>
+            <input type="range" min="0" max="100" value="{{volPct}}" onChange="{{mpVol}}" aria-label="Music volume" style="width:84px;accent-color:#8C7BD6">
+          </label>
+          <sc-for list="{{sparkles}}" as="sp" hint-placeholder-count="4">
+            <span aria-hidden="true" class="spark" style="left:{{sp.left}};animation-delay:{{sp.delay}};animation-play-state:{{waveState}}">✦</span>
+          </sc-for>
+        </sc-if>
+      </div>
+      <sc-if value="{{showSkip}}" hint-placeholder-val="{{ true }}">
+        <button onClick="{{skip}}" style="font-family:inherit;font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px;border:2px solid #2D3561;background:#F7F8FF;color:#2D3561;cursor:pointer;min-height:44px">Skip intro</button>
+      </sc-if>
+      <span style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;background:#F7F8FF;border:2px solid #2D3561;border-radius:999px;padding:8px 12px;color:#2D3561"><span aria-hidden="true" style="width:10px;height:10px;border-radius:50%;background:#B9CB92;border:2px solid #2D3561"></span>Commissions [OPEN] · [3] slots left</span>
+      <a href="#" style="background:#FF8A73;color:#2D3561;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:999px;font-size:14px">Start an Order</a>
+    </div>
+  </header>
+
+  <sc-if value="{{isArrive}}" hint-placeholder-val="{{ false }}">
+    <div style="position:relative;z-index:1;max-width:1320px;margin:0 auto;padding:10px 28px 40px;display:flex;flex-direction:column;align-items:center;gap:0">
+      <img class="bob" src="/_blob/48b3474ac3a96df5eff0247f8ec55407" alt="Kina, Kinata's Live2D model, waving hello" style="width:min(860px,100%);aspect-ratio:16/9;object-fit:cover;border:4px solid #2D3561;border-radius:28px;display:block;background:#fff">
+      <div role="dialog" aria-label="Kinata says" style="width:min(940px,100%);margin-top:-48px;position:relative;background:#F7F8FF;border:4px solid #2D3561;border-radius:22px;padding:30px 30px 22px;box-sizing:border-box">
+        <span style="position:absolute;top:-20px;left:26px;background:#2D3561;color:#F7F8FF;font-weight:700;padding:6px 18px;border-radius:12px;border:3px solid #2D3561">Kinata</span>
+        <p style="margin:0;min-height:64px;font-size:21px;line-height:1.55;font-weight:500">{{typed}}<span class="blink" aria-hidden="true">▍</span></p>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:12px;flex-wrap:wrap">
+          <span style="font-size:13px;font-weight:700;color:#5A6488">{{lineNo}} / 3</span>
+          <button onClick="{{next}}" style="font-family:inherit;font-weight:700;font-size:16px;padding:12px 22px;border-radius:999px;border:none;background:#2D3561;color:#F7F8FF;cursor:pointer;min-height:44px">{{nextLabel}}</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{inRooms}}" hint-placeholder-val="{{ false }}">
+    <div style="position:relative;z-index:1;max-width:1440px;margin:0 auto;padding:0 0 40px">
+      <div style="text-align:center;padding:0 20px 14px">
+        <div class="halftone" style="display:inline-block;padding:14px 26px 12px;border-radius:24px;position:relative">
+          <span aria-hidden="true" class="note1" style="position:absolute;left:-14px;top:8px;font-size:22px;color:#929DEB">♪</span><span aria-hidden="true" class="note2" style="position:absolute;right:-12px;top:22px;font-size:18px;color:#BCA2E5">✦</span>
+          <h1 style="margin:0;font-family:'Dela Gothic One';font-weight:400;font-size:clamp(32px,4vw,54px);line-height:1.05;color:#2D3561;letter-spacing:.02em">SORAOTO TOWN</h1>
+          <p style="margin:2px 0 0;font-size:14px;font-weight:700;letter-spacing:.3em;color:#929DEB">ソラオトタウン</p>
+        </div>
+        <p style="margin:8px 0 0;font-size:18px;font-weight:700">A little Mikrokosmos of art, music &amp; happy moments.</p>
+        <p style="margin:4px 0 0;font-size:15px;font-weight:500">Ten little places, one shared sky. Pick a sign and come wander around!</p>
+      </div>
+      <div style="position:relative;overflow:hidden;border-top:4px solid #2D3561;border-bottom:4px solid #2D3561">
+        <div style="position:relative;width:100%;aspect-ratio:1440/900;transform:{{camT}};transform-origin:{{camO}};transition:transform .9s cubic-bezier(.6,0,.3,1),filter .9s ease;filter:{{camF}}">
+          <svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 1440 900" style="position:absolute;inset:0;display:block">
+            <defs>
+              <linearGradient id="citySky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F68D0"></stop><stop offset=".6" stop-color="#5FB4F0"></stop><stop offset="1" stop-color="#D6EEFB"></stop></linearGradient>
+              <linearGradient id="road2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9CB6D6"></stop><stop offset="1" stop-color="#5D6F8E"></stop></linearGradient>
+              <clipPath id="bbL1"><rect x="22" y="70" width="196" height="132"></rect></clipPath>
+              <clipPath id="bbL2"><rect x="252" y="188" width="148" height="196"></rect></clipPath>
+              <clipPath id="bbR1"><rect x="1222" y="70" width="196" height="132"></rect></clipPath>
+              <clipPath id="win1"><rect x="34" y="604" width="84" height="76"></rect></clipPath>
+              <clipPath id="win2"><rect x="124" y="604" width="84" height="76"></rect></clipPath>
+              <clipPath id="tickClip"><rect x="244" y="386" width="164" height="26"></rect></clipPath>
+              <clipPath id="ych"><rect x="440" y="300" width="100" height="120"></rect></clipPath>
+            </defs>
+            <rect width="1440" height="900" fill="url(#citySky)"></rect>
+            <g class="birds" fill="#FFFFFF"><circle cx="560" cy="120" r="34"></circle><circle cx="600" cy="96" r="46"></circle><circle cx="650" cy="122" r="32"></circle><rect x="530" y="120" width="150" height="34" rx="17"></rect><circle cx="900" cy="200" r="26"></circle><circle cx="935" cy="182" r="36"></circle><rect x="876" y="200" width="100" height="26" rx="13"></rect></g>
+            <g class="plane"><path d="M0 0 L60 -6 L70 0 L60 6Z M24 -2 L10 -26 L20 -26 L40 -2Z M24 2 L10 26 L20 26 L40 2Z M56 -2 L50 -12 L56 -12 L64 -2Z" fill="#F7F8FF" stroke="#2D3561" stroke-width="2"></path></g>
+            <g stroke="#2D3561" stroke-width="2">
+              <rect x="560" y="380" width="50" height="180" fill="#FFD9C7"></rect><rect x="612" y="420" width="44" height="140" fill="#E2D6FA"></rect><rect x="660" y="450" width="40" height="110" fill="#FFE9DC"></rect>
+              <rect x="740" y="440" width="40" height="120" fill="#FFF6CC"></rect><rect x="784" y="400" width="48" height="160" fill="#FFD9C7"></rect><rect x="836" y="360" width="50" height="200" fill="#E2D6FA"></rect>
+              <rect x="570" y="400" width="30" height="16" fill="#929DEB"></rect><rect x="846" y="380" width="30" height="16" fill="#FFE58A"></rect>
+            </g>
+            <path d="M200 900 L690 548 L750 548 L1240 900Z" fill="url(#road2)"></path>
+            <path d="M0 720 L560 560 L690 548 L200 900 L0 900Z" fill="#E6E3F5"></path>
+            <path d="M1440 720 L880 560 L750 548 L1240 900 L1440 900Z" fill="#E6E3F5"></path>
+            <path d="M1060 900 L742 548 L752 548 L1150 900Z" fill="#B9CB92"></path>
+            <g fill="#FFFFFF" opacity=".95"><path d="M330 840 L420 840 L400 870 L300 870Z"></path><path d="M470 840 L560 840 L550 870 L450 870Z"></path><path d="M610 840 L700 840 L700 870 L600 870Z"></path><path d="M750 840 L840 840 L850 870 L750 870Z"></path><path d="M890 840 L980 840 L1000 870 L900 870Z"></path></g>
+            <path d="M720 560 L720 820" stroke="#FFFFFF" stroke-width="5" stroke-dasharray="26 22"></path>
+            <g stroke="#2D3561" stroke-width="3">
+              <rect x="420" y="250" width="140" height="330" fill="#FFC4A3"></rect>
+              <rect x="432" y="262" width="116" height="30" fill="#2D3561"></rect>
+              <rect x="440" y="300" width="100" height="120" fill="#F7F8FF"></rect>
+              <rect x="430" y="470" width="120" height="70" fill="#FFF6CC"></rect>
+              <rect x="230" y="150" width="190" height="460" fill="#FFE9DC"></rect>
+              <rect x="244" y="180" width="164" height="212" fill="#2D3561"></rect>
+              <g fill="#AFCBFF"><rect x="250" y="420" width="40" height="30"></rect><rect x="306" y="420" width="40" height="30"></rect><rect x="362" y="420" width="40" height="30"></rect><rect x="250" y="470" width="40" height="30"></rect><rect x="306" y="470" width="40" height="30"></rect><rect x="362" y="470" width="40" height="30"></rect></g>
+              <rect x="0" y="0" width="232" height="740" fill="#F7F8FF"></rect>
+              <rect x="14" y="62" width="212" height="148" fill="#2D3561"></rect>
+              <rect x="14" y="220" width="212" height="44" fill="#929DEB"></rect>
+              <g fill="#AFCBFF"><rect x="24" y="290" width="54" height="40"></rect><rect x="92" y="290" width="54" height="40"></rect><rect x="160" y="290" width="54" height="40"></rect><rect x="24" y="350" width="54" height="40"></rect><rect x="92" y="350" width="54" height="40"></rect><rect x="160" y="350" width="54" height="40"></rect><rect x="24" y="410" width="54" height="40"></rect><rect x="92" y="410" width="54" height="40"></rect><rect x="160" y="410" width="54" height="40"></rect></g>
+              <rect x="10" y="548" width="214" height="34" fill="#BCA2E5"></rect>
+              <rect x="26" y="596" width="190" height="92" fill="#F7F8FF"></rect>
+              <rect x="246" y="610" width="70" height="120" rx="6" fill="#929DEB"></rect><rect x="256" y="622" width="50" height="56" fill="#F7F8FF"></rect>
+              <rect x="1208" y="0" width="232" height="740" fill="#BFF0DA"></rect>
+              <rect x="1214" y="62" width="212" height="148" fill="#2D3561"></rect>
+              <rect x="1214" y="220" width="212" height="44" fill="#7F8CE3"></rect>
+              <g fill="#FFF6CC"><rect x="1224" y="290" width="54" height="40"></rect><rect x="1292" y="290" width="54" height="40"></rect><rect x="1360" y="290" width="54" height="40"></rect><rect x="1224" y="350" width="54" height="40"></rect><rect x="1292" y="350" width="54" height="40"></rect><rect x="1360" y="350" width="54" height="40"></rect></g>
+              <rect x="1216" y="548" width="214" height="34" fill="#929DEB"></rect>
+              <rect x="1230" y="596" width="186" height="92" fill="#F7F8FF"></rect>
+              <rect x="1170" y="640" width="34" height="70" rx="8" fill="#929DEB"></rect>
+              <rect x="1020" y="170" width="188" height="440" fill="#FFF6CC"></rect>
+              <rect x="1034" y="196" width="160" height="110" rx="55" fill="#BCA2E5"></rect>
+              <g fill="#AFCBFF"><rect x="1040" y="340" width="40" height="30"></rect><rect x="1096" y="340" width="40" height="30"></rect><rect x="1152" y="340" width="40" height="30"></rect><rect x="1040" y="390" width="40" height="30"></rect><rect x="1096" y="390" width="40" height="30"></rect><rect x="1152" y="390" width="40" height="30"></rect></g>
+              <rect x="1030" y="520" width="168" height="26" fill="#B9CB92"></rect>
+              <rect x="880" y="260" width="140" height="320" fill="#FFD9C7"></rect>
+              <rect x="888" y="276" width="124" height="34" fill="#2D3561"></rect>
+              <rect x="900" y="520" width="80" height="60" fill="#F7F8FF"></rect><rect x="900" y="508" width="80" height="14" fill="#7F8CE3"></rect>
+              <rect x="1000" y="640" width="160" height="10" fill="#5A6488"></rect><rect x="1004" y="650" width="8" height="90" fill="#5A6488"></rect><rect x="1146" y="650" width="8" height="90" fill="#5A6488"></rect>
+              <rect x="1020" y="660" width="56" height="64" fill="#F7F8FF"></rect><rect x="1084" y="660" width="56" height="64" fill="#FFE9DC"></rect>
+              <rect x="1030" y="728" width="110" height="10" fill="#B48E6E"></rect>
+            </g>
+            <image href="/_blob/48b3474ac3a96df5eff0247f8ec55407" x="22" y="70" width="196" height="132" clip-path="url(#bbL1)" preserveAspectRatio="xMidYMid slice"></image>
+            <image href="/_blob/452449bf062ca9691b72c20f662fcd54" x="252" y="188" width="148" height="196" clip-path="url(#bbL2)" preserveAspectRatio="xMidYMin slice"></image>
+            <image href="/_blob/47b2e4236456371ee1d9d48cba82894d" x="1222" y="70" width="196" height="132" clip-path="url(#bbR1)" preserveAspectRatio="xMidYMid slice"></image>
+            <image href="/_blob/8eab8dd44041adc7ee597b2e8c461be4" x="34" y="604" width="84" height="76" clip-path="url(#win1)" preserveAspectRatio="xMidYMid slice"></image>
+            <image href="/_blob/1efe6cc521f5063bdc397788846f9db4" x="124" y="604" width="84" height="76" clip-path="url(#win2)" preserveAspectRatio="xMidYMid slice"></image>
+            <image href="/_blob/30f6e8545075086555abeabeee2dc1fb" x="440" y="300" width="100" height="120" clip-path="url(#ych)" preserveAspectRatio="xMidYMin slice"></image>
+            <circle cx="1320" cy="136" r="26" fill="#F7F8FF" opacity=".85"></circle><path d="M1311 122 L1336 136 L1311 150Z" fill="#2D3561"></path>
+            <g font-family="Dela Gothic One" text-anchor="middle" dominant-baseline="middle">
+              <text x="120" y="243" font-size="22" fill="#F7F8FF">EUPHORIA STUDIO</text>
+              <text x="1320" y="243" font-size="22" fill="#F7F8FF">MAGIC SHOP</text>
+              <text x="117" y="566" font-size="15" fill="#2D3561">MASCOT LAB</text>
+              <text x="1323" y="566" font-size="18" fill="#F7F8FF">YET TO COME STN</text>
+              <text x="490" y="278" font-size="18" fill="#FFE58A">PARADISE</text>
+              <text x="490" y="494" font-size="13" fill="#2D3561">CORNER</text>
+              <text x="490" y="514" font-size="13" fill="#2D3561">YCH &amp; MORE</text>
+              <text x="1114" y="240" font-size="17" fill="#2D3561">MIKROKOSMOS</text>
+              <text x="1114" y="268" font-size="12" fill="#2D3561">MATCHA · ABOUT ME</text>
+              <text x="1114" y="534" font-size="13" fill="#2D3561">ROOM</text>
+              <text x="950" y="294" font-size="15" fill="#FFE58A">NOTICE BOARD</text>
+              <text x="940" y="550" font-size="12" fill="#2D3561">TERMS</text>
+              <text x="281" y="700" font-size="11" fill="#F7F8FF">PRICE</text>
+              <text x="1080" y="628" font-size="12" fill="#2D3561">SPRING DAY GARDEN</text>
+            </g>
+            <g fill="#FFE58A"><text x="1048" y="694" font-size="22">★</text><text x="1112" y="694" font-size="22">★</text></g>
+            <g><rect x="258" y="632" width="10" height="20" fill="#AFCBFF"></rect><rect x="274" y="632" width="10" height="20" fill="#FFE58A"></rect><rect x="290" y="632" width="10" height="20" fill="#BFF0DA"></rect><rect x="258" y="656" width="10" height="20" fill="#BCA2E5"></rect><rect x="274" y="656" width="10" height="20" fill="#AFCBFF"></rect><rect x="290" y="656" width="10" height="20" fill="#FFE58A"></rect></g>
+            <rect x="244" y="386" width="164" height="26" fill="#2D3561"></rect><g clip-path="url(#tickClip)"><g class="ticker" font-family="Dela Gothic One" font-size="15" fill="#FFE58A"><text x="248" y="405">SERENDIPITY GALLERY · SERENDIPITY GALLERY ·</text></g></g>
+            <g stroke="#2D3561" fill="none"><path d="M560 200 V600 M880 200 V600" stroke-width="7"></path><path d="M540 230 H580 M860 230 H900" stroke-width="4"></path><path d="M232 260 Q400 300 560 230 Q720 270 880 230 Q1040 290 1208 250" stroke-width="2"></path><path d="M232 280 Q400 320 560 246 Q720 290 880 246 Q1040 310 1208 268" stroke-width="2"></path></g>
+            <g stroke="#2D3561" stroke-width="3"><path d="M360 860 V650" stroke="#8E6B50" stroke-width="10"></path><path d="M1100 860 V700" stroke="#8E6B50" stroke-width="8"></path></g>
+            <g fill="#B9CB92" stroke="#2D3561" stroke-width="3"><circle cx="330" cy="620" r="44"></circle><circle cx="390" cy="610" r="50"></circle><circle cx="360" cy="570" r="42"></circle></g>
+                      </svg>
+          <sc-for list="{{motes}}" as="m" hint-placeholder-count="10">
+            <span aria-hidden="true" class="mote" style="position:absolute;left:{{m.left}};top:{{m.top}};width:{{m.size}};height:{{m.size}};border-radius:50%;background:#FFF7DE;box-shadow:0 0 10px 3px rgba(255,236,190,.8);animation-duration:{{m.dur}};animation-delay:{{m.delay}}"></span>
+          </sc-for>
+          <sc-for list="{{rooms}}" as="r" hint-placeholder-count="6">
+            <button class="spot" onClick="{{r.open}}" style="position:absolute;left:{{r.x}};top:{{r.y}};transform:translate(-50%,-50%);font-family:inherit;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;padding:7px 16px 7px 10px;border-radius:999px;border:3px solid #2D3561;background:#F7F8FF;color:#2D3561;cursor:pointer;min-height:44px;white-space:nowrap;box-shadow:0 0 0 4px rgba(247,248,255,.55),0 0 18px rgba(188,162,229,.9)">
+              <span class="pulse" aria-hidden="true" style="width:14px;height:14px;border-radius:50%;background:{{r.dot}};border:2px solid #2D3561;flex:none"></span><span style="display:flex;flex-direction:column;text-align:left;line-height:1.15"><span style="font-family:'Dela Gothic One';font-weight:400;font-size:13px;letter-spacing:.02em">{{r.name}}</span><span style="font-size:11px;font-weight:700;color:#5A6488">{{r.svc}}</span></span>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+      <div class="mlist" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:16px">
+        <sc-for list="{{rooms}}" as="r" hint-placeholder-count="10">
+          <button onClick="{{r.open}}" style="font-family:inherit;text-align:left;padding:12px;border-radius:16px;border:3px solid #2D3561;background:#F7F8FF;color:#2D3561;cursor:pointer;min-height:64px;display:flex;flex-direction:column;gap:4px">
+            <span aria-hidden="true" style="width:14px;height:14px;border-radius:50%;background:{{r.dot}};border:2px solid #2D3561"></span>
+            <span style="font-family:'Dela Gothic One';font-size:14px;line-height:1.15">{{r.name}}</span>
+            <span style="font-size:12px;font-weight:700;color:#5A6488">{{r.svc}}</span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{isRoom}}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;z-index:4;display:flex;align-items:flex-start;justify-content:center;padding:120px 20px 40px;background:rgba(81,72,121,.28);overflow-y:auto">
+      <div style="position:relative;width:min(1120px,100%);background-color:#F7F8FF;background-image:repeating-linear-gradient(#F7F8FF 0 34px,#E3EEF7 34px 36px);border:4px solid #2D3561;border-radius:10px;transform:rotate(-.6deg)">
+        <span aria-hidden="true" style="position:absolute;top:-16px;left:40px;width:110px;height:30px;background:#FFE58A;opacity:.85;transform:rotate(-6deg)"></span>
+        <span aria-hidden="true" style="position:absolute;top:-16px;right:40px;width:110px;height:30px;background:#AFCBFF;opacity:.85;transform:rotate(5deg)"></span>
+        <div style="padding:30px 32px 10px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:14px">
+          <div>
+            <h2 style="margin:0;font-family:'Dela Gothic One';font-weight:400;font-size:clamp(30px,3.6vw,46px);background:{{room.color}};display:inline-block;padding:2px 12px">{{room.name}}</h2>
+            <p style="margin:8px 0 0;font-size:14px;font-weight:700;letter-spacing:.06em;color:#5A6488;text-transform:uppercase">{{room.svc}}</p>
+            <p style="margin:10px 0 0;font-size:17px">{{room.desc}}</p>
+          </div>
+          <button onClick="{{back}}" style="font-family:inherit;font-weight:700;font-size:15px;padding:12px 20px;border-radius:999px;border:3px solid #2D3561;background:#F7F8FF;color:#2D3561;cursor:pointer;min-height:44px">Back to the room</button>
+        </div>
+        <sc-if value="{{room.hasTabs}}" hint-placeholder-val="{{ false }}">
+          <div role="group" aria-label="Choose a service" style="padding:12px 32px 0;display:flex;flex-wrap:wrap;gap:8px">
+            <sc-for list="{{roomTabs}}" as="t" hint-placeholder-count="4">
+              <button onClick="{{t.pick}}" style="font-family:inherit;font-weight:700;font-size:15px;padding:10px 18px;border-radius:999px;border:3px solid #2D3561;background:{{t.bg}};color:{{t.fg}};cursor:pointer;min-height:44px">{{t.label}}</button>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{isGeneric}}" hint-placeholder-val="{{ true }}">
+        <div style="padding:18px 32px 32px;display:flex;flex-wrap:wrap;gap:28px">
+          <sc-if value="{{room.hasVids}}" hint-placeholder-val="{{ false }}">
+            <div style="flex:2 1 480px;display:flex;flex-direction:column;gap:18px">
+              <sc-for list="{{room.vids}}" as="v" hint-placeholder-count="3">
+                <figure style="margin:0;border:3px solid #2D3561;background:#fff;padding:8px 8px 4px">
+                  <video src="{{v.src}}" poster="{{v.poster}}" autoplay="autoplay" muted="muted" loop="loop" playsinline="playsinline" controls="controls" preload="metadata" style="width:100%;aspect-ratio:16/9;display:block;background:#2D3561"></video>
+                  <figcaption style="padding:6px 2px;font-weight:700;font-size:14px">{{v.name}}</figcaption>
+                </figure>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{room.hasPics}}" hint-placeholder-val="{{ true }}">
+          <div style="flex:2 1 480px;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px">
+            <sc-for list="{{room.pics}}" as="pc" hint-placeholder-count="4">
+              <figure style="margin:0;border:3px solid #2D3561;background:#fff;padding:8px 8px 4px;transform:rotate({{pc.tilt}})">
+                <img src="{{pc.src}}" alt="{{pc.alt}}" style="width:100%;aspect-ratio:{{pc.ar}};object-fit:cover;object-position:top;display:block">
+                <figcaption style="padding:6px 2px;font-weight:700;font-size:14px">{{pc.name}}</figcaption>
+              </figure>
+            </sc-for>
+          </div>
+          </sc-if>
+          <div style="flex:1 1 280px;display:flex;flex-direction:column;gap:8px">
+            <sc-for list="{{room.lines}}" as="ln" hint-placeholder-count="4">
+              <sc-if value="{{ln.head}}" hint-placeholder-val="{{ false }}"><h3 style="margin:14px 0 2px;font-family:'Dela Gothic One';font-weight:400;font-size:18px">{{ln.a}}</h3></sc-if>
+              <sc-if value="{{ln.row}}" hint-placeholder-val="{{ true }}"><div style="display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:2px dashed #2D3561;font-size:15px;line-height:1.45"><span>{{ln.a}}</span><b style="white-space:nowrap">{{ln.b}}</b></div></sc-if>
+            </sc-for>
+            <p style="margin:6px 0 0;font-size:14px;line-height:1.6">{{room.note}}</p>
+            <a href="#" style="align-self:flex-start;margin-top:8px;background:#FF8A73;color:#2D3561;text-decoration:none;font-weight:700;padding:14px 24px;border-radius:999px;font-size:16px">Start an order</a>
+          </div>
+        </div>
+        </sc-if>
+        <sc-if value="{{isOrder}}" hint-placeholder-val="{{ false }}">
+          <div style="padding:18px 32px 32px;display:flex;flex-wrap:wrap;gap:28px">
+            <div style="flex:3 1 520px;display:flex;flex-direction:column;gap:16px">
+              <h3 style="margin:0;font-family:'Dela Gothic One';font-weight:400;font-size:20px">1 · Pick your ticket</h3>
+              <div role="group" aria-label="Service" style="display:flex;flex-wrap:wrap;gap:8px">
+                <sc-for list="{{est.services}}" as="o" hint-placeholder-count="9">
+                  <button onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="font-family:inherit;font-weight:700;font-size:14px;padding:9px 14px;border-radius:999px;border:3px solid #2D3561;background:{{o.bg}};color:#2D3561;cursor:pointer;min-height:44px">{{o.label}}</button>
+                </sc-for>
+              </div>
+              <h3 style="margin:6px 0 0;font-family:'Dela Gothic One';font-weight:400;font-size:20px">2 · Size</h3>
+              <div role="group" aria-label="Size" style="display:flex;flex-wrap:wrap;gap:8px">
+                <sc-for list="{{est.opts}}" as="o" hint-placeholder-count="4">
+                  <button onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="font-family:inherit;font-weight:700;font-size:14px;padding:9px 14px;border-radius:14px;border:3px solid #2D3561;background:{{o.bg}};color:#2D3561;cursor:pointer;min-height:44px">{{o.label}} · ${{o.price}}</button>
+                </sc-for>
+              </div>
+              <h3 style="margin:6px 0 0;font-family:'Dela Gothic One';font-weight:400;font-size:20px">3 · Add-ons</h3>
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <sc-for list="{{est.addons}}" as="a" hint-placeholder-count="4">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:2px dashed #2D3561">
+                    <span style="font-size:15px">{{a.label}} <b>{{a.priceLabel}}</b></span>
+                    <span style="display:flex;align-items:center;gap:8px">
+                      <button onClick="{{a.minus}}" aria-label="Less {{a.label}}" style="width:36px;height:36px;border-radius:50%;border:2px solid #2D3561;background:#F7F8FF;color:#2D3561;font-size:18px;font-weight:700;cursor:pointer">−</button>
+                      <b style="min-width:18px;text-align:center">{{a.qty}}</b>
+                      <button onClick="{{a.plus}}" aria-label="More {{a.label}}" style="width:36px;height:36px;border-radius:50%;border:2px solid #2D3561;background:#FFE58A;color:#2D3561;font-size:18px;font-weight:700;cursor:pointer">+</button>
+                    </span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+            <div style="flex:2 1 320px;display:flex;flex-direction:column;gap:12px">
+              <div style="background:#2D3561;color:#F7F8FF;border-radius:20px;padding:20px;position:relative;overflow:hidden">
+                <span style="font-size:12px;font-weight:700;letter-spacing:.12em;color:#FFE58A">YOUR TICKET · ESTIMATE</span>
+                <p style="margin:6px 0 2px;font-size:15px">{{est.summary}}</p>
+                <sc-for list="{{est.lines}}" as="l" hint-placeholder-count="2"><p style="margin:2px 0;font-size:13px;color:#CFE4FF">+ {{l}}</p></sc-for>
+                <p style="margin:10px 0 0;font-family:'Dela Gothic One';font-size:40px;line-height:1">${{est.total}}<span style="font-size:15px;font-family:'Zen Maru Gothic'">{{est.fromNote}}</span></p>
+              </div>
+              <label style="display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700">Your name or username<input type="text" placeholder="e.g. skyfox" style="font-family:inherit;font-size:15px;padding:10px 12px;border-radius:12px;border:2px solid #2D3561;background:#fff"></label>
+              <label style="display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700">Email<input type="email" placeholder="you@email.com" style="font-family:inherit;font-size:15px;padding:10px 12px;border-radius:12px;border:2px solid #2D3561;background:#fff"></label>
+              <label style="display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700">Tell me about your character<textarea rows="3" placeholder="Links to refs, pose, mood, deadline…" style="font-family:inherit;font-size:15px;padding:10px 12px;border-radius:12px;border:2px solid #2D3561;background:#fff;resize:vertical"></textarea></label>
+              <label style="display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.5"><input type="checkbox" onChange="{{est.agree}}" style="width:20px;height:20px;margin-top:2px;accent-color:#2D3561">I've read the Notice Board (TOS): payment is 100% upfront and non-refundable.</label>
+              <sc-if value="{{est.canPay}}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:8px">
+                  <button onClick="{{est.payPaypal}}" style="font-family:inherit;font-weight:700;font-size:16px;padding:14px;border-radius:14px;border:3px solid #2D3561;background:#FFC83D;color:#2D3561;cursor:pointer">Pay ${{est.total}} with PayPal · card OK</button>
+                  <button onClick="{{est.payKofi}}" style="font-family:inherit;font-weight:700;font-size:16px;padding:14px;border-radius:14px;border:3px solid #2D3561;background:#8FC1FF;color:#2D3561;cursor:pointer">Pay ${{est.total}} with Ko-fi</button>
+                </div>
+              </sc-if>
+              <sc-if value="{{est.cantPay}}" hint-placeholder-val="{{ true }}">
+                <p style="margin:0;font-size:13px;color:#5A6488">Tick the box above to unlock payment.</p>
+              </sc-if>
+              <sc-if value="{{est.paid}}" hint-placeholder-val="{{ false }}">
+                <p role="status" style="margin:0;padding:12px;border-radius:12px;background:#E4EFCD;font-size:14px;font-weight:700">{{est.paidMsg}}</p>
+              </sc-if>
+              <p style="margin:0;font-size:12px;color:#5A6488;line-height:1.5">Prices are estimates in USD. "From" items may change once I see your refs, and I'll always ask before anything changes 💜</p>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{isReviews}}" hint-placeholder-val="{{ false }}">
+          <div style="padding:10px 32px 32px;display:flex;flex-direction:column;gap:22px">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:18px;background:#E4EFCD;border:3px solid #2D3561;border-radius:22px;padding:18px 22px">
+              <div style="flex:1 1 260px">
+                <p style="margin:0;font-size:13px;font-weight:700;letter-spacing:.1em;color:#5A6488">Little memories from our clients ♡</p>
+                <p style="margin:4px 0 0;font-family:'Dela Gothic One';font-size:26px;line-height:1.15">{{rv.count}} happy memories and counting!</p>
+                <p style="margin:4px 0 0;font-size:14px">Made with love, appreciated with matcha.</p>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:flex-start;gap:4px">
+                <div style="display:flex;gap:2px">
+                  <sc-for list="{{rv.avgCups}}" as="c" hint-placeholder-count="5"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9 H17 V14 Q17 19 10.5 19 Q4 19 4 14 Z" fill="{{c.fill}}" stroke="#2D3561" stroke-width="1.6" stroke-linejoin="round"></path><path d="M17 10.5 H18.5 Q20.5 10.5 20.5 12.5 Q20.5 14.5 18.5 14.5 H16.8" fill="none" stroke="#2D3561" stroke-width="1.6"></path><path d="M3 21 H18" stroke="#2D3561" stroke-width="1.6" stroke-linecap="round"></path><path d="M8 4 Q7 5.5 8 7 M12 3.5 Q11 5 12 6.5" fill="none" stroke="{{c.steam}}" stroke-width="1.4" stroke-linecap="round"></path></svg></sc-for>
+                </div>
+                <span style="font-weight:700;font-size:15px">{{rv.avg}}/5 cups · from {{rv.rated}} rated reviews</span>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px">
+              <sc-for list="{{rv.cards}}" as="r" hint-placeholder-count="6">
+                <article style="background:#fff;border:3px solid #2D3561;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:0 4px 0 {{r.shadow}}">
+                  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+                    <b style="font-size:15px">{{r.name}}</b><span style="font-size:12px;color:#5A6488">{{r.date}}</span>
+                  </div>
+                  <sc-if value="{{r.hasSvc}}" hint-placeholder-val="{{ false }}"><span style="align-self:flex-start;font-size:12px;font-weight:700;background:{{r.shadow}};border-radius:999px;padding:3px 10px">{{r.service}}</span></sc-if>
+                  <sc-if value="{{r.hasRating}}" hint-placeholder-val="{{ true }}">
+                    <div style="display:flex;align-items:center;gap:2px" role="img" aria-label="{{r.rating}} out of 5 matcha cups">
+                      <sc-for list="{{r.cups}}" as="c" hint-placeholder-count="5"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9 H17 V14 Q17 19 10.5 19 Q4 19 4 14 Z" fill="{{c.fill}}" stroke="#2D3561" stroke-width="1.6" stroke-linejoin="round"></path><path d="M17 10.5 H18.5 Q20.5 10.5 20.5 12.5 Q20.5 14.5 18.5 14.5 H16.8" fill="none" stroke="#2D3561" stroke-width="1.6"></path><path d="M3 21 H18" stroke="#2D3561" stroke-width="1.6" stroke-linecap="round"></path><path d="M8 4 Q7 5.5 8 7 M12 3.5 Q11 5 12 6.5" fill="none" stroke="{{c.steam}}" stroke-width="1.4" stroke-linecap="round"></path></svg></sc-for>
+                      <span style="margin-left:6px;font-size:12px;font-weight:700">{{r.rating}}/5 cups</span>
+                    </div>
+                  </sc-if>
+                  <p style="margin:0;font-size:14px;line-height:1.6">{{r.text}}</p>
+                </article>
+              </sc-for>
+            </div>
+            <sc-if value="{{rv.more}}" hint-placeholder-val="{{ true }}">
+              <button onClick="{{rv.showMore}}" style="align-self:center;font-family:inherit;font-weight:700;font-size:15px;padding:12px 22px;border-radius:999px;border:3px solid #2D3561;background:#FFE6EF;color:#2D3561;cursor:pointer">Show more memories ({{rv.left}} more)</button>
+            </sc-if>
+            <div style="display:flex;flex-wrap:wrap;gap:24px;background:#FFF6CC;border:3px solid #2D3561;border-radius:22px;padding:20px 22px">
+              <div style="flex:1 1 260px">
+                <h3 style="margin:0;font-family:'Dela Gothic One';font-weight:400;font-size:22px">Leave a little review</h3>
+                <p style="margin:8px 0 0;font-size:15px;line-height:1.6">Have we created something together? I'd love to hear about your experience! Leave me a little note and a cup of matcha &gt;"&lt;</p>
+              </div>
+              <sc-if value="{{rv.notSent}}" hint-placeholder-val="{{ true }}">
+                <div style="flex:2 1 380px;display:flex;flex-direction:column;gap:10px">
+                  <label style="display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700">Display name / username<input type="text" onChange="{{rv.setName}}" placeholder="e.g. skyfox" style="font-family:inherit;font-size:15px;padding:10px 12px;border-radius:12px;border:2px solid #2D3561;background:#fff"></label>
+                  <label style="display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700">Service purchased
+                    <select onChange="{{rv.setSvc}}" style="font-family:inherit;font-size:15px;padding:10px 12px;border-radius:12px;border:2px solid #2D3561;background:#fff">
+                      <option value="">Choose one</option><option>Live2D Model</option><option>Rigging Model</option><option>Mascot Design</option><option>Anime Illustration</option><option>Couple Illustration</option><option>Simple Illustration</option><option>Skeb Illustration</option><option>GTA 6 YCH</option><option>YCH Boba Book</option><option>Other</option>
+                    </select>
+                  </label>
+                  <div style="display:flex;flex-direction:column;gap:4px">
+                    <span style="font-size:14px;font-weight:700">Matcha cup rating</span>
+                    <div role="radiogroup" aria-label="Rating in matcha cups" style="display:flex;align-items:center;gap:4px;flex-wrap:wrap">
+                      <sc-for list="{{rv.picker}}" as="c" hint-placeholder-count="5">
+                        <button class="cupbtn" role="radio" aria-checked="{{c.on}}" aria-label="{{c.label}}" onClick="{{c.pick}}" style="width:44px;height:44px;border-radius:12px;border:none;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9 H17 V14 Q17 19 10.5 19 Q4 19 4 14 Z" fill="{{c.fill}}" stroke="#2D3561" stroke-width="1.6" stroke-linejoin="round"></path><path d="M17 10.5 H18.5 Q20.5 10.5 20.5 12.5 Q20.5 14.5 18.5 14.5 H16.8" fill="none" stroke="#2D3561" stroke-width="1.6"></path><path d="M3 21 H18" stroke="#2D3561" stroke-width="1.6" stroke-linecap="round"></path><path d="M8 4 Q7 5.5 8 7 M12 3.5 Q11 5 12 6.5" fill="none" stroke="{{c.steam}}" stroke-width="1.4" stroke-linecap="round"></path></svg></button>
+                      </sc-for>
+                      <span style="font-size:14px;font-weight:700;margin-left:4px">{{rv.pickLabel}}</span>
+                    </div>
+                  </div>
+                  <label style="display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700">Your review<textarea rows="4" onChange="{{rv.setText}}" style="font-family:inherit;font-size:15px;padding:10px 12px;border-radius:12px;border:2px solid #2D3561;background:#fff;resize:vertical"></textarea></label>
+                  <label style="display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700">Project image (optional)<input type="file" accept="image/*" style="font-family:inherit;font-size:14px"></label>
+                  <label aria-hidden="true" style="position:absolute;left:-9999px">Leave this empty<input type="text" tabindex="-1" autocomplete="off" onChange="{{rv.setTrap}}"></label>
+                  <sc-if value="{{rv.hasErr}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin:0;font-size:14px;font-weight:700;color:#B4412E">{{rv.err}}</p></sc-if>
+                  <button onClick="{{rv.submit}}" style="align-self:flex-start;font-family:inherit;font-weight:700;font-size:16px;padding:14px 24px;border-radius:999px;border:3px solid #2D3561;background:#FF8A73;color:#2D3561;cursor:pointer">Send My Little Review ♡</button>
+                </div>
+              </sc-if>
+              <sc-if value="{{rv.sent}}" hint-placeholder-val="{{ false }}">
+                <p role="status" style="flex:2 1 380px;margin:0;font-size:17px;font-weight:700;line-height:1.6;align-self:center">Thank you for sharing your little memory with me! Your review has been received 💜</p>
+              </sc-if>
+            </div>
+            <details style="border:3px dashed #2D3561;border-radius:18px;padding:14px 18px;background:#F7F8FF">
+              <summary style="cursor:pointer;font-weight:700">Owner view (demo) · {{rv.pendingCount}} waiting for approval</summary>
+              <p style="margin:8px 0;font-size:13px;color:#5A6488">Only Kinata sees this on the real site. New reviews wait here until approved.</p>
+              <div style="display:flex;flex-direction:column;gap:10px">
+                <sc-for list="{{rv.pending}}" as="p" hint-placeholder-count="1">
+                  <div style="background:#fff;border:2px solid #2D3561;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px">
+                    <b style="font-size:14px">{{p.name}} · {{p.service}} · {{p.ratingLabel}}</b>
+                    <p style="margin:0;font-size:14px;line-height:1.5">{{p.text}}</p>
+                    <sc-if value="{{p.hasNote}}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:12px;color:#B4412E">{{p.note}}</p></sc-if>
+                    <div style="display:flex;gap:8px">
+                      <button onClick="{{p.approve}}" style="font-family:inherit;font-weight:700;font-size:13px;padding:8px 14px;border-radius:999px;border:2px solid #2D3561;background:#E4EFCD;color:#2D3561;cursor:pointer;min-height:40px">Approve</button>
+                      <button onClick="{{p.remove}}" style="font-family:inherit;font-weight:700;font-size:13px;padding:8px 14px;border-radius:999px;border:2px solid #2D3561;background:#FFE0D9;color:#2D3561;cursor:pointer;min-height:40px">Delete</button>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+            </details>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{showTown}}" hint-placeholder-val="{{ true }}">
+    <div class="{{townClass}}" style="position:absolute;inset:0;z-index:6;overflow:hidden;background:#5FB0EC;opacity:{{townOp}};transition:opacity .6s ease">
+      <div class="layer" style="transform:{{tSky}}">
+        <svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1C62C4"></stop><stop offset=".42" stop-color="#4EA6EA"></stop><stop offset=".7" stop-color="#B9E1F7"></stop><stop offset="1" stop-color="#E4D9F7"></stop></linearGradient>
+            <radialGradient id="sunG"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset=".18" stop-color="#FFF7DE"></stop><stop offset=".45" stop-color="#FFE3A6" stop-opacity=".45"></stop><stop offset="1" stop-color="#FFE3A6" stop-opacity="0"></stop></radialGradient>
+            <filter id="soft"><feGaussianBlur stdDeviation="2.5"></feGaussianBlur></filter>
+          </defs>
+          <rect width="1440" height="900" fill="url(#skyG)"></rect>
+          <g class="rays" fill="#FFFFFF" opacity=".09"><polygon points="1100,200 -200,520 -200,700"></polygon><polygon points="1100,200 200,900 520,900"></polygon><polygon points="1100,200 1700,900 1500,900"></polygon><polygon points="1100,200 400,-200 160,-200"></polygon><polygon points="1100,200 1700,-100 1700,60"></polygon></g>
+          <path class="contrail" d="M-60 300 L1500 110" stroke="#FFFFFF" stroke-width="3" opacity=".85" fill="none"></path>
+          <g filter="url(#soft)">
+            <g fill="#FFFFFF"><circle cx="300" cy="300" r="90"></circle><circle cx="400" cy="230" r="120"></circle><circle cx="520" cy="290" r="96"></circle><circle cx="360" cy="140" r="80"></circle><rect x="210" y="300" width="400" height="90" rx="45"></rect></g>
+            <g fill="#D9CCF2" opacity=".75"><circle cx="300" cy="360" r="60"></circle><circle cx="420" cy="370" r="70"></circle><circle cx="530" cy="350" r="56"></circle></g>
+            <g fill="#FFFFFF"><circle cx="820" cy="420" r="60"></circle><circle cx="890" cy="380" r="84"></circle><circle cx="980" cy="420" r="62"></circle><rect x="760" y="420" width="290" height="60" rx="30"></rect></g>
+            <g fill="#D9CCF2" opacity=".7"><circle cx="840" cy="465" r="40"></circle><circle cx="930" cy="470" r="46"></circle></g>
+          </g>
+          <circle cx="1100" cy="200" r="260" fill="url(#sunG)"></circle>
+          <g fill="#FFF6CC"><circle cx="930" cy="330" r="38" opacity=".18"></circle><circle cx="820" cy="415" r="16" opacity=".3"></circle><circle cx="690" cy="515" r="62" opacity=".1"></circle><circle cx="610" cy="577" r="10" opacity=".35"></circle></g>
+          <circle cx="760" cy="462" r="26" fill="none" stroke="#BFE3F5" stroke-width="3" opacity=".35"></circle>
+          <g class="birds" fill="none" stroke="#2D3561" stroke-width="3" stroke-linecap="round"><path d="M0 180 q12 -12 24 0 q12 -12 24 0"></path><path d="M60 150 q9 -9 18 0 q9 -9 18 0"></path><path d="M40 215 q8 -8 16 0 q8 -8 16 0"></path></g>
+        </svg>
+      </div>
+      <div class="layer" style="transform:{{tFar}}">
+        <svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+          <path d="M0 640 L300 640 L640 340 Q720 290 800 340 L1140 640 L1440 640 V900 H0Z" fill="#A9CDEB"></path>
+          <path d="M800 340 L1140 640 L1090 640 L790 360Z" fill="#E4D9F7" opacity=".55"></path>
+          <path d="M600 378 Q720 280 840 378 L800 366 L762 396 L720 362 L680 398 L642 368Z" fill="#fff"></path>
+          <g fill="#86AED6"><rect x="40" y="540" width="70" height="100"></rect><rect x="120" y="500" width="54" height="140"></rect><rect x="184" y="560" width="96" height="80"></rect><rect x="1140" y="530" width="64" height="110"></rect><rect x="1214" y="490" width="46" height="150"></rect><rect x="1270" y="556" width="110" height="84"></rect></g>
+          <g fill="#FFE9A8"><rect x="54" y="560" width="8" height="8"></rect><rect x="80" y="584" width="8" height="8"></rect><rect x="136" y="520" width="8" height="8"></rect><rect x="150" y="560" width="8" height="8"></rect><rect x="1156" y="552" width="8" height="8"></rect><rect x="1226" y="510" width="8" height="8"></rect><rect x="1300" y="574" width="8" height="8"></rect></g>
+          <path d="M0 628 H1440" stroke="#5A6488" stroke-width="5"></path><path d="M0 640 H1440" stroke="#5A6488" stroke-width="3"></path>
+          <g class="train"><rect x="0" y="596" width="900" height="30" rx="10" fill="#F4F8FC" stroke="#2D3561" stroke-width="3"></rect><rect x="0" y="616" width="900" height="6" fill="#7F8CE3"></rect>
+          <g fill="#2D3561"><rect x="20" y="602" width="40" height="10" rx="2"></rect><rect x="90" y="602" width="40" height="10" rx="2"></rect><rect x="160" y="602" width="40" height="10" rx="2"></rect><rect x="320" y="602" width="40" height="10" rx="2"></rect><rect x="390" y="602" width="40" height="10" rx="2"></rect><rect x="460" y="602" width="40" height="10" rx="2"></rect><rect x="620" y="602" width="40" height="10" rx="2"></rect><rect x="690" y="602" width="40" height="10" rx="2"></rect><rect x="760" y="602" width="40" height="10" rx="2"></rect></g>
+          <path d="M290 596 V626 M590 596 V626" stroke="#2D3561" stroke-width="3"></path></g>
+        </svg>
+      </div>
+      <div class="layer" style="transform:{{tMid}}">
+        <svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+          <circle cx="720" cy="520" r="96" fill="#FFF6CC" opacity=".8"></circle>
+          <g stroke="#2D3561" stroke-width="3">
+            <path d="M676 640 L764 640 M686 622 L754 622 M694 606 L746 606" fill="none"></path>
+            <rect x="660" y="500" width="120" height="90" fill="#F7F8FF"></rect><polygon points="645,500 795,500 762,468 678,468" fill="#929DEB"></polygon>
+            <rect x="700" y="530" width="40" height="60" fill="#FFE58A"></rect><path d="M720 530 V590 M700 550 H740 M700 570 H740" fill="none"></path>
+            <rect x="40" y="380" width="200" height="340" fill="#FFE9DC"></rect><polygon points="28,380 252,380 222,348 58,348" fill="#929DEB"></polygon>
+            <rect x="70" y="420" width="50" height="40" fill="#AFCBFF"></rect><rect x="160" y="420" width="50" height="40" fill="#AFCBFF"></rect><rect x="70" y="500" width="50" height="40" fill="#FFF6CC"></rect><rect x="160" y="500" width="50" height="40" fill="#AFCBFF"></rect>
+            <rect x="250" y="450" width="170" height="270" fill="#FFF6CC"></rect><polygon points="238,450 432,450 402,420 268,420" fill="#5A6488"></polygon>
+            <rect x="275" y="490" width="120" height="60" fill="#AFCBFF"></rect><rect x="262" y="600" width="146" height="24" fill="#929DEB"></rect>
+            <rect x="436" y="360" width="48" height="210" rx="6" fill="#FFE58A"></rect>
+            <rect x="1000" y="420" width="190" height="300" fill="#E2D6FA"></rect><polygon points="988,420 1202,420 1172,390 1018,390" fill="#5A6488"></polygon>
+            <rect x="1030" y="460" width="56" height="44" fill="#AFCBFF"></rect><rect x="1106" y="460" width="56" height="44" fill="#FFF6CC"></rect>
+            <rect x="1010" y="600" width="170" height="26" fill="#929DEB"></rect>
+            <rect x="1200" y="360" width="240" height="360" fill="#F7F8FF"></rect><polygon points="1188,360 1440,360 1440,326 1220,326" fill="#929DEB"></polygon>
+            <rect x="1230" y="400" width="60" height="48" fill="#AFCBFF"></rect><rect x="1320" y="400" width="60" height="48" fill="#AFCBFF"></rect><rect x="1230" y="480" width="60" height="48" fill="#FFF6CC"></rect><rect x="1320" y="480" width="60" height="48" fill="#AFCBFF"></rect>
+            <rect x="878" y="380" width="48" height="190" rx="6" fill="#BCA2E5"></rect>
+          </g>
+          <text x="460" y="466" transform="rotate(90 460 466)" text-anchor="middle" dominant-baseline="middle" font-family="Dela Gothic One" font-size="26" fill="#2D3561">SKYROOM</text>
+          <text x="902" y="476" transform="rotate(90 902 476)" text-anchor="middle" dominant-baseline="middle" font-family="Dela Gothic One" font-size="22" fill="#2D3561">LIVE2D</text>
+          <g stroke="#2D3561" fill="none"><path d="M540 290 V720 M960 290 V720" stroke-width="9"></path><path d="M515 320 H565 M515 340 H565 M935 320 H985 M935 340 H985" stroke-width="5"></path>
+          <path d="M0 300 Q270 360 540 320 Q750 360 960 320 Q1200 370 1440 300" stroke-width="2"></path><path d="M0 330 Q270 390 540 340 Q750 384 960 340 Q1200 396 1440 330" stroke-width="2"></path></g>
+        </svg>
+      </div>
+      <div class="layer" style="transform:{{tNear}};opacity:{{nearOp}}">
+        <svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+          <defs><linearGradient id="roadG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4D9F7"></stop><stop offset=".35" stop-color="#9CC3E8"></stop><stop offset="1" stop-color="#5E83B8"></stop></linearGradient></defs>
+          <rect x="0" y="700" width="1440" height="200" fill="#E6E3F5"></rect>
+          <path d="M330 900 L680 650 L760 650 L1110 900 Z" fill="url(#roadG)"></path>
+          <path d="M700 660 L740 660 L790 900 L650 900 Z" fill="#FFF7DE" opacity=".35"></path>
+          <path d="M940 900 L736 650 L748 650 L1010 900Z" fill="#B9CB92" opacity=".9"></path>
+          <g fill="#FFFFFF" opacity=".9"><path d="M450 800 L520 800 L505 830 L425 830Z"></path><path d="M560 800 L630 800 L625 830 L545 830Z"></path><path d="M670 800 L740 800 L745 830 L665 830Z"></path><path d="M780 800 L850 800 L865 830 L785 830Z"></path></g>
+          <g fill="#FFFFFF" opacity=".45"><ellipse cx="560" cy="820" rx="70" ry="8"></ellipse><ellipse cx="880" cy="780" rx="54" ry="6"></ellipse><ellipse cx="700" cy="740" rx="40" ry="5"></ellipse></g>
+          <path d="M720 660 L720 900" stroke="#fff" stroke-width="7" stroke-dasharray="34 26"></path>
+          <g stroke="#2D3561" stroke-width="3">
+            <path d="M250 560 V880" stroke-width="9"></path>
+            <rect x="170" y="560" width="160" height="24" rx="4" fill="#FFE58A" transform="rotate(28 250 572)"></rect><rect x="170" y="560" width="160" height="24" rx="4" fill="#FFE58A" transform="rotate(-28 250 572)"></rect>
+            <rect x="196" y="640" width="108" height="40" rx="20" fill="#2D3561"></rect>
+            <rect x="1150" y="600" width="130" height="240" rx="10" fill="#929DEB"></rect><rect x="1164" y="616" width="102" height="112" rx="4" fill="#F7F8FF"></rect>
+            <rect x="1176" y="630" width="14" height="34" fill="#AFCBFF"></rect><rect x="1198" y="630" width="14" height="34" fill="#FFE58A"></rect><rect x="1220" y="630" width="14" height="34" fill="#BFF0DA"></rect><rect x="1242" y="630" width="14" height="34" fill="#BCA2E5"></rect>
+            <rect x="1176" y="680" width="14" height="34" fill="#BCA2E5"></rect><rect x="1198" y="680" width="14" height="34" fill="#AFCBFF"></rect><rect x="1220" y="680" width="14" height="34" fill="#FFE58A"></rect><rect x="1242" y="680" width="14" height="34" fill="#E2D6FA"></rect>
+            <rect x="1190" y="790" width="50" height="22" rx="4" fill="#2D3561"></rect>
+          </g>
+          <circle class="blink" cx="222" cy="660" r="12" fill="#929DEB"></circle><circle cx="278" cy="660" r="12" fill="#5A6488"></circle>
+          <g stroke="#6B4A3A" stroke-width="12" fill="none" stroke-linecap="round"><path d="M-20 90 Q150 120 320 70"></path><path d="M120 106 Q170 160 250 180"></path><path d="M1460 110 Q1290 140 1120 90"></path><path d="M1320 126 Q1270 180 1190 200"></path></g>
+          <g fill="#BCA2E5"><circle cx="60" cy="70" r="46"></circle><circle cx="150" cy="96" r="54"></circle><circle cx="250" cy="70" r="44"></circle><circle cx="230" cy="170" r="40"></circle><circle cx="320" cy="60" r="34"></circle>
+          <circle cx="1380" cy="90" r="50"></circle><circle cx="1280" cy="110" r="54"></circle><circle cx="1180" cy="84" r="44"></circle><circle cx="1200" cy="190" r="40"></circle><circle cx="1110" cy="76" r="30"></circle></g>
+          <g fill="#E6DCF7"><circle cx="110" cy="56" r="26"></circle><circle cx="200" cy="120" r="22"></circle><circle cx="1330" cy="70" r="26"></circle><circle cx="1230" cy="140" r="22"></circle></g>
+        </svg>
+      </div>
+      <sc-for list="{{motes}}" as="m" hint-placeholder-count="10">
+        <span aria-hidden="true" class="mote" style="position:absolute;left:{{m.left}};top:{{m.top}};width:{{m.size}};height:{{m.size}};border-radius:50%;background:#FFF7DE;box-shadow:0 0 10px 3px rgba(255,236,190,.8);animation-duration:{{m.dur}};animation-delay:{{m.delay}}"></span>
+      </sc-for>
+      <sc-if value="{{isTitle}}" hint-placeholder-val="{{ true }}">
+        <div style="position:absolute;left:0;right:0;bottom:36px;display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 20px;text-align:center">
+          <div style="background:#F7F8FF;border:4px solid #2D3561;border-radius:22px;padding:18px 30px">
+            <h1 style="margin:0;font-family:'Dela Gothic One';font-weight:400;font-size:clamp(34px,4.6vw,58px);line-height:1">Kinatarts</h1>
+            <p style="margin:6px 0 0;font-size:16px;font-weight:700">SORAOTO TOWN · ソラオトタウン</p>
+            <p style="margin:4px 0 0;font-size:14px;font-weight:500">⁺ your cheerful artist friend | drawing with love &amp; endless music</p>
+          </div>
+          <button onClick="{{enter}}" style="font-family:inherit;font-weight:700;font-size:18px;padding:16px 34px;border-radius:999px;border:4px solid #2D3561;background:#FFE58A;color:#2D3561;cursor:pointer;min-height:52px">Walk into town</button>
+          <span style="font-size:13px;font-weight:700;background:#F7F8FF;padding:4px 12px;border-radius:999px">Move your cursor to look around</span>
+        </div>
+      </sc-if>
+    </div>
+  </sc-if>
+  <sc-if value="{{showDoors}}" hint-placeholder-val="{{ true }}">
+    <div style="position:absolute;inset:0;z-index:5">
+      <div class="shoji" style="left:0;transform:{{leftDoor}}"></div>
+      <div class="shoji" style="right:0;transform:{{rightDoor}}"></div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1320}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { stage: 'title', mx: 0, my: 0, open: false, line: 0, chars: 0, room: 0, music: 'idle', vol: 0.6, muted: false, eSvc: 0, eOpt: 0, eAdd: {}, agree: false, paid: '', rvShown: 9, rvPending: [20], rvRemoved: [], rvNew: [], fName: '', fSvc: '', fRate: 0, fText: '', fTrap: '', sent: false, err: '' }; }
+  componentWillUnmount(){ clearInterval(this.typer); clearInterval(this.tick); try { if (this.ac) this.ac.close(); } catch (e) {} clearTimeout(this.t1); clearTimeout(this.t2); clearTimeout(this.t3); clearTimeout(this.t4); }
+  lines(){ return [
+    'Oh, hi! You made it all the way up here >"< Welcome to Soraoto Town!',
+    "I'm Kinata, your cheerful artist friend. I draw Live2D models, mascots and illustrations here, usually with music on and a cup of matcha 💜",
+    'Ten little places, one shared sky. Pick a sign and come wander around!'
+  ]; }
+  type(i){
+    clearInterval(this.typer);
+    this.setState({ line: i, chars: 0 });
+    const full = this.lines()[i].length;
+    this.typer = setInterval(() => {
+      const c = this.state.chars + 1;
+      if (c >= full) { clearInterval(this.typer); }
+      this.setState({ chars: Math.min(c, full) });
+    }, 28);
+  }
+  initAudio(){
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
+    try { this.ac = this.ac || new AC(); } catch (e) { return false; }
+    if (!this.master) {
+      this.master = this.ac.createGain(); this.master.gain.value = 0.6;
+      const lp = this.ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3200;
+      const dl = this.ac.createDelay(); dl.delayTime.value = 0.36; const fb = this.ac.createGain(); fb.gain.value = 0.28;
+      this.bus = this.ac.createGain(); this.bus.connect(lp); lp.connect(this.master); lp.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(this.master);
+      this.master.connect(this.ac.destination);
+    }
+    return true;
+  }
+  tone(f, t, len, vol, type){
+    const o = this.ac.createOscillator(), g = this.ac.createGain();
+    o.type = type; o.frequency.value = f;
+    const atk = type === 'sine' ? Math.min(0.8, len * 0.4) : 0.015;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + atk); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    o.connect(g); g.connect(this.bus); o.start(t); o.stop(t + len + 0.05);
+  }
+  schedule(){
+    const beat = 60 / 76 / 2;
+    const C = [[261.63,329.63,392,493.88],[220,261.63,329.63,392],[174.61,220,261.63,329.63],[196,246.94,293.66,392]];
+    const pat = [0,1,2,3,2,1,3,2];
+    while (this.nextT < this.ac.currentTime + 0.4) {
+      const step = this.step, bar = Math.floor(step / 16) % 4, ch = C[bar], t = this.nextT;
+      if (step % 16 === 0) { ch.slice(0, 3).forEach(f => this.tone(f / 2, t, beat * 16, 0.035, 'sine')); this.tone(ch[0] / 4, t, beat * 16, 0.04, 'sine'); }
+      if (step % 2 === 0) this.tone(ch[pat[(step / 2) % 8]] * 2, t, 1.1, 0.05, 'triangle');
+      if (step % 16 === 6 || step % 16 === 13) this.tone(ch[(step + bar) % 4] * 4, t, 1.6, 0.018, 'sine');
+      this.step++; this.nextT += beat;
+    }
+  }
+  async loadTrack(){
+    if (this.buf) return this.buf;
+    for (const u of ['/_blob/782dd807d1aff11bf92aada9559cd94c', '/_blob/4e30a3c8453238d54b37677f5958ab26']) {
+      try { const r = await fetch(u); const ab = await r.arrayBuffer(); this.buf = await this.ac.decodeAudioData(ab); return this.buf; } catch (e) {}
+    }
+    return null;
+  }
+  async mpPlay(){
+    if (!this.initAudio()) return;
+    try { await this.ac.resume(); } catch (e) {}
+    if (this.src || this.tick) { this.setState({ music: 'play' }); return; }
+    this.setState({ music: 'loading' });
+    const buf = await this.loadTrack();
+    if (this.state.music !== 'loading') return;
+    if (buf) {
+      this.src = this.ac.createBufferSource(); this.src.buffer = buf; this.src.loop = true;
+      this.src.connect(this.master); this.src.start();
+    } else {
+      this.nextT = this.ac.currentTime + 0.08; this.step = 0;
+      this.tick = setInterval(() => this.schedule(), 100); this.schedule();
+    }
+    this.setState({ music: 'play' });
+  }
+  mpPause(){ if (this.ac) this.ac.suspend(); this.setState({ music: 'pause' }); }
+  setGain(){ if (!this.master) return; const v = this.state.muted ? 0 : this.state.vol; this.master.gain.setTargetAtTime(v * 0.9, this.ac.currentTime, 0.05); }
+  catalog(){ return [["Live2D model art", [["Bust up", 150], ["Half body", 250], ["Full body", 400]], [["Extra expression", 30, 0], ["Extra mascot/pet", 75, 0], ["Extra hairstyle", 75, 0], ["Extra outfit", 100, 0], ["Basic rigging (bust up)", 165, 0], ["Standard rigging (half body)", 220, 0], ["Advance rigging (full body)", 300, 0], ["VBridger", 300, 0]]], ["Rigging only", [["Basic \u00b7 bust up", 165], ["Standard \u00b7 half body", 220], ["Advance \u00b7 full body", 300]], [["VBridger", 300, 0]]], ["Mascot design", [["Front", 55], ["Front and back", 85], ["Front, back and side", 125]], [["Rigging", 100, 0], ["Animation", 80, 0], ["Accessories", 15, 0], ["Extra expression", 10, 0]]], ["Anime illustration", [["Headshot", 60], ["Bust up", 70], ["Half body", 80], ["Full body", 110]], [["Additional character", 60, 0], ["Background simple", 40, 0], ["Background medium", 80, 0], ["Background complex", 130, 1], ["Animation", 80, 0]]], ["Couple illustration", [["2 bust up", 100], ["2 half body", 125], ["2 knee up", 160], ["2 full body", 185]], [["Background simple", 40, 0], ["Background complex", 130, 1], ["Animation", 80, 0]]], ["Simple illustration", [["Headshot", 30], ["Bust up", 35], ["Half body", 45], ["Knee up", 50], ["Full body", 60]], [["Background simple", 10, 0], ["Background complex", 20, 1], ["Animation", 80, 0]]], ["Skeb illustration", [["Headshot", 35], ["Bust up", 40], ["Half body", 55], ["Full body", 80]], [["Background simple", 40, 0], ["Background detail", 70, 1], ["Background complex", 130, 0], ["PSD file", 20, 0], ["Animated", 60, 0]]], ["GTA 6 YCH", [["Base", 45]], [["Accessories", 15, 0], ["Extra expression", 10, 0], ["Tattoo", 5, 0]]], ["YCH Boba Book", [["Base", 55]], [["Accessories", 15, 0], ["Day and night light", 20, 0], ["Animation", 80, 0]]]]; }
+  reviewsData(){ return [[1, null, "Oct 2026", 5, null, "Kinata has done it again! 🥹💕 I'm absolutely in love with how this commission turned out! The details are beyond amazing, and you can really feel the love and care she puts into her work. She took such good care of my OC once again and brought them to life beautifully! I'm so grateful to have my character in such talented hands and will always happily recommend her work! ❤️✨", null], [2, "Valdwynn", "Oct 2026", 5, "VTuber model", "Once again amazing commission by Kinata ! Seeing my silly vtuber model come to life like this was amazing ! She is very skilled and went above and beyond to adapt the model to what I've requested while providing proactive support. Also great tech support as a side note !", null], [3, null, "Sep 2026", 5, null, "Working with Kinata is amazing ! She was always proactive with her updates, what impressed me most is her ability to anticipate the vision i had in my head for my character ! I highly recommend her because she is super fun to work with and communicative, and also super professional ! Also her design work left me speechless in the best way possible, she is super talented and skillful in her craft ! If you want your ideas to come to live in truly the way you envisioned, but with more sparkle, do not hesitate to work with her ! I know I will for all my future projects !", null], [4, null, "Oct 2026", 5, null, "Amazing work and was so patient with me. The final work came out to amazing and good. Love it to much.", null], [5, null, "Sep 2026", 5, null, "Kinata brought my OC to life in a different style and with not much to work with, and I love how she turned out. She was very kind and easy to work with, and she wanted to get to know more about me and my OC during the process. I'm very happy with the results. Definitely recommend!", null], [6, null, "Sep 2026", 5, null, "It was an absolute blast working with Kinata! Absolutely met my expectations and had awsome time colaborating on making my idea came true! This is WAYYYYY better than any gen ai could make! I am deffinetly gonna commision her again!", null], [7, null, "Sep 2026", 5, "VTuber model", "I had such a wonderful experience working with Kinata! 💕 She did an absolutely incredible job bringing my VTuber model to life, and I couldn't be happier with the final result. The attention to detail, artistic skill, and ability to capture my vision were amazing from start to finish. You can truly see the care and passion that is put into their work, and my model turned out even more beautiful than I imagined. 🥹✨ I would wholeheartedly recommend her to anyone looking for high-quality, spectacular artwork or a VTuber model artist. She was an absolute pleasure to work with, and I'm so grateful for all the love and effort she put into my model! 💖", null], [8, "glitchedpixel512", "Aug 2026", 5, null, "This is my first ever piece of art I've commissioned thank you so much for bringing her to life in your own way! Absolutely loved working with her 🥰🥰", null], [9, null, "Aug 2026", 5, null, "Just like last time, Kinata did a stupendous job with my commission! The colors are always stunning, and when a detail isn't clear, it was fixed immediately! I absolutely adore these art pieces to bits 💜💜💜", null], [10, "voltybat", "Aug 2026", 5, null, "Kina is a great artist, and my friend. I was happy with the work she showed me, but she asked me to be more critical, and changed it based on my feedback. The result was a lot better because of it.", null], [11, null, "Aug 2026", 5, null, "Kinata did an amazing job keeping me up to date with the work. They did an amazing job bring what i want to life and would 100% be coming back for more.", null], [12, null, "Aug 2026", 5, null, "You can really tell how much passion and effort she puts into her work. She was patient throughout the process, receptive to feedback, and delivered a piece that I'll treasure. If you're looking for someone who creates beautiful, high-quality art and is a pleasure to work with, I can't recommend her enough. Thank you so much for creating something so special. I would absolutely commission you again!", null], [13, null, "Jun 2026", 5, "Skeb", "I absolutely adore this skeb! It came out amazingly. I had no idea what to expect, but the icon I was delivered is well worth the price and more! Kinata is kind and made sure to tell me how the process was going, which for a skeb is incredibly proactive! I highly recommend their services ^^", null], [14, null, "Jul 2026", 5, "Mascot", "Kinata did an awesome work with my Lil Me Mascot. She made it so, that I can use it as a model too, which is awesome. Lil Me is so cute and even though I wanted it till September, she was finished in a really short amount of time. On Request she changed details, like the nose or the shineeffects in the eyes, which made the little one even cuter.", null], [15, null, "Apr 2026", 5, "VTuber model rigging", "Kinata took the time to iterate, and include every small detail I wanted on the rig. I am a very detail oriented person, especially for something as personal as a vtuber model. So I am grateful they listened, and incorporated all of my feedback ^w^", null], [16, null, "Apr 2026", 5, null, "The artwork of my OC turned out beautiful. Kinata updated me at every step of the process despite our time zone differences. The communication between the two of us was clear and responsive. I will definitely commission again soon. Thank you!", null], [17, null, "Apr 2026", 5, null, "The art came out so amazing!! ♡ Really nice and talented artist. Keept me updated on the commission status and was quick to respond! Thank you so much for drawing him so cool! 💕 Also Kitty!! 100 % recommend ✨✨", null], [18, null, "Mar 2026", 5, null, "Kina did an amazing job with what I requested! She creates amazing artwork and I can't recommend her enough! She is a delight to work with, super communicative and will go above and beyond to make what you want come to life!", null], [19, null, "Jan 2026", 5, "Head banner", "It was fun working with Kina. She even showed me a mistake in my Ref-Sheet. She was really detailed, gave updates about eacht part of the Head Banner. I'm so happy and proud that I can say I was her first one getting this great Work and I can recommend to everyone to get your own Headbanner today. Thank you Kina. <3", null], [20, null, "Jan 2026", 5, "Banner + animation", "Its always a joy working with Kinata, there friendly, kind and caring personality really make things so easy. after they reached out for a collaboration on a new Vgen service how could I say no 🥰 everything turned out fantastically and im very pleased with the new banner + animation and will be looking forward to the next time we work together ❤️", "Original text names the previous commission platform; owner may want to keep or decline."], [21, null, "Feb 2026", 5, null, "Throughout this whole process Kinata was so sweet and amazing! She made sure I was okay with every detail! I am so happy with how it came out and couldn't be more happy. She truly has an amazing gift and I can't wait to debut with it!! I highly recommend her and will continue to have Kinata make me art!!", null], [22, "ur_hand", "Dec 2025", 5, null, "My first time getting art and she was so amazing! Very friendly and kept me up to date all the time! I will be getting art from her again!", null], [23, null, "Dec 2025", 5, null, "Kinata was fabulous to work with! She communicated often and well, and incorporated my edit requests throughout the process. Very fast completion time and so pleasant to work with! 10/10, would commission again!", null], [24, null, "Oct 2025", 5, null, "Thank you for making the most adorable sea bunny in the world!!!!! I wish I could give you 100 gold stars ⭐", null], [25, null, "Nov 2025", 5, null, "Kinata is a wonderful artist with a great work ethic. She was extremely communicative and receptive to feedback on designs. She consistently went above and beyond every step of the way to make sure I was satisfied with my commission! Will definitely be recommending them to my friends, and would love to work with her again on future commissions.", null], [26, null, "Nov 2025", 5, null, "It was a pleasure working again with Kinata. Not only did they listen to all me comments, they had unlimited feedback and had me participate in every step while we worked together on this design. Thank you so much Kina, for making my vision a reality. 💜", null], [27, null, "Oct 2025", 5, null, "Kinata was a great artist to work with. They were accommodating to my needs, kept me updated on the project throughout, and provided great value for the money! 10/10 Recommended", null], [28, null, "Oct 2025", 5, null, "Such an amazing job! It came out so good, and it looks so adorable. c: Just in time for spoopy season, too! <3", null], [29, null, "Oct 2025", 5, "Mascot", "Been following Kinatas art on Twitter For a while, and I rly love the art style! Definitely will recommend Kinata for commissions, and can't wait to commission her myself in the future again!!! Also the mascot is just too cuteeee💖", null], [30, null, "Oct 2025", 5, "PNGTuber model", "I'm absolutely in love with my PNGTuber model! 💜 Kina was super kind, patient, and communicative throughout the whole process. She perfectly captured Suhly's personality and vibe — every little detail is just amazing! ✨ Thank you so much for your hard work", null], [31, null, "Oct 2025", 5, null, "Kina was extremely amazing to work with! They were super patient with any feedback or revisions I had, and updated me frequently. The art came out super amazing too, I couldn't be happier!", null], [32, "monstera", "Sep 2025", 5, null, "It was an absolute pleasure working with Kinata, she updated me frequently with work in progress and made sure I was happy with each step. Love the quality and beautiful design in the end! Highly recommend", null], [33, "alaster_the_bard", "Sep 2025", 5, null, "Kinata was a pleasure to work with. asking questions and confirming with me at every turn. Even offering suggestions in places i was having trouble when i asked.", null], [34, null, "Sep 2025", 5, "Mascot", "Kinata did an absolutely amazing job with my mascot kitty! We both came up with ideas together and came up with something amazing. They were very quick to send updates and keep me in touch ^^ absolutely recommend as they are an amazing artist and person!", null], [35, "Nilly", "Aug 2025", 5, null, "It was a pleasure working with Kinata!! Theyre so sweet, gave active updates, and were very open to make any changes necessary through revisions!! 100% would recommend!!", null], [36, "specialagent411", "Oct 2026", 5, null, "Kinata was a joy to work with. Very responsive and went well above and beyond to keep me in the loop.", null], [37, "TONE", "Sep 2026", 5, null, "They are absolutely amazing! they are so kind and receptive to feedback! i cannot recommend them enough!", null], [38, "noka", "Oct 2026", 5, null, "Kinata was really amazing through this whole process! Gave many updates, was super friendly, and the art turned out absolutely amazing!", null], [39, "nyxalee", "Oct 2026", 5, null, "very communitive, very fast and great quality  sweetest artist ever 10/10 recommend", null], [40, "FeyreMiari", "Oct 2026", 5, "Logo", "Very fast work, great communication and receptive to feedback! Thank you so much, will come back for sure for future logo's!!", null], [41, "LiddyBug", "Oct 2026", 5, "Logo", "Kinata did a wonderful job on my logo!! They helped me create a design and were also very receptive to my ideas and were willing to make changes for me to get the perfect result in the end! Highly recommend!", null], [42, "Pandora", "Oct 2026", 5, null, "Kinata did amazing work and was very responsive to anything I said, very easy to work with and communicate with.", null]]; }
+  cups(n){ return [1,2,3,4,5].map(k => ({ fill: k <= n ? '#9CC26A' : '#FFFFFF', steam: k <= n ? '#9CC26A' : 'transparent' })); }
+  estVals(s){
+    const C = this.catalog(), svc = C[s.eSvc], opt = svc[1][s.eOpt] || svc[1][0];
+    let total = opt[1], from = false; const lines = [];
+    const addons = svc[2].map((a, k) => {
+      const q = s.eAdd[k] || 0; if (q) { total += a[1] * q; lines.push((q > 1 ? q + '× ' : '') + a[0] + ' $' + a[1] * q); if (a[2]) from = true; }
+      return { label: a[0], priceLabel: (a[2] ? 'from $' : '$') + a[1], qty: q,
+        plus: () => this.setState({ eAdd: Object.assign({}, s.eAdd, { [k]: Math.min(q + 1, 9) }), paid: '' }),
+        minus: () => this.setState({ eAdd: Object.assign({}, s.eAdd, { [k]: Math.max(q - 1, 0) }), paid: '' }) };
+    });
+    return {
+      services: C.map((c, k) => ({ label: c[0], on: k === s.eSvc, bg: k === s.eSvc ? '#FFE58A' : '#F7F8FF', pick: () => this.setState({ eSvc: k, eOpt: 0, eAdd: {}, paid: '' }) })),
+      opts: svc[1].map((o, k) => ({ label: o[0], price: o[1], on: k === s.eOpt, bg: k === s.eOpt ? '#BFF0DA' : '#F7F8FF', pick: () => this.setState({ eOpt: k, paid: '' }) })),
+      addons, lines, total, fromNote: from ? '  (starting estimate)' : '', summary: svc[0] + ' · ' + opt[0] + ' $' + opt[1],
+      agree: (e) => this.setState({ agree: !!e.target.checked }),
+      canPay: s.agree, cantPay: !s.agree, paid: !!s.paid, paidMsg: s.paid,
+      payPaypal: () => this.setState({ paid: 'Demo: this opens PayPal checkout for $' + total + ' (card or PayPal balance). Then your ticket lands in my inbox 💜' }),
+      payKofi: () => this.setState({ paid: 'Demo: this opens Ko-fi for $' + total + '. Add your ticket number in the Ko-fi message 💜' })
+    };
+  }
+  rvVals(s){
+    const all = this.reviewsData().map(r => ({ id: r[0], name: r[1], date: r[2], rating: r[3], service: r[4], text: r[5], note: r[6] })).concat(s.rvNew);
+    const approved = all.filter(r => s.rvPending.indexOf(r.id) === -1 && s.rvRemoved.indexOf(r.id) === -1);
+    const rated = approved.filter(r => typeof r.rating === 'number');
+    const avg = rated.length ? Math.round(rated.reduce((a, r) => a + r.rating, 0) / rated.length * 10) / 10 : 0;
+    const tints = ['#CFE4FF', '#BFF0DA', '#FFE3D1', '#FFF1B8', '#E2D6FA', '#FFE6EF'];
+    const cards = approved.slice().reverse().sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0)).slice(0, s.rvShown).map((r, i) => ({
+      name: r.name || 'Anonymous client', date: r.date || '', service: r.service || '', hasSvc: !!r.service,
+      hasRating: typeof r.rating === 'number', rating: r.rating, cups: this.cups(r.rating || 0), text: r.text, shadow: tints[i % tints.length] }));
+    const pend = all.filter(r => s.rvPending.indexOf(r.id) !== -1 && s.rvRemoved.indexOf(r.id) === -1);
+    const labels = ['Needs improvement', 'Fair experience', 'Good experience', 'Lovely experience', 'Absolutely wonderful!'];
+    return {
+      count: approved.length, rated: rated.length, avg, avgCups: this.cups(Math.round(avg)),
+      cards: cards, more: approved.length > s.rvShown, left: Math.max(approved.length - s.rvShown, 0),
+      showMore: () => this.setState({ rvShown: s.rvShown + 9 }),
+      picker: [1,2,3,4,5].map(k => ({ fill: k <= s.fRate ? '#9CC26A' : '#FFFFFF', steam: k <= s.fRate ? '#9CC26A' : 'transparent', on: k === s.fRate, label: k + ' cup' + (k > 1 ? 's' : '') + ': ' + labels[k - 1], pick: () => this.setState({ fRate: k }) })),
+      pickLabel: s.fRate ? s.fRate + '/5 · ' + labels[s.fRate - 1] : 'Tap a cup',
+      setName: (e) => this.setState({ fName: e.target.value }), setSvc: (e) => this.setState({ fSvc: e.target.value }),
+      setText: (e) => this.setState({ fText: e.target.value }), setTrap: (e) => this.setState({ fTrap: e.target.value }),
+      notSent: !s.sent, sent: s.sent, hasErr: !!s.err, err: s.err,
+      submit: () => {
+        if (s.fTrap) { this.setState({ sent: true }); return; }
+        const name = s.fName.trim(), text = s.fText.trim();
+        if (!name || !text || !s.fRate) { this.setState({ err: 'Please add your name, a matcha rating and a few words >"<' }); return; }
+        if (all.some(r => (r.name || '').toLowerCase() === name.toLowerCase() && r.text.trim() === text)) { this.setState({ err: 'Looks like this review was already sent. Thank you! 💜' }); return; }
+        const id = 1000 + s.rvNew.length;
+        this.setState({ rvNew: s.rvNew.concat([{ id, name, date: 'Just now', rating: s.fRate, service: s.fSvc || null, text, isNew: true }]), rvPending: s.rvPending.concat([id]), sent: true, err: '' });
+      },
+      pendingCount: pend.length,
+      pending: pend.map(r => ({ name: r.name || 'Anonymous client', service: r.service || 'no service given', ratingLabel: typeof r.rating === 'number' ? r.rating + '/5 cups' : 'no rating', text: r.text, hasNote: !!r.note, note: r.note || '',
+        approve: () => this.setState({ rvPending: s.rvPending.filter(x => x !== r.id) }),
+        remove: () => this.setState({ rvRemoved: s.rvRemoved.concat([r.id]) }) }))
+    };
+  }
+  renderVals() {
+    const s = this.state, L = this.lines();
+    const R = [
+      { name: 'EUPHORIA STUDIO', svc: 'Live2D Model', x: '11%', y: '17%', dot: '#8FC1FF', origin: '8% 16%', color: '#CFE4FF', desc: 'Model art for your VTuber, from bust up to full body.',
+        pics: [['Kina','48b3474ac3a96df5eff0247f8ec55407'],['Azriel','15c7d2e0fbebad6f9e0261c3acf2d4a7'],['Calvin','192f63d4e38b701cd82a922288906124'],['Dutch','cf222166b7c6d491e88d75c8a697e7ff'],['Karolis','9bda7625ce5c271eab147f9b7f2fb2a5'],['Kaz','238b7e01d9c7e4c76aa1a9f7ffdcbb6d'],['Kizza','3aef026205d16a19dae5819b907b7977'],['Marggy','f60513a023eb4989a82f1d5fa0be011b'],['Pixel','c6a0b8b928d1ad0b491bd0983b739e3e'],['Ur Hand','689820274c2676871aacdaf03a4c84d8'],['Valdwynn','8cc8a05e44ab35053b4200607e847986'],['Velen','47b2e4236456371ee1d9d48cba82894d']],
+        lines: [["#Model art only"], ["Bust up", "$150"], ["Half body", "$250"], ["Full body", "$400"], ["#Includes"], ["Neutral + 3 facial expressions", "✓"], ["JPG and PNG (with transparency)", "✓"], ["Artboard up to 6000px, 300 DPI", "✓"], ["Moc3 for rigging", "✓"], ["#Add-ons"], ["Extra expression", "+$30"], ["Extra mascot/pet", "+$75"], ["Extra hairstyle", "+$75"], ["Extra outfit", "+$100"], ["PSD source file", "on request"], ["Something else?", "just ask"]],
+        note: "Want your model to move? Rigging is next door in the Rigging Model room." },
+      { name: 'MAGIC SHOP WORKSHOP', svc: 'Rigging Model', x: '89%', y: '17%', dot: '#7FD8B5', origin: '92% 16%', color: '#BFF0DA', desc: 'Bring the model to life: blinking, talking, moving with you.',
+        vids: [['Kina · rigging preview','63de6b43b7d70c08f5315a914e5a3932','91dede63ae5eec8954f3c699f83919d0'],['Kizza · rigging preview','3d9413a4dd0716067b326bcc65fea3e6','402c1d190f6af9633402f6356d47e86e'],['Calvin · rigging preview','047aa9618f5b9806cef324b79287e4ae','0e16430f071eda8e3c1b5fbfe596fc5c']],
+        pics: [],
+        lines: [["#Rigging (added to model art)"], ["Basic rigging · bust up model", "$165"], ["Standard rigging · half body model", "$220"], ["Advance rigging · full body model", "$300"], ["Add VBridger", "$300"]],
+        note: "Previews loop silently. Live2D models take up to 1 month from confirmed payment and details." },
+      { name: 'ANPANMAN MASCOT LAB', svc: 'Mascot Design', x: '11%', y: '57%', dot: '#FFB38A', origin: '8% 70%', color: '#FFE3D1', desc: 'Little companions for your stream, brand or OC.',
+        pics: [['Sakuno','0ff3d79af9007cdab6db318bcbd037d3'],['Volty','1cd53f196a1128a9637207c5644c2479'],['Yuna','43854b62f653b9ce1ad0053ca0b7a811'],['Ryuukaan','7d6f8c562db5470f2bc7b0cf3782b011'],['Sember','ec56f3db7dc41e233375f5dadc324cff'],['HanaKokka','9e0c400bf56d7a5a42bfdebcb29a769b'],['Nyra','20f898e7de83c11d0e976140db4ca039'],['Lev Velichor','5313352708d1752fedb0b94fbd03bffe'],['Majestic','fb482b4c5159b359c331a3bb38b95ec7'],['Sister Anemone','a627fcfe5d4d99f66034a39c14fc644f']],
+        lines: [["#Service options"], ["Front", "$55"], ["Front and back", "$85"], ["Front, back and side", "$125"], ["#Includes"], ["JPG and PNG (with transparency)", "✓"], ["Commercial use", "✓"], ["#Add-ons"], ["Rigging", "+$100"], ["Animation", "$80"], ["Accessories (wings, horn, etc.)", "$15"], ["Extra expression", "$10 each"], ["PSD source file", "on request"]],
+        note: "This is mascot design only, not ready to rig. Add rigging (+$100) if you want it to move." },
+      { name: 'PRICE BOARD', svc: 'Commission Price List', x: '22%', y: '84%', dot: '#FFD55C', origin: '20% 74%', color: '#FFF1B8', desc: 'Every starting price, all in USD.',
+        pics: [],
+        lines: [["#Live2D"], ["Model art", "from $150"], ["Rigging", "from $165"], ["#Mascot"], ["Mascot design", "from $55"], ["#Illustration"], ["Anime illustration", "from $60"], ["Couple illustration", "from $100"], ["Simple illustration", "from $30"], ["Skeb illustration", "from $35"], ["#YCH"], ["GTA 6 YCH", "$45"], ["YCH Boba Book", "$55"]],
+        note: "All prices in USD. Full options and add-ons are inside each room. Payment is 100% upfront." },
+      { name: 'SERENDIPITY GALLERY', svc: 'Anime Illustration', x: '22%', y: '30%', dot: '#FFE58A', origin: '23% 32%', color: '#FFF6CC', desc: 'Four kinds of illustration. Pick a tab to see its work and prices.',
+        pics: [['Couple · Melurfith','92c66a3cab63d81b477ece107b3c3288','3/4'],['Couple · Melurfith','da8ad8e93c4e445036aec6a63492dcd5','3/4'],['Couple · Sage','41d86d7384fc511e2ad8096b64b2509f','3/4'],['Couple · Ur Hand','452449bf062ca9691b72c20f662fcd54','3/4'],['Couple · Ur Hand','fd988c5bc8d0e7d6004b5ce949954a4e','3/4'],['Couple · Voltybat','a2bb9654ab037814504c43756f550cf9','3/4'],['Illustration · Ur Hand','c9eec10998dac583115776ddfb65005c','3/4'],['Illustration · Yuna','e22d328a689ac7dd0bb0845b21b98f6a','3/4'],['Simple Color · Rimi Echo','cffc6503f32d9d56bc3e91fd9b60bdf5','3/4'],['Simple Color · Rimi Echo sketch','0ab608a1a723384fb8437a9ce1cd27a2','3/4'],['Simple Color · Vsilvermoon','c018db0be1001115a367d219c4fd03d6','3/4'],['Skeb · Glitchedpixel','bd6f7fad914624d0aeaa657cb9693f97','3/4'],['Skeb · Sister Anemone (female)','3859d5382ed2e26df04e186e3e8e62f2','3/4'],['Skeb · Sister Anemone (male)','110f36b754cc4177829ae0bbc0084d54','3/4'],['Skeb · Sister Anemone','3bb4035cabf0496c410a408d80f59166','3/4'],['Skeb · Spidernado','2ed5811ba81b26e90d63b1e4a900c220','3/4']],
+        lines: [],
+        tabs: [{"label": "Anime", "match": "Illustration ·", "lines": [["#Price list"], ["Headshot", "$60"], ["Bust up", "$70"], ["Half body", "$80"], ["Full body", "$110"], ["#Includes"], ["JPG and PNG (with transparency)", "✓"], ["Full rendered", "✓"], ["Commercial use", "✓"], ["Unlimited revisions for sketch", "✓"], ["#Add-ons"], ["Additional character", "$60"], ["Background simple", "$40"], ["Background medium", "$80"], ["Background complex", "from $130"], ["Animation", "$80"]], "note": "Poses and expressions can be customized!"}, {"label": "Couple", "match": "Couple ·", "lines": [["#Service options"], ["2 bust up", "$100"], ["2 half body", "$125"], ["2 knee up", "$160"], ["2 full body", "$185"], ["#Includes"], ["JPG and PNG (with transparency)", "✓"], ["Full rendered", "✓"], ["Commercial use", "✓"], ["Unlimited revisions for sketch", "✓"], ["#Add-ons"], ["Background simple", "$40"], ["Background complex", "from $130"], ["Animation", "$80"]], "note": "Poses and expressions can be customized!"}, {"label": "Simple", "match": "Simple Color ·", "lines": [["#Service options"], ["Headshot", "$30"], ["Bust up", "$35"], ["Half body", "$45"], ["Knee up", "$50"], ["Full body", "$60"], ["#Includes"], ["JPG and PNG (with transparency)", "✓"], ["Full rendered", "✓"], ["Commercial use", "✓"], ["Unlimited revisions", "✓"], ["#Add-ons"], ["Background simple", "$10"], ["Background complex", "from $20"], ["Animation", "$80"]], "note": "Poses and expressions can be customized!"}, {"label": "Skeb", "match": "Skeb ·", "lines": [["#Service options"], ["Headshot", "$35"], ["Bust up", "$40"], ["Half body", "$55"], ["Full body", "$80"], ["#Includes"], ["JPG and PNG (with transparency)", "✓"], ["Full rendered", "✓"], ["MP4/MOV for animated pieces", "✓"], ["Commercial use", "✓"], ["#Add-ons"], ["Background simple", "$40"], ["Background detail", "from $70"], ["Background complex", "$130"], ["PSD file", "$20"], ["Animated", "$60"]], "note": "Skeb-style requests, fully rendered."}],
+        note: '' },
+      { name: 'PARADISE CORNER', svc: 'Other Services', x: '35%', y: '44%', dot: '#FF9F8E', origin: '34% 46%', color: '#FFE0D9', desc: 'YCH bases: pick a base and I draw your OC into it.',
+        pics: [['Kryarc · GTA 6 YCH','30f6e8545075086555abeabeee2dc1fb','3/4'],['Hikaru · GTA 6 fanart','3afc6cf237c892407b3e5226c4f509e4','3/4'],['Azrielsakura · GTA 6 YCH','95f76612532f8d71d05deb75340ac9f3','3/4'],['Luca · GTA 6 fanart','f0350371c177fd07c47f809deef1cce7','3/4'],['Vain · GTA 6 fanart','fa8be2b182bc0cee4bb730b35a5828c9','3/4'],['Lucifin · GTA 6 YCH','379764ca80d973fa8538344334252ade','3/4'],['Taddy · GTA 6 YCH','c6246b15c733ff1a5b6af29190ead1df','3/4'],['Voltybat · GTA 6 YCH','eeae6810de43397f28c4b679add27f27','3/4'],['Sinder · Boba Book YCH','f6efb0bd4400be71475151ad97f4e479','3/1'],['Mirru · Boba Book YCH','94fff4346d54c9756244de7ad1f6194c','3/1'],['Clove · Boba Book YCH','88bedbbb05569a2cf1c50aeb4bd63137','3/1'],['Thewitchandherb · Boba Book YCH','80f9f1c9e08e6ac584d488c2ad4b1bb6','3/1'],['Pandora Ver 1 · Boba Book YCH','e42d92082cc2ed6fe447194abf038fd4','3/1'],['Pandora Ver 2 · Boba Book YCH','44f9245e499266a177bf3e2131ae9c92','3/1'],['Nyxalee · Boba Book YCH','9023003e0bab4cfca44f2629991c7fc3','3/1'],['MojoPiri · Boba Book YCH','9602d15b2c676dcdc3cff1ec09e45fee','3/1'],['Levi Custom · Boba Book YCH','4d3a3aea15480ec6002be54e3f7e57ae','3/1'],['Tone Ver 1 · Boba Book YCH','fa7f34ef27ec485b2cb18901d2279a95','3/1'],['Tone Ver 2 · Boba Book YCH','6fb3224b53db9a20effee0ffb991b965','3/1'],['Noka · Boba Book YCH','a185fb6480bcd6dd4b4a19ca1b4f6160','3/1'],['Glitched Custom · Boba Book YCH','66044b6fe86fd43c1ab73f4c2dc053f6','3/1'],['Fallonettv · Boba Book YCH','d0cde1bf00bdc397276526e08cbf0e18','3/1']],
+        lines: [],
+        tabs: [{"label": "GTA 6 YCH", "match": "GTA 6", "lines": [["#Base price"], ["GTA 6 YCH", "$45"], ["#Includes"], ["Minor edits: hairstyle, eye colour, small features", "✓"], ["JPG and PNG", "✓"], ["Commercial use", "✓"], ["Unlimited revision", "✓"], ["#Add-ons"], ["Accessories (wings, horn, etc.)", "$15"], ["Extra expression", "$10 each"], ["Tattoo", "+$5"]], "note": "Horns, animal ears, wings and similar features need add-ons."}, {"label": "Boba Book YCH", "match": "Boba Book", "lines": [["#Base price"], ["YCH Boba Book", "$55"], ["#Includes"], ["JPG and PNG (with transparency)", "✓"], ["Commercial use", "✓"], ["Unlimited revisions", "✓"], ["3000 × 1000 px artboard", "✓"], ["Custom sizes: X, YouTube, Discord, Twitch, etc.", "✓"], ["#Add-ons"], ["Accessories", "$15"], ["Day and night light", "$20"], ["Animation", "$80"]], "note": "Made for banners and headers."}],
+        note: '' },
+      { name: 'MIKROKOSMOS ROOM', svc: 'About Kinata', x: '78%', y: '30%', dot: '#BCA2E5', origin: '77% 30%', color: '#E2D6FA', desc: 'Hi, it\'s me! The artist behind Soraoto Town 💜',
+        pics: [['Kina, my own model','48b3474ac3a96df5eff0247f8ec55407']],
+        lines: [['#A little about me'],['Favourite colours','blue & purple'],['Can\'t stop looking at','beautiful skies'],['Always playing','calming music'],['Fuel','matcha 🍵'],['Happy place','nature & little moments'],['#How I work'],['A good listener for your ideas',''],['Friendly, but professional with commissions',''],['A little playful once we know each other >"<','']],
+        note: 'Illustrator and Live2D artist. Humble, cheerful, and happiest when your OC finally feels alive.' },
+      { name: 'NOTICE BOARD', svc: 'Terms of Service', x: '64%', y: '42%', dot: '#7FCFE6', origin: '65% 40%', color: '#D3F1F8', desc: 'The small print, kept short and clear.',
+        pics: [],
+        lines: [["#Payment"], ["100% upfront via PayPal or Ko-fi before work begins", ""], ["Extra fees may apply for additional details or major changes", ""], ["#Revisions"], ["Unlimited revisions during the sketch stage", ""], ["Major changes after sketch approval may incur additional fees", ""], ["#Turnaround time"], ["Regular commissions", "1–2 weeks"], ["Live2D models", "up to 1 month"], ["TAT starts once payment and project details are confirmed", ""], ["Rush orders may be available for an additional fee", ""], ["#Refund policy"], ["All payments are strictly non-refundable", ""]],
+        note: "By ordering, you agree to these terms." },
+      { kind: 'reviews', name: 'SPRING DAY MEMORY GARDEN', svc: 'Client Reviews', x: '74%', y: '82%', dot: '#FFB7D0', origin: '75% 75%', color: '#FFE6EF', desc: 'Little memories from people who trusted me with their characters. Thank you so much T_T 💜',
+        pics: [],
+        lines: [['“She took such good care of my OC once again.”','Oct 2026'],['“Also great tech support as a side note!”','Oct 2026'],['“Her ability to anticipate the vision I had in my head.”','Sep 2026'],['“Even more beautiful than I imagined.”','Sep 2026'],['“Well worth the price and more!”','Jun 2026']],
+        note: '35 client reviews saved. More on the live site.' },
+      { kind: 'order', name: 'YET TO COME STATION', svc: 'Order Desk · Start an Order', x: '89%', y: '57%', dot: '#B9CB92', origin: '92% 70%', color: '#E4EFCD', desc: 'Next stop: your character! Four small steps from idea to finished art.',
+        pics: [],
+        lines: [['1. Pick a room','service'],['2. Send your brief','form'],['3. Pay 100% upfront','PayPal or Ko-fi'],['4. Sketch, revise, deliver','1–4 weeks']],
+        note: 'PayPal also accepts cards. Questions first? Find me on X [@handle] or Discord [server].' }
+    ];
+    const room = R[s.room];
+    const done = s.chars >= L[s.line].length;
+    const petals = Array.from({ length: 14 }, (_, k) => ({ left: ((k * 7.3) % 100) + '%', dur: (9 + (k % 5) * 2) + 's', delay: (-k * 1.3) + 's', op: 0.55 + (k % 3) * 0.15 }));
+    const motes = Array.from({ length: 10 }, (_, k) => ({ left: (8 + k * 9) + '%', top: (55 + (k % 4) * 9) + '%', size: (4 + (k % 3) * 2) + 'px', dur: (7 + (k % 4) * 2) + 's', delay: (-k * 1.7) + 's' }));
+    return {
+      petals, motes,
+      isTitle: s.stage === 'title', isArrive: s.stage === 'arrive', isHall: s.stage === 'hall', isRoom: s.stage === 'room',
+      showDoors: s.stage === 'arrive' && !s.gone,
+      showTown: s.stage === 'title' || s.stage === 'walk',
+      townClass: s.stage === 'walk' ? 'walking' : '',
+      townOp: s.fade ? 0 : 1,
+      tSky: 'translate(' + (-s.mx * 6) + 'px,' + (-s.my * 3) + 'px)' + (s.stage === 'walk' ? ' scale(1.15)' : ''),
+      tFar: 'translate(' + (-s.mx * 14) + 'px,' + (-s.my * 6) + 'px)' + (s.stage === 'walk' ? ' scale(1.5)' : ''),
+      tMid: 'translate(' + (-s.mx * 30) + 'px,' + (-s.my * 10) + 'px)' + (s.stage === 'walk' ? ' scale(3.2)' : ''),
+      tNear: 'translate(' + (-s.mx * 60) + 'px,' + (-s.my * 18) + 'px)' + (s.stage === 'walk' ? ' scale(5)' : ''),
+      nearOp: s.stage === 'walk' ? 0 : 1,
+      onMove: (e) => { if (s.stage !== 'title') return; const w = window.innerWidth || 1440, h = window.innerHeight || 900; const mx = (e.clientX / w) * 2 - 1, my = (e.clientY / h) * 2 - 1; if (Math.abs(mx - s.mx) + Math.abs(my - s.my) > 0.04) this.setState({ mx, my }); },
+      leftDoor: s.open ? 'translateX(-102%)' : 'translateX(0)', rightDoor: s.open ? 'translateX(102%)' : 'translateX(0)',
+      showSkip: s.stage === 'title' || s.stage === 'walk' || s.stage === 'arrive',
+      inRooms: s.stage === 'hall' || s.stage === 'room',
+      typed: L[s.line].slice(0, s.chars), lineNo: s.line + 1,
+      nextLabel: !done ? 'Skip text' : s.line < 2 ? 'Next' : 'Let\'s go!',
+      next: () => { if (!done) { clearInterval(this.typer); this.setState({ chars: L[s.line].length }); } else if (s.line < 2) { this.type(s.line + 1); } else { this.setState({ stage: 'hall' }); } },
+      enter: () => {
+        this.setState({ stage: 'walk', mx: 0, my: 0 });
+        this.t1 = setTimeout(() => this.setState({ fade: true }), 1300);
+        this.t2 = setTimeout(() => { this.setState({ stage: 'arrive', open: false, gone: false }); this.t3 = setTimeout(() => { this.setState({ open: true }); this.t1 = setTimeout(() => { this.setState({ gone: true }); this.type(0); }, 1350); }, 120); }, 1900);
+      },
+      skip: () => { clearInterval(this.typer); clearTimeout(this.t1); clearTimeout(this.t2); clearTimeout(this.t3); this.setState({ stage: 'hall', open: true, gone: true, fade: true }); },
+      mpIdle: s.music === 'idle', mpOn: s.music !== 'idle', playing: s.music === 'play', paused: s.music === 'pause' || s.music === 'loading',
+      mpBg: s.music === 'idle' ? '#F7F8FF' : '#E3F1FB',
+      mpTitle: s.music === 'play' ? 'Town Theme' : s.music === 'loading' ? 'Loading…' : 'Paused',
+      mpPlayLabel: s.music === 'play' ? 'Pause music' : 'Play music',
+      mpMuteLabel: s.muted ? 'Unmute music' : 'Mute music',
+      muteIcon: s.muted ? 'M12.5 7 L16 10.5 M16 7 L12.5 10.5' : 'M12.5 6.5 Q14.5 9 12.5 11.5 M14.5 4.5 Q18 9 14.5 13.5',
+      waveState: s.music === 'play' && !s.muted ? 'running' : 'paused',
+      volPct: Math.round(s.vol * 100),
+      sparkles: [{ left: '20%', delay: '0s' }, { left: '48%', delay: '-.8s' }, { left: '70%', delay: '-1.6s' }, { left: '88%', delay: '-1.1s' }],
+      mpStart: () => this.mpPlay(),
+      mpToggle: () => (s.music === 'play' ? this.mpPause() : this.mpPlay()),
+      mpMute: () => { this.setState({ muted: !s.muted }, () => this.setGain()); },
+      mpVol: (e) => { const v = Math.max(0, Math.min(1, Number(e.target.value) / 100)); this.setState({ vol: v, muted: v === 0 ? s.muted : false }, () => this.setGain()); },
+      rooms: R.map((r, k) => ({ ...r, open: () => { clearTimeout(this.t4); this.setState({ focus: true, room: k, tab: 0 }); this.t4 = setTimeout(() => this.setState({ stage: 'room' }), 750); } })),
+      camT: s.focus ? 'scale(2.1)' : 'scale(1)', camO: R[s.room].origin, camF: s.stage === 'room' ? 'blur(3px) saturate(1.1)' : 'none',
+      isGeneric: !room.kind, isOrder: room.kind === 'order', isReviews: room.kind === 'reviews',
+      est: this.estVals(s), rv: this.rvVals(s),
+      room: { ...room, pics: (room.tabs ? room.pics.filter(p => p[0].indexOf(room.tabs[s.tab || 0].match) !== -1) : room.pics).map((p, i) => ({ name: p[0], src: '/_blob/' + p[1], alt: p[0], ar: p[2] || '16/10', tilt: (i % 2 ? 1.2 : -1.2) + 'deg' })), vids: (room.vids || []).map(v => ({ name: v[0], src: '/_blob/' + v[1], poster: '/_blob/' + v[2] })), hasVids: !!(room.vids && room.vids.length), hasPics: (room.tabs ? room.pics.filter(p => p[0].indexOf(room.tabs[s.tab || 0].match) !== -1) : room.pics).length > 0, lines: (room.tabs ? room.tabs[s.tab || 0].lines : room.lines).map(l => ({ a: String(l[0]).replace(/^#/, ''), b: l[1] || '', head: String(l[0]).charAt(0) === '#', row: String(l[0]).charAt(0) !== '#' })), note: room.tabs ? room.tabs[s.tab || 0].note : room.note, hasTabs: !!room.tabs },
+      roomTabs: (room.tabs || []).map((t, k) => ({ label: t.label, bg: (s.tab || 0) === k ? '#2D3561' : '#F7F8FF', fg: (s.tab || 0) === k ? '#F7F8FF' : '#2D3561', pick: () => this.setState({ tab: k }) })),
+      back: () => this.setState({ stage: 'hall', focus: false })
+    };
+  }
+}
+</script>
+</body>
+</html>
