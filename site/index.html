@@ -15,9 +15,124 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&amp;family=Zen+Maru+Gothic:wght@400;500;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="soraoto.css">
+<script>try{if(!localStorage.getItem("soraoto-opening-seen"))document.documentElement.className+=" show-opening"}catch(e){}</script>
 </head>
 <body data-room="home">
 <a class="skip" href="#main">Skip to content</a>
+<div class="opening" id="opening" role="dialog" aria-modal="true" aria-label="Welcome to Soraoto Town">
+<div class="op-scene" aria-hidden="true">
+  <div class="op-layer" data-x="6" data-y="3" data-walk="1.15">
+    <svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1C62C4"/><stop offset=".42" stop-color="#4EA6EA"/><stop offset=".7" stop-color="#B9E1F7"/><stop offset="1" stop-color="#E4D9F7"/></linearGradient>
+        <radialGradient id="sunG"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".18" stop-color="#FFF7DE"/><stop offset=".45" stop-color="#FFE3A6" stop-opacity=".45"/><stop offset="1" stop-color="#FFE3A6" stop-opacity="0"/></radialGradient>
+        <filter id="soft"><feGaussianBlur stdDeviation="2.5"/></filter>
+      </defs>
+      <rect width="1440" height="900" fill="url(#skyG)"/>
+      <g class="rays" fill="#FFFFFF" opacity=".09"><polygon points="1100,200 -200,520 -200,700"/><polygon points="1100,200 200,900 520,900"/><polygon points="1100,200 1700,900 1500,900"/><polygon points="1100,200 400,-200 160,-200"/><polygon points="1100,200 1700,-100 1700,60"/></g>
+      <path class="contrail" d="M-60 300 L1500 110" stroke="#FFFFFF" stroke-width="3" opacity=".85" fill="none"/>
+      <g filter="url(#soft)">
+        <g fill="#FFFFFF"><circle cx="300" cy="300" r="90"/><circle cx="400" cy="230" r="120"/><circle cx="520" cy="290" r="96"/><circle cx="360" cy="140" r="80"/><rect x="210" y="300" width="400" height="90" rx="45"/></g>
+        <g fill="#D9CCF2" opacity=".75"><circle cx="300" cy="360" r="60"/><circle cx="420" cy="370" r="70"/><circle cx="530" cy="350" r="56"/></g>
+        <g fill="#FFFFFF"><circle cx="820" cy="420" r="60"/><circle cx="890" cy="380" r="84"/><circle cx="980" cy="420" r="62"/><rect x="760" y="420" width="290" height="60" rx="30"/></g>
+        <g fill="#D9CCF2" opacity=".7"><circle cx="840" cy="465" r="40"/><circle cx="930" cy="470" r="46"/></g>
+      </g>
+      <circle cx="1100" cy="200" r="260" fill="url(#sunG)"/>
+      <g fill="#FFF6CC"><circle cx="930" cy="330" r="38" opacity=".18"/><circle cx="820" cy="415" r="16" opacity=".3"/><circle cx="690" cy="515" r="62" opacity=".1"/><circle cx="610" cy="577" r="10" opacity=".35"/></g>
+      <circle cx="760" cy="462" r="26" fill="none" stroke="#BFE3F5" stroke-width="3" opacity=".35"/>
+      <g class="birds" fill="none" stroke="#2D3561" stroke-width="3" stroke-linecap="round"><path d="M0 180 q12 -12 24 0 q12 -12 24 0"/><path d="M60 150 q9 -9 18 0 q9 -9 18 0"/><path d="M40 215 q8 -8 16 0 q8 -8 16 0"/></g>
+    </svg>
+  </div>
+  <div class="op-layer" data-x="14" data-y="6" data-walk="1.5">
+    <svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+      <path d="M0 640 L300 640 L640 340 Q720 290 800 340 L1140 640 L1440 640 V900 H0Z" fill="#A9CDEB"/>
+      <path d="M800 340 L1140 640 L1090 640 L790 360Z" fill="#E4D9F7" opacity=".55"/>
+      <path d="M600 378 Q720 280 840 378 L800 366 L762 396 L720 362 L680 398 L642 368Z" fill="#fff"/>
+      <g fill="#86AED6"><rect x="40" y="540" width="70" height="100"/><rect x="120" y="500" width="54" height="140"/><rect x="184" y="560" width="96" height="80"/><rect x="1140" y="530" width="64" height="110"/><rect x="1214" y="490" width="46" height="150"/><rect x="1270" y="556" width="110" height="84"/></g>
+      <g fill="#FFE9A8"><rect x="54" y="560" width="8" height="8"/><rect x="80" y="584" width="8" height="8"/><rect x="136" y="520" width="8" height="8"/><rect x="150" y="560" width="8" height="8"/><rect x="1156" y="552" width="8" height="8"/><rect x="1226" y="510" width="8" height="8"/><rect x="1300" y="574" width="8" height="8"/></g>
+      <path d="M0 628 H1440" stroke="#5A6488" stroke-width="5"/><path d="M0 640 H1440" stroke="#5A6488" stroke-width="3"/>
+      <g class="train"><rect x="0" y="596" width="900" height="30" rx="10" fill="#F4F8FC" stroke="#2D3561" stroke-width="3"/><rect x="0" y="616" width="900" height="6" fill="#7F8CE3"/>
+      <g fill="#2D3561"><rect x="20" y="602" width="40" height="10" rx="2"/><rect x="90" y="602" width="40" height="10" rx="2"/><rect x="160" y="602" width="40" height="10" rx="2"/><rect x="320" y="602" width="40" height="10" rx="2"/><rect x="390" y="602" width="40" height="10" rx="2"/><rect x="460" y="602" width="40" height="10" rx="2"/><rect x="620" y="602" width="40" height="10" rx="2"/><rect x="690" y="602" width="40" height="10" rx="2"/><rect x="760" y="602" width="40" height="10" rx="2"/></g>
+      <path d="M290 596 V626 M590 596 V626" stroke="#2D3561" stroke-width="3"/></g>
+    </svg>
+  </div>
+  <div class="op-layer" data-x="30" data-y="10" data-walk="3.2">
+    <svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+      <circle cx="720" cy="520" r="96" fill="#FFF6CC" opacity=".8"/>
+      <g stroke="#2D3561" stroke-width="3">
+        <path d="M676 640 L764 640 M686 622 L754 622 M694 606 L746 606" fill="none"/>
+        <rect x="660" y="500" width="120" height="90" fill="#F7F8FF"/><polygon points="645,500 795,500 762,468 678,468" fill="#929DEB"/>
+        <rect x="700" y="530" width="40" height="60" fill="#FFE58A"/><path d="M720 530 V590 M700 550 H740 M700 570 H740" fill="none"/>
+        <rect x="40" y="380" width="200" height="340" fill="#FFE9DC"/><polygon points="28,380 252,380 222,348 58,348" fill="#929DEB"/>
+        <rect x="70" y="420" width="50" height="40" fill="#AFCBFF"/><rect x="160" y="420" width="50" height="40" fill="#AFCBFF"/><rect x="70" y="500" width="50" height="40" fill="#FFF6CC"/><rect x="160" y="500" width="50" height="40" fill="#AFCBFF"/>
+        <rect x="250" y="450" width="170" height="270" fill="#FFF6CC"/><polygon points="238,450 432,450 402,420 268,420" fill="#5A6488"/>
+        <rect x="275" y="490" width="120" height="60" fill="#AFCBFF"/><rect x="262" y="600" width="146" height="24" fill="#929DEB"/>
+        <rect x="436" y="360" width="48" height="210" rx="6" fill="#FFE58A"/>
+        <rect x="1000" y="420" width="190" height="300" fill="#E2D6FA"/><polygon points="988,420 1202,420 1172,390 1018,390" fill="#5A6488"/>
+        <rect x="1030" y="460" width="56" height="44" fill="#AFCBFF"/><rect x="1106" y="460" width="56" height="44" fill="#FFF6CC"/>
+        <rect x="1010" y="600" width="170" height="26" fill="#929DEB"/>
+        <rect x="1200" y="360" width="240" height="360" fill="#F7F8FF"/><polygon points="1188,360 1440,360 1440,326 1220,326" fill="#929DEB"/>
+        <rect x="1230" y="400" width="60" height="48" fill="#AFCBFF"/><rect x="1320" y="400" width="60" height="48" fill="#AFCBFF"/><rect x="1230" y="480" width="60" height="48" fill="#FFF6CC"/><rect x="1320" y="480" width="60" height="48" fill="#AFCBFF"/>
+        <rect x="878" y="380" width="48" height="190" rx="6" fill="#BCA2E5"/>
+      </g>
+      <text x="460" y="466" transform="rotate(90 460 466)" text-anchor="middle" dominant-baseline="middle" font-family="Dela Gothic One" font-size="26" fill="#2D3561">SORAOTO</text>
+      <text x="902" y="476" transform="rotate(90 902 476)" text-anchor="middle" dominant-baseline="middle" font-family="Dela Gothic One" font-size="22" fill="#2D3561">LIVE2D</text>
+      <g stroke="#2D3561" fill="none"><path d="M540 290 V720 M960 290 V720" stroke-width="9"/><path d="M515 320 H565 M515 340 H565 M935 320 H985 M935 340 H985" stroke-width="5"/>
+      <path d="M0 300 Q270 360 540 320 Q750 360 960 320 Q1200 370 1440 300" stroke-width="2"/><path d="M0 330 Q270 390 540 340 Q750 384 960 340 Q1200 396 1440 330" stroke-width="2"/></g>
+    </svg>
+  </div>
+  <div class="op-layer op-near" data-x="60" data-y="18" data-walk="5">
+    <svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+      <defs><linearGradient id="roadG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4D9F7"/><stop offset=".35" stop-color="#9CC3E8"/><stop offset="1" stop-color="#5E83B8"/></linearGradient></defs>
+      <rect x="0" y="700" width="1440" height="200" fill="#E6E3F5"/>
+      <path d="M330 900 L680 650 L760 650 L1110 900 Z" fill="url(#roadG)"/>
+      <path d="M700 660 L740 660 L790 900 L650 900 Z" fill="#FFF7DE" opacity=".35"/>
+      <path d="M940 900 L736 650 L748 650 L1010 900Z" fill="#B9CB92" opacity=".9"/>
+      <g fill="#FFFFFF" opacity=".9"><path d="M450 800 L520 800 L505 830 L425 830Z"/><path d="M560 800 L630 800 L625 830 L545 830Z"/><path d="M670 800 L740 800 L745 830 L665 830Z"/><path d="M780 800 L850 800 L865 830 L785 830Z"/></g>
+      <g fill="#FFFFFF" opacity=".45"><ellipse cx="560" cy="820" rx="70" ry="8"/><ellipse cx="880" cy="780" rx="54" ry="6"/><ellipse cx="700" cy="740" rx="40" ry="5"/></g>
+      <path d="M720 660 L720 900" stroke="#fff" stroke-width="7" stroke-dasharray="34 26"/>
+      <g stroke="#2D3561" stroke-width="3">
+        <path d="M250 560 V880" stroke-width="9"/>
+        <rect x="170" y="560" width="160" height="24" rx="4" fill="#FFE58A" transform="rotate(28 250 572)"/><rect x="170" y="560" width="160" height="24" rx="4" fill="#FFE58A" transform="rotate(-28 250 572)"/>
+        <rect x="196" y="640" width="108" height="40" rx="20" fill="#2D3561"/>
+        <rect x="1150" y="600" width="130" height="240" rx="10" fill="#929DEB"/><rect x="1164" y="616" width="102" height="112" rx="4" fill="#F7F8FF"/>
+        <rect x="1176" y="630" width="14" height="34" fill="#AFCBFF"/><rect x="1198" y="630" width="14" height="34" fill="#FFE58A"/><rect x="1220" y="630" width="14" height="34" fill="#BFF0DA"/><rect x="1242" y="630" width="14" height="34" fill="#BCA2E5"/>
+        <rect x="1176" y="680" width="14" height="34" fill="#BCA2E5"/><rect x="1198" y="680" width="14" height="34" fill="#AFCBFF"/><rect x="1220" y="680" width="14" height="34" fill="#FFE58A"/><rect x="1242" y="680" width="14" height="34" fill="#E2D6FA"/>
+        <rect x="1190" y="790" width="50" height="22" rx="4" fill="#2D3561"/>
+      </g>
+      <circle class="blink" cx="222" cy="660" r="12" fill="#929DEB"/><circle cx="278" cy="660" r="12" fill="#5A6488"/>
+      <g stroke="#6B4A3A" stroke-width="12" fill="none" stroke-linecap="round"><path d="M-20 90 Q150 120 320 70"/><path d="M120 106 Q170 160 250 180"/><path d="M1460 110 Q1290 140 1120 90"/><path d="M1320 126 Q1270 180 1190 200"/></g>
+      <g fill="#BCA2E5"><circle cx="60" cy="70" r="46"/><circle cx="150" cy="96" r="54"/><circle cx="250" cy="70" r="44"/><circle cx="230" cy="170" r="40"/><circle cx="320" cy="60" r="34"/>
+      <circle cx="1380" cy="90" r="50"/><circle cx="1280" cy="110" r="54"/><circle cx="1180" cy="84" r="44"/><circle cx="1200" cy="190" r="40"/><circle cx="1110" cy="76" r="30"/></g>
+      <g fill="#E6DCF7"><circle cx="110" cy="56" r="26"/><circle cx="200" cy="120" r="22"/><circle cx="1330" cy="70" r="26"/><circle cx="1230" cy="140" r="22"/></g>
+    </svg>
+  </div>
+  <span class="mote" style="left:12%;top:58%;width:5px;height:5px;animation-duration:8s"></span>
+  <span class="mote" style="left:30%;top:66%;width:7px;height:7px;animation-duration:10s;animation-delay:-3s"></span>
+  <span class="mote" style="left:55%;top:60%;width:4px;height:4px;animation-duration:7s;animation-delay:-5s"></span>
+  <span class="mote" style="left:72%;top:70%;width:8px;height:8px;animation-duration:11s;animation-delay:-2s"></span>
+  <span class="mote" style="left:88%;top:62%;width:5px;height:5px;animation-duration:9s;animation-delay:-6s"></span>
+</div>
+<div class="op-title">
+  <div class="op-card">
+    <p class="op-word">Kinatarts</p>
+    <p class="op-town">SORAOTO TOWN · <span lang="ja">ソラオトタウン</span></p>
+    <p class="op-tag">⁺ your cheerful artist friend | drawing with love &amp; endless music</p>
+  </div>
+  <button type="button" class="pill pill-butter op-walk">Walk into town</button>
+  <span class="op-hint">Move your cursor to look around</span>
+</div>
+<div class="op-arrive" hidden>
+  <img class="op-kina" src="works/live2d/kinata-small.jpg" srcset="works/live2d/kinata-small.jpg 680w, works/live2d/kinata.jpg 1600w" sizes="(max-width:900px) 92vw, 860px" width="1600" height="900" alt="Kina, Kinata's Live2D model, waving hello">
+  <div class="op-dialog">
+    <span class="op-name">Kinata</span>
+    <p class="op-line" aria-live="polite"></p>
+    <div class="op-row"><span class="op-count">1 / 3</span><button type="button" class="pill op-next">Next</button></div>
+  </div>
+</div>
+<div class="shoji shoji-l" aria-hidden="true"></div><div class="shoji shoji-r" aria-hidden="true"></div>
+<button type="button" class="pill op-skip">Skip intro</button>
+</div>
 <div class="sky-bits" aria-hidden="true"></div>
 <header class="topbar">
   <div class="topbar-in">
@@ -249,5 +364,6 @@
 </footer>
 <script src="slots.js"></script>
 <script src="soraoto.js"></script>
+<script src="opening.js"></script>
 </body>
 </html>
