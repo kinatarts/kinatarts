@@ -107,7 +107,11 @@ Includes, details, dan add-on setiap layanan: lihat file sumber. TOS: 100% upfro
 | Review (42) | Ada | `REVIEW CLIENT\reviews.json` (+ screenshot asli) |
 | Lagu tema | Ada (placeholder buatan AI) | `MUSIC\` |
 | Logo | Belum ada (pakai wordmark teks) | — |
-| Handle X, link Discord, link Ko-fi, akun PayPal Business | Belum ada | — |
+| X/Twitter | Ada | https://x.com/kinatarts (@kinatarts) |
+| Ko-fi | Ada | https://ko-fi.com/kinatarts |
+| Discord | Ada (profil, untuk DM) | https://discord.com/users/1386375317530214510 |
+| Email PayPal penerima | Ada | rusticsunsetstudio@gmail.com (email ini akan terlihat di kode web kalau memakai tombol PayPal klasik) |
+| Client ID PayPal (untuk tombol resmi dengan pilihan kartu) | Belum ada, menunggu akun PayPal Business | — |
 | Jumlah slot | Belum ada | — |
 | Ilustrasi kota buatan pemilik (lapisan PNG) | Opsional, belum ada. Kalau ada, menggantikan gambar kota SVG | — |
 
@@ -123,7 +127,7 @@ Includes, details, dan add-on setiap layanan: lihat file sumber. TOS: 100% upfro
 | 1 | Menyiapkan proyek dan semua halaman | Selesai 2026-12-04 (konsep lama Versi 2) |
 | 2 | Bangun ulang ke konsep Soraoto Town (kota, 10 room, header, gaya) | Selesai 2026-12-08 (digabung dengan Tahap 3) |
 | 3 | Isi halaman (harga baru, karya dari subfolder baru, teks bergaya Kinata) | Selesai 2026-12-08, menunggu cek pemilik |
-| 4 | Fitur (estimator, PayPal/Ko-fi, review + Google Sheet, music player, video rigging, opening sekali) | Sebagian: opening, music player, estimator selesai 2026-12-08 |
+| 4 | Fitur (estimator, PayPal/Ko-fi, review + Google Sheet, music player, video rigging, opening sekali) | Sebagian: opening, music player, estimator selesai 2026-12-08; PayPal klasik, Ko-fi, tautan sosial selesai 2026-12-09 |
 | 5 | Rapi di HP | Belum |
 | 6 | SEO dasar dan kecepatan | Belum |
 | 7 | Tayang | Belum |
@@ -140,6 +144,7 @@ Includes, details, dan add-on setiap layanan: lihat file sumber. TOS: 100% upfro
 - 2026-12-08 Harga dan TOS baru (termasuk Couple, Simple, Skeb; Boba Book $55; bayar via PayPal or Ko-fi).
 - 2026-12-08 Lagu tema dibuat AI sebagai placeholder. Klaim "no AI" di web khusus untuk karya gambar ("All artwork is hand-drawn by Kinata").
 - 2026-12-08 Review memakai rating cangkir matcha; teks review asli dipertahankan; username ditampilkan hanya kalau ada di sumber; layanan diisi hanya kalau disebut klien.
+- 2026-12-09 Brief sampai ke pemilik lewat DM: klien menekan "Copy my brief", membayar, lalu mengirim brief lewat X atau Discord (pilihan A). Kontak klien ikut tercatat di PayPal (kolom Contact). Dipakai sampai ada layanan form.
 - Belum diputuskan: klien bayar langsung sebelum brief dicek, padahal TOS non-refundable. Usulan: tambahkan "If I can't accept your request, you get a full refund" ke TOS, atau tombol bayar baru aktif setelah pemilik konfirmasi.
 - Belum diputuskan: tetap memakai nama "Anpanman" atau ganti.
 
@@ -167,3 +172,5 @@ Includes, details, dan add-on setiap layanan: lihat file sumber. TOS: 100% upfro
 - 2026-12-08 Tahap 4 dimulai (putaran 1: opening, music player, estimator). Selesai sebagian karena batas pemakaian sesi: opening sekali per pengunjung sudah dipasang di beranda (`opening.js`, gaya di `soraoto.css`, diingat lewat `soraoto-opening-seen` di browser), lagu disalin ke `site/music/`, data estimator dibuat di `site/harga.js`, dan tombol player ditambahkan ke `bagian-bersama/header.html` (belum dirakit ke halaman). Belum: kode music player dan estimator di `soraoto.js`, gayanya, form Yet To Come memakai estimator, menjalankan `rakit.ps1`, dan pengecekan di pratinjau.
 - 2026-12-08 Tahap 4 putaran 1 selesai. Music player di menu atas semua halaman (`soraoto.js`, gaya di `soraoto.css`): tombol "♫ Play Music", play/pause, bisu, slider volume (disembunyikan di HP), gelombang dan ✦ bergerak saat diputar, keterangan "Music: placeholder theme". Tidak pernah autoplay pada kunjungan pertama; status dan posisi lagu diingat saat pindah halaman, dan kalau browser menahan suara muncul "Tap ▶ to keep listening". Estimator di Yet To Come Station memakai `harga.js` (layanan → ukuran → add-on − dan +, batas jumlah per add-on, "starting estimate" untuk add-on "from"); ringkasan dan total ikut masuk form brief sebagai kolom tersembunyi. Pilihan layanan lama di form hanya muncul kalau JavaScript mati. Dicek di pratinjau: opening berjalan sampai dialog 3 baris lalu tertutup dan tidak muncul lagi, lagu menyala dan lanjut dari detik yang sama di halaman lain, contoh estimator Anime full body + 2 karakter + background complex = $360 starting estimate, pas di HP 375px, tanpa error. Belum dicek: opening di lebar HP dan dengan pengaturan kurangi gerak (aturan CSS sudah ada).
 - 2026-12-08 Sisa Tahap 4: video rigging (perlu keputusan alat kompres), pembayaran PayPal/Ko-fi dan layanan form brief (perlu akun PayPal Business, link Ko-fi, layanan form, dan keputusan refund), form review + Google Sheet + Turnstile (perlu akun Google dan Cloudflare).
+- 2026-12-09 Pemilik memberikan email PayPal dan tautan X, Ko-fi, Discord (bagian 7). Desain kasar Versi 4 diperbarui: tier ditampilkan sebagai kartu harga ala VGen (harga, estimasi waktu, "Every tier includes"), tombol PayPal membuka checkout PayPal klasik dengan nominal dan rincian pesanan dari estimator, tombol Ko-fi membuka ko-fi.com/kinatarts, dan tautan sosial tampil di judul kota, Mikrokosmos Room, dan Yet To Come Station. Rencana: pakai tombol PayPal klasik dulu, lalu ganti ke Smart Buttons (JS SDK) setelah pemilik punya Client ID.
+- 2026-12-09 Tahap 4 putaran 2 selesai: pembayaran dan kontak. Di Yet To Come Station, tiket "HOW PAYMENT WORKS" berisi tombol PayPal klasik (cmd=_xclick ke rusticsunsetstudio@gmail.com, USD, nominal dan nama pesanan dari estimator, kontak klien di kolom Contact, tab baru), tombol Ko-fi ke ko-fi.com/kinatarts dengan pengingat nominal, dan tombol "Copy my brief". Semua tombol aktif hanya setelah brief lengkap dan TOS dicentang. Pesan setelah form dikirim mengarahkan klien menyalin brief dan mengirimnya lewat DM. Tautan X, Ko-fi, dan Discord (DM) menggantikan semua penanda `[@handle]`, `[server link]`, `[link]`, `[PayPal link]`, `[Ko-fi link]` di footer semua halaman, Mikrokosmos Room, Yet To Come Station, dan Spring Day Garden. Dicek di pratinjau: tombol mati sebelum TOS dicentang dan mati lagi kalau centang dilepas, contoh Anime Full body + 2 karakter = PayPal amount 230.00 dengan item "Kinatarts - Anime illustration - Full body + 2x Additional character", salin brief berhasil, pas di HP 375px, tanpa error. Pembayaran sungguhan di PayPal belum dicoba. Status slot masih penanda karena jumlah slot belum ada.

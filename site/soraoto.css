@@ -270,6 +270,8 @@ html{overflow-x:clip}
 .foot-rooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;list-style:none;margin:0;padding:0}
 .foot-rooms a{text-decoration:none;font-weight:700;font-size:13px}
 .foot-rooms a:hover{text-decoration:underline}
+.foot-social{font-weight:700;text-decoration:none}
+.foot-social:hover{text-decoration:underline}
 .foot-note{flex-basis:100%;font-size:13px;font-weight:700;border-top:2px dashed var(--ink);padding-top:14px}
 
 /* ---------- 404 ---------- */
@@ -380,3 +382,12 @@ html{overflow-x:clip}
 .t-total small{font-family:'Zen Maru Gothic',sans-serif;font-size:14px}
 .t-note{font-size:12px!important;color:#CFE4FF}
 @media (min-width:901px){.est-ticket{position:sticky;top:16px}}
+/* pembayaran (Yet To Come Station) */
+.pay{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.pay[hidden],.pay-wait[hidden]{display:none}
+.side .pay .pill{align-self:stretch;margin-top:0;color:var(--ink)}
+.pay .pill:not(.pill-coral){background:var(--butter)}
+.pay-btn[aria-disabled="true"],.pay-btn:disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
+.ticket .pay-wait{font-weight:700;color:var(--butter);margin-top:0}
+.ticket .pay-small{font-size:13px;margin-top:0;color:#CFE4FF}
+.pay-small:empty{display:none}

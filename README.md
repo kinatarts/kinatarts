@@ -62,7 +62,7 @@ Teks ini muncul di bagian atas semua halaman. Bisa juga minta ke Claude Code: "u
 Minta ke Claude Code dengan bahasa biasa, misalnya:
 - "Aku menambah model Live2D baru di ASSET\Live2d Model. Pasang di Euphoria Studio."
 - "Ubah harga Mascot Front jadi $60."
-- "Ganti [@handle] dengan handle X saya: @..."
+- "Ganti tautan Discord di footer dengan link server baru."
 
 Karya baru: taruh di subfolder ASSET yang sesuai, salin ke `bahan/ASSET`, lalu jalankan `powershell -ExecutionPolicy Bypass -File kompres.ps1`. Setelah itu gambar dipasang di halaman room (dengan teks alternatif).
 
@@ -73,9 +73,9 @@ Kalau menu atau footer diubah, ubah di `bagian-bersama/` lalu jalankan `powershe
 Kalau review di `data/reviews.json` berubah, jalankan `powershell -ExecutionPolicy Bypass -File ulasan.ps1`. Review id 20 sengaja belum tampil (menyebut platform lama); daftar review yang ditahan ada di baris `$pending` di skrip itu.
 
 ## Yang masih "belum ada"
-- Handle X, link Discord, link Ko-fi, link PayPal (tertulis dalam kurung siku di web)
-- Fitur Tahap 4 yang belum: tombol bayar PayPal/Ko-fi, form review + Google Sheet, video rigging
-- Layanan form untuk brief order (sementara form menampilkan pesan agar klien menghubungi lewat X atau Discord)
+- Jumlah slot komisi (status masih `[OPEN / CLOSED] · [X] slots left`)
+- Fitur Tahap 4 yang belum: form review + Google Sheet, video rigging, tombol PayPal resmi dengan pilihan kartu (Smart Buttons, menunggu Client ID PayPal Business)
+- Layanan form untuk brief order (sementara klien menyalin brief lewat tombol "Copy my brief" lalu mengirimnya lewat DM X atau Discord)
 - Video preview rigging versi web (perlu alat kompres video)
 - Hak pakai komersial untuk Live2D model (tertulis `[commercial use terms to be confirmed]`)
 - Logo (sementara wordmark teks "Kinatarts")
@@ -84,3 +84,11 @@ Kalau review di `data/reviews.json` berubah, jalankan `powershell -ExecutionPoli
 - **Opening:** muncul sekali per pengunjung di beranda, selalu ada tombol "Skip intro". Untuk melihatnya lagi di laptopmu: buka beranda, tekan F12 → Console, ketik `localStorage.removeItem('soraoto-opening-seen')`, lalu muat ulang halaman.
 - **Music player:** tombol "♫ Play Music" di menu atas semua halaman. Tidak pernah menyala sendiri pada kunjungan pertama. Setelah pengunjung menyalakannya, status (nyala, volume, bisu, posisi lagu) diingat saat pindah halaman. Kalau browser menahan suara, player menampilkan "Tap ▶ to keep listening". Lagu diganti dengan menaruh file baru bernama sama di `site/music/`, lalu hapus tulisan "Music: placeholder theme" di `bagian-bersama/header.html` dan jalankan `rakit.ps1`.
 - **Estimator harga:** di Yet To Come Station. Pilih layanan → ukuran → add-on (− dan +), total langsung muncul di tiket. Add-on "from" ditandai "starting estimate". Ringkasan tiket ikut terkirim bersama form brief (kolom `ticket` dan `estimate_usd`). Harga diambil dari `site/harga.js`.
+
+## Pembayaran dan tautan sosial (Tahap 4, putaran 2)
+- **Tautan:** X https://x.com/kinatarts, Ko-fi https://ko-fi.com/kinatarts, Discord (DM) https://discord.com/users/1386375317530214510. Tampil di footer semua halaman (sumber `bagian-bersama/footer.html`, lalu `rakit.ps1`), Mikrokosmos Room, Yet To Come Station, dan kotak review di Spring Day Garden.
+- **Tombol PayPal (klasik):** di tiket "HOW PAYMENT WORKS" di Yet To Come Station. Membuka checkout PayPal di tab baru ke rusticsunsetstudio@gmail.com, USD, nominal dari estimator, nama pesanan dari pilihan estimator, dan kontak X/Discord klien di kolom "Contact". Email ini terlihat di kode web.
+- **Tombol Ko-fi:** membuka ko-fi.com/kinatarts. Ko-fi tidak bisa mengisi nominal sendiri, jadi ada pengingat "please type $X as the amount".
+- **Kapan tombol aktif:** hanya setelah nama, email, kontak, cerita karakter terisi dan TOS dicentang. Kalau JavaScript mati, yang tampil hanya ajakan menghubungi lewat X atau Discord.
+- **Brief:** form belum punya layanan pengirim. Klien menekan "Copy my brief" lalu mengirim brief lewat DM X atau Discord setelah membayar. Cocokkan dengan kolom "Contact" di notifikasi PayPal.
+- Email PayPal dan alamat Ko-fi diubah di bagian atas blok "Pembayaran" di `site/soraoto.js` (`PAYPAL_EMAIL`, `KOFI_URL`).

@@ -193,6 +193,8 @@
       out('t-from').textContent = from ? ' · starting estimate' : '';
       out('f-ticket').value = head + (lines.length ? ' + ' + lines.join(', ') : '') + ' = ' + money(sum) + (from ? ' (starting estimate)' : '');
       out('f-total').value = sum;
+      out('f-ticket').dataset.item = 'Kinatarts - ' + s.name + (s.sizes.length > 1 ? ' - ' + z[0] : '') + s.addons.map(function (a, i) { var n = sel.add[i] || 0; return n ? ' + ' + (n > 1 ? n + 'x ' : '') + a[0] : ''; }).join('');
+      syncPay();
       ticket.hidden = false;
     };
     est.addEventListener('change', function (e) {
@@ -214,13 +216,71 @@
     draw();
   }
 
-  // Form brief: belum tersambung ke layanan form (Tahap 4)
+  // ---------- Pembayaran (Yet To Come Station) ----------
+  // Tombol PayPal klasik (cmd=_xclick) dan Ko-fi, aktif hanya kalau brief lengkap dan TOS dicentang.
+  // Form belum punya layanan pengirim, jadi klien menyalin brief lalu mengirimnya lewat X atau Discord.
+  var PAYPAL_EMAIL = 'rusticsunsetstudio@gmail.com';
+  var KOFI_URL = 'https://ko-fi.com/kinatarts';
   var brief = document.getElementById('brief');
+  var pay = document.getElementById('pay');
+  var briefText = function () {
+    var f = brief.elements, t = document.getElementById('f-ticket');
+    return [
+      'KINATARTS ORDER BRIEF',
+      'Ticket: ' + (t ? t.value : ''),
+      'Name: ' + f.name.value.trim(),
+      'Email: ' + f.email.value.trim(),
+      'X / Discord: ' + f.contact.value.trim(),
+      'Character: ' + f.character.value.trim(),
+      'References: ' + (f.reference_link.value.trim() || '-')
+    ].join('\n');
+  };
+  function syncPay() {
+    if (!pay || !brief) return;
+    var t = document.getElementById('f-ticket'), sum = Number(document.getElementById('f-total').value) || 0;
+    var ready = sum > 0 && brief.checkValidity();
+    pay.querySelectorAll('[data-pay-amt]').forEach(function (el) { el.textContent = '$' + sum; });
+    var pp = document.getElementById('pay-paypal'), kf = document.getElementById('pay-kofi');
+    if (ready) {
+      var q = new URLSearchParams({
+        cmd: '_xclick', business: PAYPAL_EMAIL, currency_code: 'USD', charset: 'utf-8',
+        amount: sum.toFixed(2), item_name: (t.dataset.item || 'Kinatarts commission').slice(0, 127),
+        on0: 'Contact', os0: brief.elements.contact.value.trim().slice(0, 64), no_shipping: '1'
+      });
+      pp.href = 'https://www.paypal.com/cgi-bin/webscr?' + q.toString();
+      kf.href = KOFI_URL;
+    } else {
+      pp.removeAttribute('href'); kf.removeAttribute('href');
+    }
+    [pp, kf].forEach(function (a) { a.setAttribute('aria-disabled', ready ? 'false' : 'true'); });
+    document.getElementById('copy-brief').disabled = !ready;
+    document.getElementById('pay-wait').hidden = ready;
+  }
+  if (brief && pay && est && typeof priceList !== 'undefined') {
+    pay.hidden = false;
+    document.getElementById('pay-nojs').remove();
+    brief.addEventListener('input', syncPay);
+    brief.addEventListener('change', syncPay);
+    document.getElementById('copy-brief').addEventListener('click', function () {
+      var text = briefText(), msg = document.getElementById('copy-msg');
+      var done = function () { msg.textContent = 'Copied! Paste it in a DM to me on X or Discord ♪'; };
+      var old = function () {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) { msg.textContent = 'Copy didn’t work here, please copy your brief by hand T_T'; }
+        ta.remove();
+      };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, old); else old();
+    });
+    syncPay();
+  }
   if (brief) {
     brief.addEventListener('submit', function (e) {
       e.preventDefault();
-      document.getElementById('form-msg').textContent =
-        'Thank you! The order desk is still being set up, so this form can’t send yet. Please message me on X [@handle] or Discord [server link] with your brief for now 💜';
+      document.getElementById('form-msg').textContent = pay && !pay.hidden
+        ? 'Thank you! The order desk can’t send briefs on its own yet. Tap “Copy my brief” in the ticket, pay with PayPal or Ko-fi, then send the brief to me on X @kinatarts or Discord 💜'
+        : 'Thank you! The order desk can’t send briefs on its own yet. Please send your brief to me on X @kinatarts or Discord 💜';
     });
   }
 })();

@@ -133,11 +133,20 @@
       <div class="ticket">
         <p class="k">HOW PAYMENT WORKS</p>
         <p>Payment is 100% upfront via PayPal or Ko-fi before work begins. PayPal also takes credit and debit cards.</p>
-        <p>PayPal: [PayPal link] · Ko-fi: [Ko-fi link]</p>
+        <div class="pay" id="pay" hidden>
+          <p class="pay-wait" id="pay-wait">Fill in your brief and tick the TOS box first, then these buttons wake up ♪</p>
+          <a class="pill pill-coral pay-btn" id="pay-paypal" target="_blank" rel="noopener" aria-disabled="true">Pay <span data-pay-amt>$0</span> with PayPal</a>
+          <p class="pay-small">On Ko-fi, please type <b data-pay-amt>$0</b> as the amount and paste your ticket in the message.</p>
+          <a class="pill pay-btn" id="pay-kofi" target="_blank" rel="noopener" aria-disabled="true">Pay on Ko-fi</a>
+          <button type="button" class="pill pay-btn" id="copy-brief" disabled>Copy my brief</button>
+          <p class="pay-small" id="copy-msg" role="status"></p>
+          <p class="pay-small">After paying, send your copied brief to me on <a href="https://x.com/kinatarts" target="_blank" rel="noopener">X</a> or <a href="https://discord.com/users/1386375317530214510" target="_blank" rel="noopener">Discord</a> so I can match it with your payment 💜</p>
+        </div>
+        <p id="pay-nojs">Message me on <a href="https://x.com/kinatarts" target="_blank" rel="noopener">X @kinatarts</a> or <a href="https://discord.com/users/1386375317530214510" target="_blank" rel="noopener">Discord</a> and I'll send you the payment details.</p>
       </div>
       <div class="side-card">
         <h2>Questions first?</h2>
-        <p>Say hi on X [@handle] or Discord [server link]. You can also check the <a href="/notice-board#faq">little questions</a> on the Notice Board.</p>
+        <p>Say hi on <a href="https://x.com/kinatarts" target="_blank" rel="noopener">X @kinatarts</a> or <a href="https://discord.com/users/1386375317530214510" target="_blank" rel="noopener">Discord (DM me)</a>. You can also check the <a href="/notice-board#faq">little questions</a> on the Notice Board.</p>
       </div>
       <div class="side-card">
         <h2>Not sure which room?</h2>
@@ -172,9 +181,9 @@
     </div>
     <div class="foot-col">
       <strong>SAY HELLO</strong>
-      <span>X / Twitter [@handle]</span>
-      <span>Discord [server link]</span>
-      <span>Ko-fi [link]</span>
+      <a class="foot-social" href="https://x.com/kinatarts" target="_blank" rel="noopener">X / Twitter @kinatarts</a>
+      <a class="foot-social" href="https://discord.com/users/1386375317530214510" target="_blank" rel="noopener">Discord (DM me)</a>
+      <a class="foot-social" href="https://ko-fi.com/kinatarts" target="_blank" rel="noopener">Ko-fi /kinatarts</a>
     </div>
     <p class="foot-note">All artwork is hand-drawn by Kinata. Prices in USD.</p>
   </div>
