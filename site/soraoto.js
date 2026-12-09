@@ -170,7 +170,11 @@
     var draw = function () {
       var s = priceList[sel.svc];
       est.querySelector('[data-est="services"]').innerHTML = radios('est-service', priceList, sel.svc, function (p) { return p.name; });
-      est.querySelector('[data-est="sizes"]').innerHTML = radios('est-size', s.sizes, sel.size, function (z) { return z[0] + ' · ' + money(z[1]); });
+      est.querySelector('[data-est="sizes"]').innerHTML = s.sizes.map(function (z, i) {
+        return '<label class="tier"><input type="radio" name="est-size" value="' + i + '"' + (i === sel.size ? ' checked' : '') + '>' +
+          '<span><span class="tier-name">' + z[0] + '</span><span class="tier-price">' + money(z[1]) + '</span><span class="tier-time">' + s.time + '</span></span></label>';
+      }).join('');
+      est.querySelector('[data-est="includes"]').innerHTML = s.includes.map(function (t) { return '<li>' + t + '</li>'; }).join('');
       est.querySelector('[data-est="addons"]').innerHTML = s.addons.map(function (a, i) {
         var n = sel.add[i] || 0;
         return '<div class="addon"><span>' + a[0] + ' <b>' + (a[2] ? 'from ' : '') + money(a[1]) + '</b></span>' +

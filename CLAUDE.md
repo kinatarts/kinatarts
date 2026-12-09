@@ -25,7 +25,7 @@ Kinata, artist (Live2D, maskot, ilustrasi), bukan programmer. Jelaskan setiap la
 - Skrip `.ps1` harus berisi huruf ASCII saja (PowerShell 5.1 salah membaca simbol seperti ♡ dan ·). Pakai kode HTML (`&#9825;`, `&middot;`) kalau perlu.
 - Opening: `site/opening.js`, hanya di beranda, diingat lewat `localStorage` kunci `soraoto-opening-seen`. Music player dan estimator ada di `site/soraoto.js`; status musik diingat di kunci `soraoto-music`. Lagu diputar lewat Web Audio API (AudioBufferSourceNode, loop) dari `site/music/`, coba `.ogg` dulu lalu `.mp3`.
 - Pratinjau: `pratinjau.ps1` (server PowerShell, http://localhost:8080), atau `.claude/launch.json` nama `pratinjau`. Git terpasang di `C:\Program Files\Git\cmd\git.exe`. Laptop belum punya Python, Node, ffmpeg.
-- Harga ada di halaman room layanannya, `price-board.html`, kartu "Starting prices" di beranda, dan `site/harga.js` (estimator). Ubah semuanya sekaligus. Sumber resmi: `bahan/DESKRIPSI & TOS/Price list and TOS.md`.
+- Harga ada di halaman room layanannya, `price-board.html`, kartu "Starting prices" di beranda, dan `site/harga.js` (estimator, juga berisi `time` dan `includes` untuk kartu tier). Ubah semuanya sekaligus. Sumber resmi: `bahan/DESKRIPSI & TOS/Price list and TOS.md`.
 
 ## Aturan
 - Setiap selesai mengubah kode, perbarui `README.md`, `CLAUDE.md`, dan `BLUEPRINT.md`, lalu commit.

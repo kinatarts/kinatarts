@@ -92,4 +92,5 @@ Kalau review di `data/reviews.json` berubah, jalankan `powershell -ExecutionPoli
 - **Kapan tombol aktif:** hanya setelah nama, email, kontak, cerita karakter terisi dan TOS dicentang. Kalau JavaScript mati, yang tampil hanya ajakan menghubungi lewat X atau Discord.
 - **Brief:** form belum punya layanan pengirim. Klien menekan "Copy my brief" lalu mengirim brief lewat DM X atau Discord setelah membayar. Cocokkan dengan kolom "Contact" di notifikasi PayPal.
 - Email PayPal dan alamat Ko-fi diubah di bagian atas blok "Pembayaran" di `site/soraoto.js` (`PAYPAL_EMAIL`, `KOFI_URL`).
+- **Kartu tier di estimator:** perkiraan waktu (`time`) dan daftar "Every tier includes" (`includes`) tiap layanan ada di `site/harga.js`. Ubah di sana kalau isi paket atau waktu kerja berubah.
 - **Refund (keputusan 2026-12-09):** full refund kalau pesanan tidak bisa diterima; non-refundable setelah pesanan diterima dan pengerjaan dimulai. Teksnya ada di `site/notice-board.html` (Refund policy dan FAQ "Can I get a refund?") dan di kotak centang TOS `site/yet-to-come-station.html`. Kalau aturan berubah, ubah ketiganya sekaligus dan juga `Price list and TOS.md`.
