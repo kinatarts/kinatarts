@@ -9,6 +9,15 @@
     document.querySelectorAll('[data-slots]').forEach(function (el) { el.textContent = commissionStatus; });
   }
 
+  // Video rigging: berputar sendiri (tanpa suara) kecuali pengunjung memilih kurangi gerak
+  if (!calm) {
+    document.querySelectorAll('video[data-autoplay]').forEach(function (v) {
+      v.muted = true;
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+    });
+  }
+
   // Awan dan kelopak di langit (hiasan saja)
   document.querySelectorAll('.sky-bits').forEach(function (sky) {
     var clouds = [[70, 200, 56, 52, 0], [230, 280, 74, 76, -30], [420, 170, 48, 60, -14]];

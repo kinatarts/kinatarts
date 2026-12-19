@@ -1,6 +1,6 @@
 # Blueprint Website Kinatarts — SORAOTO TOWN
 
-Disusun: 4 Desember 2026 · Diperbarui: 9 Desember 2026 (konsep Soraoto Town, pembayaran, refund)
+Disusun: 4 Desember 2026 · Diperbarui: 16 Desember 2026 (konsep Soraoto Town, pembayaran, refund, video, review)
 Pemilik: Kinata (Kinatarts)
 
 ## 0. Petunjuk untuk Claude Code
@@ -84,7 +84,7 @@ Includes, details, dan add-on setiap layanan: lihat file sumber. TOS: 100% upfro
 | Pembayaran | Form brief (nama, email, kontak X/Discord, cerita karakter, link referensi), centang persetujuan TOS, lalu tombol PayPal resmi (JS SDK, kartu juga bisa, nominal dari estimator) dan link Ko-fi. Ringkasan tiket dan brief dikirim ke email pemilik lewat layanan form. Belum diputuskan: lihat bagian 10 soal refund | PayPal, Ko-fi, layanan form |
 | Review | Data awal dari `reviews.json` (42 review; 41 tampil, review id 20 berstatus Pending karena menyebut "Vgen service"). Ringkasan "X happy memories and counting!" dan rata-rata cangkir dihitung dari review yang disetujui, tidak pernah ditulis manual. Rating cangkir matcha 1–5 (terisi hijau matcha, sisanya garis), tanpa ikon bintang di mana pun. Kartu review tampil 9 dulu lalu "Show more memories". Form review: nama, layanan, rating cangkir, teks, gambar opsional, honeypot, Cloudflare Turnstile, cek duplikat. Teks ajakan dan tombol "Send My Little Review ♡" sesuai brief | Google Sheet (lihat bawah) |
 | Kelola review tanpa kode | Kiriman form masuk ke Google Sheet dengan kolom Status. Pemilik mengubah Status jadi Approved, mengedit, atau menghapus baris di Sheet. Web hanya menampilkan baris Approved. Review lama dari `reviews.json` dimasukkan ke Sheet yang sama | Google Sheet |
-| Video rigging | 3 video dikompres jadi loop 20 detik tanpa suara (720p, sekitar 1–2 MB). Video asli punya watermark "vgen.co/kinatarts" di pojok kanan bawah; pemilik akan mengirim versi tanpa watermark, sampai itu tiba pojok tersebut dipotong | — |
+| Video rigging | 2 video baru dari pemilik (Kina, Calvin), sudah tanpa watermark. Versi web siap pakai di `bahan/video-web/` (`rig-kina.mp4` 4,7 MB dan `rig-calvin.mp4` 3,4 MB, sekitar 30 detik, 720p, tanpa suara, dengan poster `.jpg`). Diputar autoplay, muted, loop, playsinline, controls; tidak autoplay kalau pengunjung memakai pengurangan gerak. Video Kizza dikeluarkan dulu (file bersihnya masih ada di `bahan/video-web/rig-kizza.mp4`) | — |
 | Gerak | Semua animasi berhenti kalau pengunjung memakai pengaturan kurangi gerak | — |
 
 ## 6. Gaya visual
@@ -101,7 +101,7 @@ Includes, details, dan add-on setiap layanan: lihat file sumber. TOS: 100% upfro
 | Live2D (12), Mascot (10) | Ada | `ASSET\Live2d Model`, `ASSET\Mascot Design` |
 | Anime Illustration (16, 4 subfolder) | Ada | `ASSET\Anime Illustration\...` |
 | YCH GTA 6 (8), YCH Boba Book (14, nama klien) | Ada | `ASSET\YCH GTA 6`, `ASSET\YCH Boba Book` |
-| Video rigging (3) | Ada, ada watermark | `ASSET\Preview Rigging` |
+| Video rigging (2: Kina, Calvin) | Ada, tanpa watermark | `ASSET\Preview Rigging`; versi web di `kinatarts\bahan\video-web` |
 | Harga dan TOS | Ada | `DESKRIPSI & TOS\Price list and TOS.md` |
 | Brief Soraoto Town | Ada | `DESKRIPSI & TOS\Soraoto Town brief.md` |
 | Review (42) | Ada | `REVIEW CLIENT\reviews.json` (+ screenshot asli) |
@@ -127,7 +127,7 @@ Includes, details, dan add-on setiap layanan: lihat file sumber. TOS: 100% upfro
 | 1 | Menyiapkan proyek dan semua halaman | Selesai 2026-12-04 (konsep lama Versi 2) |
 | 2 | Bangun ulang ke konsep Soraoto Town (kota, 10 room, header, gaya) | Selesai 2026-12-08 (digabung dengan Tahap 3) |
 | 3 | Isi halaman (harga baru, karya dari subfolder baru, teks bergaya Kinata) | Selesai 2026-12-08, menunggu cek pemilik |
-| 4 | Fitur (estimator, PayPal/Ko-fi, review + Google Sheet, music player, video rigging, opening sekali) | Sebagian: opening, music player, estimator selesai 2026-12-08; PayPal klasik, Ko-fi, tautan sosial selesai 2026-12-09 |
+| 4 | Fitur (estimator, PayPal/Ko-fi, review + Google Sheet, music player, video rigging, opening sekali) | Sebagian: opening, music player, estimator selesai 2026-12-08; PayPal klasik, Ko-fi, tautan sosial selesai 2026-12-09; video rigging, papan nama peta, tag review selesai 2026-12-19 |
 | 5 | Rapi di HP | Belum |
 | 6 | SEO dasar dan kecepatan | Belum |
 | 7 | Tayang | Belum |
@@ -177,3 +177,7 @@ Includes, details, dan add-on setiap layanan: lihat file sumber. TOS: 100% upfro
 - 2026-12-09 Keputusan refund (opsi a) diambil pemilik: TOS ditambah "If I can't accept your request, you'll get a full refund" dan "Once I accept your request and start working, payments are non-refundable". `Price list and TOS.md` dan desain kasar Versi 4 (Notice Board, centang TOS di Yet To Come Station) sudah diperbarui. Perlu diterapkan ke `site/`.
 - 2026-12-09 Pemilik mengirim `Kinatarts Website New.zip`; isinya (blueprint, desain kasar Versi 4, harga dan TOS, brief, reviews, lagu) sama persis dengan file yang sudah ada. Salinan `Price list and TOS.md` di `bahan/` diperbarui. Keputusan refund diterapkan ke `site/`: Refund policy dan FAQ di Notice Board, serta kalimat centang TOS di Yet To Come Station. Dicek di pratinjau, tanpa error.
 - 2026-12-09 Kartu tier ala VGen dipasang di estimator Yet To Come Station: langkah 2 jadi "Choose a tier", tiap ukuran tampil sebagai kartu (nama, harga besar, perkiraan waktu), kartu terpilih berwarna hijau mint dengan bayangan navy, dan di bawahnya kotak "Every tier includes" per layanan. Data `time` dan `includes` ditambahkan ke `site/harga.js` dari `Price list and TOS.md` (Rigging only tidak punya daftar includes di sumber, jadi ditulis "Rigging for your Live2D model" dan "VBridger available as an add-on ($300)"). Di HP kartu tampil 2 per baris. Dicek di pratinjau: Anime illustration Full body = $110, pas di 375px tanpa geser ke samping, tanpa error.
+- 2026-12-12 Desain kasar Versi 4: papan nama gedung di peta kota dirapikan supaya tidak keluar dari papan. Papan cukup satu kata pendek (EUPHORIA, MAGIC SHOP, MASCOT LAB, STATION, PARADISE + YCH, ABOUT ME, NOTICE, GALLERY, PRICE, REVIEWS); tulisan berjalan Serendipity dihapus; bintang di halte diganti bunga. Nama lengkap room tetap di label bercahaya. Perlu diterapkan ke `site/`.
+- 2026-12-16 Pemilik mengganti video di `ASSET\Preview Rigging` dengan versi baru tanpa watermark (Kina, Calvin; Kizza dihapus dari folder). Versi web dibuat ulang di `bahan/video-web/` dan desain kasar Versi 4 diperbarui. Perlu diterapkan ke Magic Shop Workshop.
+- 2026-12-16 Profil VGen pemilik berstatus suspended, jadi review tidak bisa diambil ulang dari VGen. `reviews.json` ditambah field `tags` (pilihan klien seperti Professional, Great value, dan seterusnya) dari 42 screenshot; 2 review tanpa tag, 1 review (id 7) tag-nya terpotong di screenshot. Nama tetap hanya yang terlihat di screenshot (14); sisanya "Anonymous client", sesuai keputusan pemilik. Tag tampil sebagai label kecil di kartu review. Perlu diterapkan ke `site/`.
+- 2026-12-19 Pemilik mengirim `kinatarts-soraoto.zip`; isinya sama persis dengan file yang sudah ada, kecuali `reviews.json` versi bertag yang disalin ke `data/reviews.json` (teks, nama, tanggal, rating tidak berubah). Tiga perubahan diterapkan ke `site/`: (1) papan nama gedung di peta kota beranda jadi satu kata pendek sesuai desain 2026-12-12, tulisan berjalan Serendipity diganti tulisan diam GALLERY (bunga di halte sudah ada sejak Tahap 2); (2) Magic Shop Workshop memakai 2 video rigging (Kina, Calvin) dari `site/video/` menggantikan model sheet Kina, Kizza, Calvin dan kalimat 'on their way', diputar otomatis tanpa suara, berulang, dengan kontrol, dan tidak berputar sendiri kalau pengunjung memakai kurangi gerak; (3) `ulasan.ps1` menambahkan tag pilihan klien sebagai label kecil di 38 kartu review (3 review tanpa tag). Dicek di pratinjau: papan nama pas di papannya, kedua video berputar di desktop dan HP 375px, 41 review dan rata-rata 5.0 tetap dihitung skrip, tanpa geser ke samping di HP, tanpa error di console. Belum dicek langsung dengan pengaturan kurangi gerak menyala.

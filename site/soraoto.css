@@ -158,6 +158,7 @@ html{overflow-x:clip}
 .polaroid:hover{transform:rotate(0) scale(1.02)}
 .polaroid a{display:block}
 .polaroid img{width:100%;height:auto;background:var(--sky-pale)}
+.polaroid video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--navy,#2D3561)}
 .polaroid figcaption{padding:6px 2px;font-weight:700;font-size:14px;line-height:1.35}
 .side{flex:1 1 300px;display:flex;flex-direction:column;gap:6px}
 .side h2,.side h3{font-size:18px;margin-top:14px}
@@ -253,6 +254,8 @@ html{overflow-x:clip}
 .rv-top span{font-size:12px;color:var(--ink-soft)}
 .rv-svc{align-self:flex-start;font-size:12px;font-weight:700;background:var(--d,#CFE4FF);border-radius:999px;padding:3px 10px}
 .rv p{font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.rv-tags{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 0;padding:0;list-style:none}
+.rv-tags li{font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--cloud,#F7F8FF);border:1.5px solid #2D3561}
 .rv-rate{font-size:12px;font-weight:700;margin-left:6px}
 .rv-more{display:flex;justify-content:center;padding:6px 32px 20px}
 .js .rv.is-later{display:none}

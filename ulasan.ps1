@@ -51,6 +51,12 @@ foreach ($r in $shown) {
     [void]$sb.AppendLine("      <div role=""img"" aria-label=""$($r.rating) out of 5 matcha cups"">$(Cups $r.rating 'cups-sm')<span class=""rv-rate"">$($r.rating)/5 cups</span></div></div>")
   }
   [void]$sb.AppendLine("      <p>$(Esc $r.text)</p>")
+  # Tag pilihan klien (Professional, Great value, ...) sebagai label kecil
+  $tags = @($r.tags | Where-Object { $_ })
+  if ($tags.Count) {
+    $li = ($tags | ForEach-Object { "<li>$(Esc $_)</li>" }) -join ''
+    [void]$sb.AppendLine("      <ul class=""rv-tags"" aria-label=""What this client liked"">$li</ul>")
+  }
   [void]$sb.AppendLine('    </article>')
   $i++
 }

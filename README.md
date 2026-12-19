@@ -34,9 +34,10 @@ Alamat lama dari Tahap 1 (`/gallery`, `/commission-prices`, `/commission-terms`,
 | `site/slots.js` | Satu baris status slot komisi |
 | `site/harga.js` | Data harga untuk estimator di Yet To Come Station |
 | `site/opening.js` | Opening beranda (sekali per pengunjung) |
+| `site/video/` | Video preview rigging Kina dan Calvin (dari `bahan/video-web/`, sekitar 30 detik, 720p, tanpa suara) dan gambar sampulnya, dipakai di Magic Shop Workshop |
 | `site/music/` | Lagu tema `soraoto-mikrokosmos.ogg` (cadangan `.mp3`), placeholder buatan AI |
 | `bagian-bersama/` | Menu atas (`header.html`, termasuk menu "Town map") dan footer (`footer.html`), sumber untuk semua halaman |
-| `data/reviews.json` | 42 review klien (teks asli, jangan diubah). Sumber kartu review |
+| `data/reviews.json` | 42 review klien (teks asli, jangan diubah), termasuk `tags` (pilihan klien seperti Professional, Great value). Sumber kartu review |
 | `rakit.ps1` | Menyalin menu dan footer ke semua halaman |
 | `ulasan.ps1` | Menyusun kartu review, jumlah, dan rata-rata cangkir matcha dari `data/reviews.json` |
 | `kompres.ps1` | Mengecilkan karya dari `bahan/ASSET` ke `site/works` |
@@ -70,13 +71,14 @@ Harga muncul di beberapa tempat: halaman room layanannya, `price-board.html`, ka
 
 Kalau menu atau footer diubah, ubah di `bagian-bersama/` lalu jalankan `powershell -ExecutionPolicy Bypass -File rakit.ps1`.
 
-Kalau review di `data/reviews.json` berubah, jalankan `powershell -ExecutionPolicy Bypass -File ulasan.ps1`. Review id 20 sengaja belum tampil (menyebut platform lama); daftar review yang ditahan ada di baris `$pending` di skrip itu.
+Kalau review di `data/reviews.json` berubah, jalankan `powershell -ExecutionPolicy Bypass -File ulasan.ps1`. Review id 20 sengaja belum tampil (menyebut platform lama); daftar review yang ditahan ada di baris `$pending` di skrip itu. Tag pilihan klien (`tags`) tampil sebagai label kecil di bawah teks review; review tanpa tag tampil tanpa label.
+
+**Video rigging:** dua video di Magic Shop Workshop berputar sendiri tanpa suara dan berulang, dengan tombol kontrol. Kalau pengunjung memakai pengaturan kurangi gerak, video diam dan hanya gambar sampul yang tampil. Untuk mengganti video: taruh file baru di `site/video/` dengan nama yang sama (`rig-kina.mp4`, `rig-calvin.mp4`, sampul `.jpg`).
 
 ## Yang masih "belum ada"
 - Jumlah slot komisi (status masih `[OPEN / CLOSED] · [X] slots left`)
-- Fitur Tahap 4 yang belum: form review + Google Sheet, video rigging, tombol PayPal resmi dengan pilihan kartu (Smart Buttons, menunggu Client ID PayPal Business)
+- Fitur Tahap 4 yang belum: form review + Google Sheet, tombol PayPal resmi dengan pilihan kartu (Smart Buttons, menunggu Client ID PayPal Business)
 - Layanan form untuk brief order (sementara klien menyalin brief lewat tombol "Copy my brief" lalu mengirimnya lewat DM X atau Discord)
-- Video preview rigging versi web (perlu alat kompres video)
 - Hak pakai komersial untuk Live2D model (tertulis `[commercial use terms to be confirmed]`)
 - Logo (sementara wordmark teks "Kinatarts")
 
