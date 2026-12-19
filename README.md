@@ -96,3 +96,9 @@ Kalau review di `data/reviews.json` berubah, jalankan `powershell -ExecutionPoli
 - Email PayPal dan alamat Ko-fi diubah di bagian atas blok "Pembayaran" di `site/soraoto.js` (`PAYPAL_EMAIL`, `KOFI_URL`).
 - **Kartu tier di estimator:** perkiraan waktu (`time`) dan daftar "Every tier includes" (`includes`) tiap layanan ada di `site/harga.js`. Ubah di sana kalau isi paket atau waktu kerja berubah.
 - **Refund (keputusan 2026-12-09):** full refund kalau pesanan tidak bisa diterima; non-refundable setelah pesanan diterima dan pengerjaan dimulai. Teksnya ada di `site/notice-board.html` (Refund policy dan FAQ "Can I get a refund?") dan di kotak centang TOS `site/yet-to-come-station.html`. Kalau aturan berubah, ubah ketiganya sekaligus dan juga `Price list and TOS.md`.
+
+## Google Sheet review (dibuat 2026-12-19)
+- Nama: **Kinatarts Reviews** di Google Drive-mu: https://docs.google.com/spreadsheets/d/1Mh2kynSErEiKSCrAidqLcERPk40IpgWMltpOUij7z2Y/edit
+- Tab `Reviews`: 42 review dari `data/reviews.json` (41 Approved, id 20 Pending). Ubah kolom **Status** lewat dropdown: Approved (tampil), Pending (belum dicek), Hidden (disimpan tapi tidak tampil). Jangan ubah teks review klien.
+- Tab `Cara pakai`: ringkasan jumlah review dan rata-rata cangkir yang dihitung otomatis, plus petunjuk singkat.
+- Belum tersambung ke web: halaman Spring Day Memory Garden masih memakai `data/reviews.json` lewat `ulasan.ps1`. Langkah berikutnya: form review di web yang mengirim ke Sheet ini (Google Apps Script) dan web yang membaca baris Approved, plus Cloudflare Turnstile anti-spam.
