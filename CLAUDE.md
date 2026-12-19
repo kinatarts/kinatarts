@@ -35,6 +35,6 @@ Kinata, artist (Live2D, maskot, ilustrasi), bukan programmer. Jelaskan setiap la
 - Kalau git belum terpasang, lewati commit dan catat di `README.md`. Jangan berhenti karena itu.
 - Tidak boleh ada password, token, atau kunci API di file mana pun. Client ID PayPal dan site key Turnstile boleh (publik); secret key hanya di pengaturan hosting atau `.env` (masuk `.gitignore`).
 - Jangan mengarang harga, klaim, testimoni, atau handle. Yang belum ada ditulis dalam kurung siku, misalnya `[@handle]`.
-- Jangan push ke GitHub atau unggah ke hosting tanpa persetujuan pemilik.
+- Jangan push ke GitHub atau unggah ke hosting tanpa persetujuan pemilik. Repo GitHub: `https://github.com/kinatarts/kinatarts` (remote `origin`, cabang `main`). Login lewat Git Credential Manager; kalau perlu login ulang, jalankan `git push` di Terminal panel pemilik (`run_in_terminal`) supaya jendela login bisa muncul.
 - Semua gerak harus berhenti saat pengunjung memakai pengaturan kurangi gerak. Lagu tema tidak pernah diputar otomatis.
 - Nama room terinspirasi judul lagu BTS: jangan memakai lirik, logo, artwork, atau aset resmi.

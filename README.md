@@ -6,7 +6,7 @@ Website portofolio dan jalur order untuk Kinata (Kinatarts), dibuat seperti kota
 - Hosting: belum ditentukan (pilihan di Tahap 7: Cloudflare Pages, Rumahweb dengan SSH, atau VPS Hostinger)
 - Domain: belum ada
 - Email domain: belum ada
-- Git: terpasang (2.56.1) sejak 2026-12-04. Repo lokal di folder ini, cabang `main`, belum terhubung ke GitHub. Nama penyimpan "Kinata" dengan email sementara `kinatarts@localhost` (hanya di repo ini, ganti sebelum dihubungkan ke GitHub).
+- Git: terpasang (2.56.1) sejak 2026-12-04. Repo lokal di folder ini, cabang `main`, terhubung ke GitHub sejak 2026-12-19: https://github.com/kinatarts/kinatarts (remote `origin`). Login GitHub disimpan oleh Git Credential Manager di laptop. Untuk mengunggah perubahan berikutnya: `git push` (hanya dengan persetujuan pemilik). Nama penyimpan "Kinata" dengan email sementara `kinatarts@localhost` (hanya di repo ini); commit dengan email ini tidak tertaut ke akun GitHub, bisa diganti ke email noreply GitHub kalau mau.
 
 ## Peta halaman
 | Tempat | Layanan | Alamat | File |
