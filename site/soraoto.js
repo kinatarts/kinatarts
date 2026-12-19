@@ -206,6 +206,7 @@
       out('t-from').textContent = from ? ' · starting estimate' : '';
       out('f-ticket').value = head + (lines.length ? ' + ' + lines.join(', ') : '') + ' = ' + money(sum) + (from ? ' (starting estimate)' : '');
       out('f-total').value = sum;
+      out('f-service').value = s.name + (s.sizes.length > 1 ? ' - ' + z[0] : '');
       out('f-ticket').dataset.item = 'Kinatarts - ' + s.name + (s.sizes.length > 1 ? ' - ' + z[0] : '') + s.addons.map(function (a, i) { var n = sel.add[i] || 0; return n ? ' + ' + (n > 1 ? n + 'x ' : '') + a[0] : ''; }).join('');
       syncPay();
       ticket.hidden = false;
@@ -229,54 +230,137 @@
     draw();
   }
 
-  // ---------- Pembayaran (Yet To Come Station) ----------
-  // Tombol PayPal klasik (cmd=_xclick) dan Ko-fi, aktif hanya kalau brief lengkap dan TOS dicentang.
-  // Form belum punya layanan pengirim, jadi klien menyalin brief lalu mengirimnya lewat X atau Discord.
+  // ---------- Brief dan pembayaran (Yet To Come Station) ----------
+  // ORDER_ENDPOINT: "Web app URL" dari Google Apps Script (apps-script/orders.gs), berakhiran /exec.
+  //   Terisi  -> "Send my brief" mengirim brief ke Google Sheet "Kinatarts Orders", klien dapat Order ID,
+  //              lalu tombol bayar menyala.
+  //   Kosong  -> cara lama: tombol bayar menyala saat brief lengkap, klien menyalin brief dan mengirim lewat DM.
+  // PAYPAL_CLIENT_ID: Client ID dari PayPal Developer (akun Business). Publik, aman ditaruh di sini.
+  //   Terisi  -> tombol PayPal resmi (Smart Buttons) dengan pilihan kartu.
+  //   Kosong  -> tombol PayPal klasik ke PAYPAL_EMAIL.
+  var ORDER_ENDPOINT = '';
+  var PAYPAL_CLIENT_ID = '';
   var PAYPAL_EMAIL = 'rusticsunsetstudio@gmail.com';
   var KOFI_URL = 'https://ko-fi.com/kinatarts';
   var brief = document.getElementById('brief');
   var pay = document.getElementById('pay');
+  var order = { id: '', sent: false, failed: false, paid: false };
+  var smart = { actions: null, failed: false };
+  var byId = function (id) { return document.getElementById(id); };
+  var amount = function () { return Number(byId('f-total').value) || 0; };
+  var itemName = function () {
+    var t = byId('f-ticket');
+    return ((order.id ? order.id + ' ' : '') + (t.dataset.item || 'Kinatarts commission')).slice(0, 127);
+  };
   var briefText = function () {
-    var f = brief.elements, t = document.getElementById('f-ticket');
+    var f = brief.elements, t = byId('f-ticket');
     return [
       'KINATARTS ORDER BRIEF',
+      order.id ? 'Order ID: ' + order.id : null,
       'Ticket: ' + (t ? t.value : ''),
       'Name: ' + f.name.value.trim(),
       'Email: ' + f.email.value.trim(),
       'X / Discord: ' + f.contact.value.trim(),
       'Character: ' + f.character.value.trim(),
       'References: ' + (f.reference_link.value.trim() || '-')
-    ].join('\n');
+    ].filter(function (l) { return l !== null; }).join('\n');
+  };
+  // Tombol bayar menyala kalau: brief lengkap + TOS dicentang, dan (kalau ORDER_ENDPOINT terisi) brief sudah terkirim.
+  var payReady = function () {
+    if (order.paid) return false;
+    if (order.sent) return true;
+    if (ORDER_ENDPOINT && !order.failed) return false;
+    return amount() > 0 && brief.checkValidity();
   };
   function syncPay() {
     if (!pay || !brief) return;
-    var t = document.getElementById('f-ticket'), sum = Number(document.getElementById('f-total').value) || 0;
-    var ready = sum > 0 && brief.checkValidity();
+    var sum = amount(), ready = payReady();
     pay.querySelectorAll('[data-pay-amt]').forEach(function (el) { el.textContent = '$' + sum; });
-    var pp = document.getElementById('pay-paypal'), kf = document.getElementById('pay-kofi');
+    var pp = byId('pay-paypal'), kf = byId('pay-kofi'), useSmart = PAYPAL_CLIENT_ID && !smart.failed;
     if (ready) {
       var q = new URLSearchParams({
         cmd: '_xclick', business: PAYPAL_EMAIL, currency_code: 'USD', charset: 'utf-8',
-        amount: sum.toFixed(2), item_name: (t.dataset.item || 'Kinatarts commission').slice(0, 127),
-        on0: 'Contact', os0: brief.elements.contact.value.trim().slice(0, 64), no_shipping: '1'
+        amount: sum.toFixed(2), item_name: itemName(), no_shipping: '1',
+        on0: 'Contact', os0: brief.elements.contact.value.trim().slice(0, 64)
       });
+      if (order.id) q.set('custom', order.id);
       pp.href = 'https://www.paypal.com/cgi-bin/webscr?' + q.toString();
       kf.href = KOFI_URL;
     } else {
       pp.removeAttribute('href'); kf.removeAttribute('href');
     }
+    pp.hidden = !!useSmart;
+    byId('pp-smart').hidden = !useSmart;
+    if (smart.actions) smart.actions[ready ? 'enable' : 'disable']();
+    byId('pp-smart').classList.toggle('is-off', !ready);
     [pp, kf].forEach(function (a) { a.setAttribute('aria-disabled', ready ? 'false' : 'true'); });
-    document.getElementById('copy-brief').disabled = !ready;
-    document.getElementById('pay-wait').hidden = ready;
+    byId('copy-brief').disabled = !(ready || order.paid);
+    byId('pay-wait').hidden = ready || order.paid;
+    byId('pay-wait').textContent = ORDER_ENDPOINT && !order.failed
+      ? 'Send your brief first, then these buttons wake up ♪'
+      : 'Fill in your brief and tick the TOS box first, then these buttons wake up ♪';
+    byId('pay-order').hidden = !order.id;
+    byId('pay-order-id').textContent = order.id;
+    byId('kofi-what').textContent = order.id ? 'your Order ID (' + order.id + ')' : 'your ticket';
+    byId('pay-dm').hidden = order.sent;
   }
+
+  // PayPal Smart Buttons (hanya kalau PAYPAL_CLIENT_ID terisi)
+  function loadSmartButtons() {
+    var box = byId('pp-smart');
+    var giveUp = function () { smart.failed = true; box.innerHTML = ''; syncPay(); };
+    var s = document.createElement('script');
+    s.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(PAYPAL_CLIENT_ID) + '&currency=USD&intent=capture&components=buttons';
+    s.onerror = giveUp;
+    s.onload = function () {
+      if (!window.paypal || !paypal.Buttons) return giveUp();
+      paypal.Buttons({
+        style: { layout: 'vertical', shape: 'pill', color: 'gold', label: 'pay' },
+        onInit: function (data, actions) { smart.actions = actions; syncPay(); },
+        onClick: function () { syncPay(); },
+        createOrder: function (data, actions) {
+          var unit = {
+            description: itemName(),
+            amount: { currency_code: 'USD', value: amount().toFixed(2) }
+          };
+          if (order.id) unit.custom_id = order.id;
+          return actions.order.create({ purchase_units: [unit], application_context: { shipping_preference: 'NO_SHIPPING' } });
+        },
+        onApprove: function (data, actions) {
+          return actions.order.capture().then(function (d) {
+            order.paid = true;
+            var done = byId('pay-done');
+            done.hidden = false;
+            done.textContent = 'Payment received, thank you so much! 💜 ' + (order.id
+              ? 'I have your brief (' + order.id + ') and will message you soon.'
+              : 'Please send your copied brief to me on X or Discord so I can match it with your payment.');
+            if (ORDER_ENDPOINT && order.id) {
+              fetch(ORDER_ENDPOINT, { method: 'POST', body: new URLSearchParams({
+                action: 'paid', order_id: order.id, paypal_id: d && d.id ? d.id : data.orderID, amount: amount().toFixed(2)
+              }) }).catch(function () {});
+            }
+            syncPay();
+          });
+        },
+        onError: function () {
+          var done = byId('pay-done');
+          done.hidden = false;
+          done.textContent = 'PayPal had a little hiccup T_T You can try the classic PayPal link or Ko-fi below.';
+          giveUp();
+        }
+      }).render(box).catch(giveUp);
+    };
+    document.head.appendChild(s);
+  }
+
   if (brief && pay && est && typeof priceList !== 'undefined') {
     pay.hidden = false;
-    document.getElementById('pay-nojs').remove();
+    byId('pay-nojs').remove();
     brief.addEventListener('input', syncPay);
     brief.addEventListener('change', syncPay);
-    document.getElementById('copy-brief').addEventListener('click', function () {
-      var text = briefText(), msg = document.getElementById('copy-msg');
-      var done = function () { msg.textContent = 'Copied! Paste it in a DM to me on X or Discord ♪'; };
+    byId('copy-brief').addEventListener('click', function () {
+      var text = briefText(), msg = byId('copy-msg');
+      var done = function () { msg.textContent = order.sent ? 'Copied! Keep it for your notes ♪' : 'Copied! Paste it in a DM to me on X or Discord ♪'; };
       var old = function () {
         var ta = document.createElement('textarea');
         ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
@@ -286,14 +370,52 @@
       };
       if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, old); else old();
     });
+    if (PAYPAL_CLIENT_ID) loadSmartButtons();
     syncPay();
   }
+
   if (brief) {
+    var msg = byId('form-msg');
     brief.addEventListener('submit', function (e) {
       e.preventDefault();
-      document.getElementById('form-msg').textContent = pay && !pay.hidden
-        ? 'Thank you! The order desk can’t send briefs on its own yet. Tap “Copy my brief” in the ticket, pay with PayPal or Ko-fi, then send the brief to me on X @kinatarts or Discord 💜'
-        : 'Thank you! The order desk can’t send briefs on its own yet. Please send your brief to me on X @kinatarts or Discord 💜';
+      var hasPay = pay && !pay.hidden;
+      if (!ORDER_ENDPOINT) {
+        msg.textContent = hasPay
+          ? 'Thank you! Tap “Copy my brief” in the ticket, pay with PayPal or Ko-fi, then send the brief to me on X @kinatarts or Discord 💜'
+          : 'Thank you! Please send your brief to me on X @kinatarts or Discord 💜';
+        return;
+      }
+      if (order.sent) return;
+      var btn = brief.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+      msg.textContent = '';
+      var data = new URLSearchParams(new FormData(brief));
+      fetch(ORDER_ENDPOINT, { method: 'POST', body: data })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (!res || !res.ok || !res.order_id) throw new Error('not ok');
+          order.sent = true; order.id = res.order_id;
+          // Brief terkirim: kunci form supaya isi dan nominal tidak berubah lagi.
+          Array.prototype.forEach.call(brief.elements, function (el) { if (el.type !== 'hidden') el.disabled = true; });
+          if (est) est.querySelectorAll('input,button').forEach(function (el) { el.disabled = true; });
+          brief.classList.add('is-sent');
+          btn.textContent = 'Brief sent ♪';
+          msg.innerHTML = '';
+          msg.append('Brief received! Your order ID is ', Object.assign(document.createElement('b'), { textContent: order.id }),
+            hasPay ? '. Now pay in the ticket (PayPal or Ko-fi) and I’ll get back to you soon 💜'
+                   : '. I’ll get back to you soon 💜');
+          syncPay();
+        })
+        .catch(function () {
+          order.failed = true;
+          btn.disabled = false;
+          btn.textContent = 'Send my brief';
+          msg.textContent = hasPay
+            ? 'Hmm, the order desk couldn’t send your brief T_T Please tap “Copy my brief”, pay in the ticket, then send the brief to me on X @kinatarts or Discord.'
+            : 'Hmm, the order desk couldn’t send your brief T_T Please send it to me on X @kinatarts or Discord.';
+          syncPay();
+        });
     });
   }
 })();

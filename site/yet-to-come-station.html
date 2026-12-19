@@ -90,6 +90,7 @@
         <fieldset><legend>3 · Add-ons <span class="hint">(optional, use − and +)</span></legend><div data-est="addons"></div></fieldset>
         <input type="hidden" name="ticket" id="f-ticket">
         <input type="hidden" name="estimate_usd" id="f-total">
+        <input type="hidden" name="service" id="f-service">
       </div>
       <h2>Your brief</h2>
       <p class="hint">Fields marked * are needed. Prices are in USD.</p>
@@ -136,12 +137,15 @@
         <p>Payment is 100% upfront via PayPal or Ko-fi before work begins. PayPal also takes credit and debit cards.</p>
         <div class="pay" id="pay" hidden>
           <p class="pay-wait" id="pay-wait">Fill in your brief and tick the TOS box first, then these buttons wake up ♪</p>
+          <p class="pay-order" id="pay-order" hidden>Order ID <b id="pay-order-id"></b></p>
+          <div class="pp-smart" id="pp-smart" hidden></div>
           <a class="pill pill-coral pay-btn" id="pay-paypal" target="_blank" rel="noopener" aria-disabled="true">Pay <span data-pay-amt>$0</span> with PayPal</a>
-          <p class="pay-small">On Ko-fi, please type <b data-pay-amt>$0</b> as the amount and paste your ticket in the message.</p>
+          <p class="pay-small" id="pay-done" role="status" hidden></p>
+          <p class="pay-small">On Ko-fi, please type <b data-pay-amt>$0</b> as the amount and paste <span id="kofi-what">your ticket</span> in the message.</p>
           <a class="pill pay-btn" id="pay-kofi" target="_blank" rel="noopener" aria-disabled="true">Pay on Ko-fi</a>
           <button type="button" class="pill pay-btn" id="copy-brief" disabled>Copy my brief</button>
           <p class="pay-small" id="copy-msg" role="status"></p>
-          <p class="pay-small">After paying, send your copied brief to me on <a href="https://x.com/kinatarts" target="_blank" rel="noopener">X</a> or <a href="https://discord.com/users/1386375317530214510" target="_blank" rel="noopener">Discord</a> so I can match it with your payment 💜</p>
+          <p class="pay-small" id="pay-dm">After paying, send your copied brief to me on <a href="https://x.com/kinatarts" target="_blank" rel="noopener">X</a> or <a href="https://discord.com/users/1386375317530214510" target="_blank" rel="noopener">Discord</a> so I can match it with your payment 💜</p>
         </div>
         <p id="pay-nojs">Message me on <a href="https://x.com/kinatarts" target="_blank" rel="noopener">X @kinatarts</a> or <a href="https://discord.com/users/1386375317530214510" target="_blank" rel="noopener">Discord</a> and I'll send you the payment details.</p>
       </div>

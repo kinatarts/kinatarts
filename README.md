@@ -77,10 +77,10 @@ Kalau review di `data/reviews.json` berubah, jalankan `powershell -ExecutionPoli
 
 ## Yang masih "belum ada"
 - Jumlah slot komisi (status sekarang "Commissions OPEN" tanpa angka slot)
-- Fitur Tahap 4 yang belum: form review + Google Sheet, tombol PayPal resmi dengan pilihan kartu (Smart Buttons, menunggu Client ID PayPal Business)
-- Layanan form untuk brief order (sementara klien menyalin brief lewat tombol "Copy my brief" lalu mengirimnya lewat DM X atau Discord)
-- Hak pakai komersial untuk Live2D model (tertulis `[commercial use terms to be confirmed]`)
-- Logo (sementara wordmark teks "Kinatarts")
+- Form review di web yang tersambung ke Sheet "Kinatarts Reviews" (perlu akun Cloudflare untuk Turnstile)
+- Form brief otomatis: kode siap, menunggu skrip Apps Script dipasang di Sheet "Kinatarts Orders" (langkah di bawah)
+- PayPal Smart Buttons: kode siap, menunggu Client ID dari akun PayPal Business (langkah di bawah)
+- Logo: diputuskan pemilik 2026-12-19 tetap memakai wordmark teks "Kinatarts", tidak perlu logo gambar
 
 ## Fitur yang sudah jalan (Tahap 4, putaran 1)
 - **Opening:** muncul sekali per pengunjung di beranda, selalu ada tombol "Skip intro". Untuk melihatnya lagi di laptopmu: buka beranda, tekan F12 → Console, ketik `localStorage.removeItem('soraoto-opening-seen')`, lalu muat ulang halaman.
@@ -102,3 +102,28 @@ Kalau review di `data/reviews.json` berubah, jalankan `powershell -ExecutionPoli
 - Tab `Reviews`: 42 review dari `data/reviews.json` (41 Approved, id 20 Pending). Ubah kolom **Status** lewat dropdown: Approved (tampil), Pending (belum dicek), Hidden (disimpan tapi tidak tampil). Jangan ubah teks review klien.
 - Tab `Cara pakai`: ringkasan jumlah review dan rata-rata cangkir yang dihitung otomatis, plus petunjuk singkat.
 - Belum tersambung ke web: halaman Spring Day Memory Garden masih memakai `data/reviews.json` lewat `ulasan.ps1`. Langkah berikutnya: form review di web yang mengirim ke Sheet ini (Google Apps Script) dan web yang membaca baris Approved, plus Cloudflare Turnstile anti-spam.
+
+## Form brief otomatis (Google Sheet "Kinatarts Orders")
+Sheet: https://docs.google.com/spreadsheets/d/1c37GKgdd9RNlPBZAksrePT84VAVvxLNQMobjvKbMRy4/edit (tab `Orders` dan `Cara pakai`, zona waktu Asia/Jakarta). Skripnya ada di `apps-script/orders.gs`.
+
+Kode web sudah siap, tapi baru aktif setelah skripnya dipasang. Caranya (sekali saja, sekitar 5 menit):
+1. Buka Sheet "Kinatarts Orders", lalu menu **Extensions → Apps Script**.
+2. Hapus isi `Code.gs`, tempel seluruh isi `apps-script/orders.gs`, lalu klik **Save** (ikon disket).
+3. Klik **Deploy → New deployment**. Di "Select type" pilih **Web app**. Execute as: **Me**. Who has access: **Anyone**. Klik **Deploy**.
+4. Google minta izin: klik **Authorize access**, pilih akunmu. Kalau muncul "Google hasn't verified this app", klik **Advanced → Go to ... (unsafe)**. Ini aman karena skripnya buatanmu sendiri, dan izinnya hanya untuk menulis ke Sheet ini dan mengirim email ke dirimu sendiri.
+5. Salin **Web app URL** (berakhiran `/exec`) dan kirim ke Claude Code. URL itu ditaruh di `ORDER_ENDPOINT` di `site/soraoto.js`. URL ini bukan rahasia.
+
+Setelah aktif: klien menekan "Send my brief", lalu brief masuk sebagai baris baru (Status **New**) dengan Order ID seperti `KNT-261219-AB12`, dan kamu dapat email pemberitahuan. Form lalu terkunci, Order ID tampil di tiket, dan tombol bayar menyala. Order ID ikut terkirim ke catatan PayPal, jadi gampang dicocokkan. Kalau pengiriman gagal, klien otomatis diarahkan ke cara lama (Copy my brief + DM).
+
+Kalau skrip diubah nanti: Deploy → Manage deployments → ikon pensil → Version: **New version** → Deploy (URL tetap sama).
+
+## PayPal Smart Buttons
+Kode sudah siap di `site/soraoto.js` (`PAYPAL_CLIENT_ID`). Selama masih kosong, web memakai tombol PayPal klasik. Untuk mengaktifkannya:
+1. Pastikan akun PayPal penerima sudah jadi akun **Business** (bisa di-upgrade gratis dari pengaturan akun PayPal).
+2. Buka https://developer.paypal.com, login dengan akun itu, lalu buka **Apps & Credentials**. Pilih tab **Live** (bukan Sandbox), lalu **Create App** (atau pakai "Default Application").
+3. Salin **Client ID** dan kirim ke Claude Code. Client ID memang publik dan aman ditaruh di web. **Jangan kirim "Secret"**, karena itu tidak dibutuhkan.
+
+Setelah aktif: di tiket muncul tombol kuning "Pay with PayPal" dan hitam "Debit or Credit Card", nominal dan Order ID terisi otomatis, dan kolom Payment di Sheet Orders terisi setelah klien membayar. Tetap cocokkan dengan notifikasi PayPal sebelum mulai kerja. Kalau tombol resmi gagal dimuat, tombol klasik muncul sebagai cadangan.
+
+## Hak pakai komersial Live2D (keputusan 2026-12-19)
+Streaming dan konten (termasuk stream bermonetisasi) boleh. Merchandise dengan model perlu biaya lisensi tambahan 100% dari harga model. Teksnya ada di Notice Board (aturan + FAQ), Euphoria Studio (daftar Includes + catatan), `site/harga.js` (includes Live2D), dan `bahan/DESKRIPSI & TOS/Price list and TOS.md`.

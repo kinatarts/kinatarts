@@ -406,3 +406,9 @@ html{overflow-x:clip}
 .ticket .pay-wait{font-weight:700;color:var(--butter);margin-top:0}
 .ticket .pay-small{font-size:13px;margin-top:0;color:#CFE4FF}
 .pay-small:empty{display:none}
+.pay [hidden]{display:none!important}
+.ticket .pay-order{margin:0;font-size:14px;color:#CFE4FF}
+.ticket .pay-order b{display:inline-block;margin-left:6px;padding:2px 10px;border-radius:999px;background:var(--butter);color:var(--ink);letter-spacing:.04em}
+.pp-smart{background:#fff;border:var(--line);border-radius:18px;padding:10px 10px 2px}
+.pp-smart.is-off{opacity:.45}
+.brief.is-sent input:not([type="hidden"]),.brief.is-sent textarea{background:var(--sky-pale)}

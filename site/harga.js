@@ -7,7 +7,7 @@
 var priceList = [
   { name: 'Live2D model art', room: 'Euphoria Studio', time: 'Up to 1 month',
     sizes: [['Bust up', 150], ['Half body', 250], ['Full body', 400]],
-    includes: ['Neutral + 3 facial expressions', 'JPG and PNG (with transparency)', 'Artboard up to 6000px, 300 DPI', 'Moc3 for rigging'],
+    includes: ['Neutral + 3 facial expressions', 'JPG and PNG (with transparency)', 'Artboard up to 6000px, 300 DPI', 'Moc3 for rigging', 'Streaming use (merch license: +100% of model price)'],
     addons: [['Extra expression', 30, false, 9], ['Extra mascot/pet', 75, false, 3], ['Extra hairstyle', 75, false, 3], ['Extra outfit', 100, false, 3],
              ['Basic rigging (bust up)', 165, false, 1], ['Standard rigging (half body)', 220, false, 1], ['Advance rigging (full body)', 300, false, 1], ['VBridger', 300, false, 1]] },
   { name: 'Rigging only', room: 'Magic Shop Workshop', time: 'Up to 1 month',
