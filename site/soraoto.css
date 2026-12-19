@@ -412,3 +412,41 @@ html{overflow-x:clip}
 .pp-smart{background:#fff;border:var(--line);border-radius:18px;padding:10px 10px 2px}
 .pp-smart.is-off{opacity:.45}
 .brief.is-sent input:not([type="hidden"]),.brief.is-sent textarea{background:var(--sky-pale)}
+
+/* ---------- Dashboard order (/admin) ---------- */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+body.admin{background:var(--sky-pale)}
+.adm{max-width:1100px;margin:0 auto;padding:24px 18px 60px}
+.adm-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:14px}
+.adm-head h1{font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:30px;margin:0;line-height:1.2}
+.adm-k{margin:0;font-weight:700;font-size:12px;letter-spacing:.12em}
+.adm-who{margin:4px 0 0;font-size:14px;color:var(--ink-soft)}
+.adm-head-actions{display:flex;gap:8px;flex-wrap:wrap}
+.adm-demo{background:var(--butter);border:var(--line);border-radius:14px;padding:10px 14px;font-weight:700;margin:0 0 12px}
+.adm-demo[hidden]{display:none}
+.adm-msg{min-height:1.6em;margin:0 0 8px;font-weight:700}
+.adm-msg.bad{color:#B4232F}
+.adm-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:16px}
+.adm-filters{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 520px}
+.adm-filter{font:inherit;font-weight:700;font-size:13px;min-height:40px;padding:6px 12px;border:2px solid var(--ink);border-radius:999px;background:var(--cloud);color:var(--ink);cursor:pointer}
+.adm-filter[aria-pressed="true"]{background:var(--ink);color:var(--cloud)}
+.adm-search{flex:1 1 240px}
+.adm-list{display:flex;flex-direction:column;gap:12px}
+.adm-card{background:#fff;border:var(--line);border-radius:18px;padding:14px 16px;box-shadow:0 4px 0 var(--st,#CFE4FF);border-left-width:10px;border-left-color:var(--st,#CFE4FF)}
+.st-new{--st:#FFE58A}.st-accepted{--st:#8FC1FF}.st-paid{--st:#7FD8B5}.st-in-progress{--st:#BCA2E5}.st-done{--st:#9CC26A}.st-declined{--st:#C9CCD6}
+.adm-card-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.adm-id{margin:0;font-weight:700;font-size:12px;letter-spacing:.06em;color:var(--ink-soft)}
+.adm-card h2{margin:2px 0;font-size:20px}
+.adm-sub{margin:0;font-size:14px;color:var(--ink-soft)}
+.adm-card-right{display:flex;align-items:center;gap:10px}
+.adm-price{margin:0;font-family:'Dela Gothic One',sans-serif;font-size:22px}
+.adm-status select{font:inherit;font-weight:700;min-height:40px;padding:6px 10px;border:2px solid var(--ink);border-radius:12px;background:var(--st,#fff)}
+.adm-quick{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:8px}
+.adm-row{margin:0;font-size:14px;display:flex;gap:6px;flex-wrap:wrap;overflow-wrap:anywhere}
+.adm-row b{white-space:nowrap}
+.adm-details{margin-top:10px;border-top:2px dashed #C9D6E8;padding-top:8px}
+.adm-details summary{cursor:pointer;font-weight:700}
+.adm-details>*+*{margin-top:8px}
+.adm-brief p{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--cloud);border-radius:12px;padding:10px 12px}
+.adm-note textarea{min-height:80px}
+.adm-empty{background:#fff;border:var(--line);border-radius:18px;padding:20px;text-align:center;font-weight:700}

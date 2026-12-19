@@ -231,9 +231,12 @@
   }
 
   // ---------- Brief dan pembayaran (Yet To Come Station) ----------
-  // ORDER_ENDPOINT: "Web app URL" dari Google Apps Script (apps-script/orders.gs), berakhiran /exec.
-  //   Terisi  -> "Send my brief" mengirim brief ke Google Sheet "Kinatarts Orders", klien dapat Order ID,
-  //              lalu tombol bayar menyala.
+  // ORDER_ENDPOINT: alamat penerima brief.
+  //   '/api/order' -> dashboard order di web sendiri (/admin), setelah web tayang di Cloudflare Pages dan
+  //                   database D1 + Cloudflare Access dipasang (README: "Dashboard order").
+  //   (cadangan) Web app URL Google Apps Script dari apps-script/orders.gs, berakhiran /exec -> Google Sheet.
+  //   Terisi  -> "Send my brief" mengirim brief, klien dapat Order ID, lalu tombol bayar menyala.
+  //              Kalau pengiriman gagal, otomatis kembali ke cara lama.
   //   Kosong  -> cara lama: tombol bayar menyala saat brief lengkap, klien menyalin brief dan mengirim lewat DM.
   // PAYPAL_CLIENT_ID: Client ID dari PayPal Developer (akun Business). Publik, aman ditaruh di sini.
   //   Terisi  -> tombol PayPal resmi (Smart Buttons) dengan pilihan kartu.

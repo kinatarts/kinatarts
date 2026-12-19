@@ -85,6 +85,7 @@ Includes, details, dan add-on setiap layanan: lihat file sumber. TOS: 100% upfro
 | Review | Data awal dari `reviews.json` (42 review; 41 tampil, review id 20 berstatus Pending karena menyebut "Vgen service"). Ringkasan "X happy memories and counting!" dan rata-rata cangkir dihitung dari review yang disetujui, tidak pernah ditulis manual. Rating cangkir matcha 1–5 (terisi hijau matcha, sisanya garis), tanpa ikon bintang di mana pun. Kartu review tampil 9 dulu lalu "Show more memories". Form review: nama, layanan, rating cangkir, teks, gambar opsional, honeypot, Cloudflare Turnstile, cek duplikat. Teks ajakan dan tombol "Send My Little Review ♡" sesuai brief | Google Sheet (lihat bawah) |
 | Kelola review tanpa kode | Kiriman form masuk ke Google Sheet dengan kolom Status. Pemilik mengubah Status jadi Approved, mengedit, atau menghapus baris di Sheet. Web hanya menampilkan baris Approved. Review lama dari `reviews.json` dimasukkan ke Sheet yang sama | Google Sheet |
 | Video rigging | 2 video baru dari pemilik (Kina, Calvin), sudah tanpa watermark. Versi web siap pakai di `bahan/video-web/` (`rig-kina.mp4` 4,7 MB dan `rig-calvin.mp4` 3,4 MB, sekitar 30 detik, 720p, tanpa suara, dengan poster `.jpg`). Diputar autoplay, muted, loop, playsinline, controls; tidak autoplay kalau pengunjung memakai pengurangan gerak. Video Kizza dikeluarkan dulu (file bersihnya masih ada di `bahan/video-web/rig-kizza.mp4`) | — |
+| Dashboard order | Brief dari "Send my brief" disimpan ke database, pemilik melihat dan mengelolanya di `/admin` (daftar, filter status, cari, ganti status, detail brief, catatan pribadi, catatan bayar). Login lewat Cloudflare Access (kode ke email pemilik). Aktif setelah tayang di Cloudflare Pages | Cloudflare D1 |
 | Gerak | Semua animasi berhenti kalau pengunjung memakai pengaturan kurangi gerak | — |
 
 ## 6. Gaya visual
@@ -117,7 +118,7 @@ Includes, details, dan add-on setiap layanan: lihat file sumber. TOS: 100% upfro
 
 ## 8. Teknologi dan tempat tayang
 - Tingkat web: 2, statis dengan layanan luar (PayPal, Ko-fi, layanan form, Google Sheet untuk review, Cloudflare Turnstile). Tidak perlu server sendiri.
-- Hosting: belum ditentukan (Cloudflare Pages, Rumahweb, atau VPS Hostinger).
+- Hosting: Cloudflare Pages (dipilih 2026-12-19 bersama dashboard order: Pages Functions + D1 + Cloudflare Access, semuanya paket gratis). Build output `site`, folder `functions/` di akar repo.
 - Domain: belum ada.
 - Crawler AI: usulan izinkan pencarian AI, tolak pelatihan model. Googlebot tidak diblokir.
 
@@ -127,7 +128,7 @@ Includes, details, dan add-on setiap layanan: lihat file sumber. TOS: 100% upfro
 | 1 | Menyiapkan proyek dan semua halaman | Selesai 2026-12-04 (konsep lama Versi 2) |
 | 2 | Bangun ulang ke konsep Soraoto Town (kota, 10 room, header, gaya) | Selesai 2026-12-08 (digabung dengan Tahap 3) |
 | 3 | Isi halaman (harga baru, karya dari subfolder baru, teks bergaya Kinata) | Selesai 2026-12-08, menunggu cek pemilik |
-| 4 | Fitur (estimator, PayPal/Ko-fi, review + Google Sheet, music player, video rigging, opening sekali) | Sebagian: opening, music player, estimator selesai 2026-12-08; PayPal klasik, Ko-fi, tautan sosial selesai 2026-12-09; video rigging, papan nama peta, tag review selesai 2026-12-19; Sheet review dan Sheet order dibuat, kode form brief otomatis dan Smart Buttons siap (menunggu skrip Apps Script dan Client ID) 2026-12-19 |
+| 4 | Fitur (estimator, PayPal/Ko-fi, review + Google Sheet, music player, video rigging, opening sekali) | Sebagian: opening, music player, estimator selesai 2026-12-08; PayPal klasik, Ko-fi, tautan sosial selesai 2026-12-09; video rigging, papan nama peta, tag review selesai 2026-12-19; Sheet review dibuat, Smart Buttons siap (menunggu Client ID), dashboard order `/admin` siap (menunggu Cloudflare Pages + D1 + Access) 2026-12-19 |
 | 5 | Rapi di HP | Belum |
 | 6 | SEO dasar dan kecepatan | Belum |
 | 7 | Tayang | Belum |
@@ -146,6 +147,7 @@ Includes, details, dan add-on setiap layanan: lihat file sumber. TOS: 100% upfro
 - 2026-12-08 Review memakai rating cangkir matcha; teks review asli dipertahankan; username ditampilkan hanya kalau ada di sumber; layanan diisi hanya kalau disebut klien.
 - 2026-12-09 Brief sampai ke pemilik lewat DM: klien menekan "Copy my brief", membayar, lalu mengirim brief lewat X atau Discord (pilihan A). Kontak klien ikut tercatat di PayPal (kolom Contact). Dipakai sampai ada layanan form.
 - 2026-12-09 Refund diputuskan (opsi a): full refund kalau pemilik tidak bisa menerima pesanan; non-refundable setelah pesanan diterima dan pengerjaan dimulai.
+- 2026-12-19 Dashboard order di web sendiri (`/admin`), bukan Google Sheet: memasang Apps Script di Sheet terhalang banyak akun Google di Edge, dan pemilik ingin dashboard yang dibuka dari web. Konsekuensi: hosting Cloudflare Pages, dan fitur ini baru hidup saat tayang. Skrip Sheet disimpan sebagai cadangan.
 - Belum diputuskan: tetap memakai nama "Anpanman" atau ganti.
 
 ## 11. Catatan perubahan
@@ -187,3 +189,4 @@ Includes, details, dan add-on setiap layanan: lihat file sumber. TOS: 100% upfro
 - 2026-12-19 Pemilik memperbaiki Sheet review (nama id 7 Azrielsakura; layanan id 8, 10, 32-42 diisi atau diperjelas, ejaan "YCH Booba Book Halloween" sesuai keputusan pemilik). Perubahan nama dan layanan disalin ke `data/reviews.json` lalu `ulasan.ps1` dijalankan: 15 review bernama, 21 kartu tampil dengan label layanan, teks review tidak berubah.
 - 2026-12-19 Hak pakai komersial Live2D diputuskan pemilik: streaming dan konten boleh (termasuk monetisasi), merchandise perlu biaya lisensi 100% dari harga model. Diterapkan ke Notice Board (aturan baru + FAQ, penanda `[commercial use terms to be confirmed]` hilang), Euphoria Studio, `harga.js`, dan salinan `Price list and TOS.md` di `bahan/` (file asli di `D:\KINATA\Website\DESKRIPSI & TOS` belum diubah). Logo diputuskan tetap wordmark teks.
 - 2026-12-19 Form brief otomatis (pilihan pemilik: Google Sheet). Sheet "Kinatarts Orders" dibuat di Drive pemilik (tab Orders dengan dropdown Status New/Accepted/Paid/In progress/Done/Declined berwarna, tab Cara pakai, zona waktu Asia/Jakarta). Skrip `apps-script/orders.gs` (doPost: jebakan bot, cek isian, kunci tulis, Order ID, email pemberitahuan ke pemilik, pencegah rumus; markPaid untuk catatan pembayaran) menunggu dipasang pemilik. `soraoto.js`: `ORDER_ENDPOINT` dan `PAYPAL_CLIENT_ID` (keduanya kosong, jadi web tetap memakai cara lama sampai diisi). Smart Buttons memakai PayPal JS SDK dengan tombol kartu, klasik sebagai cadangan. Dicek di pratinjau dengan server tiruan dan client-id uji `sb` (tidak di-commit): brief terkirim, Order ID tampil, form terkunci, tombol PayPal + Debit or Credit Card muncul dan menyala, gagal kirim kembali ke cara lama, cara lama tetap jalan saat kosong, pas di HP 375px, tanpa error. Pembayaran sungguhan dan skrip Apps Script belum dicoba.
+- 2026-12-19 Pemasangan Apps Script di Sheet "Kinatarts Orders" gagal dibuka ("tidak dapat membuka file", `authuser=1`, banyak akun Google di Edge). Pemilik memilih dashboard order di web sendiri. Dibuat: `db/schema.sql` (tabel orders D1), `functions/api/order.js` (terima brief, Order ID, jebakan bot, catatan bayar PayPal), `functions/api/admin/orders.js` + `lib/access.js` (daftar dan ubah status/catatan, hanya dengan token Cloudflare Access yang sah dan email di `ADMIN_EMAILS`), `site/admin.html` + `site/admin.js` + gaya `.adm-*` di `soraoto.css` (noindex, data contoh di localhost). `ORDER_ENDPOINT` tetap kosong sampai Pages + D1 + Access dipasang (panduan di README). Dicek di pratinjau dengan data contoh: kartu, filter dan hitungan, ganti status, buka brief, cari, tanpa geser ke samping di HP 375px, tanpa error. `functions/` belum bisa dicoba (perlu Cloudflare).

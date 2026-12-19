@@ -38,6 +38,11 @@ Alamat lama dari Tahap 1 (`/gallery`, `/commission-prices`, `/commission-terms`,
 | `site/music/` | Lagu tema `soraoto-mikrokosmos.ogg` (cadangan `.mp3`), placeholder buatan AI |
 | `bagian-bersama/` | Menu atas (`header.html`, termasuk menu "Town map") dan footer (`footer.html`), sumber untuk semua halaman |
 | `data/reviews.json` | 42 review klien (teks asli, jangan diubah), termasuk `tags` (pilihan klien seperti Professional, Great value). Sumber kartu review |
+| `site/admin.html`, `site/admin.js` | Dashboard order `/admin` (hanya untuk pemilik, dikunci Cloudflare Access). Di laptop menampilkan data contoh |
+| `functions/` | Kode server kecil untuk Cloudflare Pages: `api/order.js` (menerima brief) dan `api/admin/orders.js` (data untuk dashboard). Tidak jalan di pratinjau laptop |
+| `lib/` | Alat bersama untuk `functions/`: `access.js` (memeriksa login Cloudflare Access), `util.js` |
+| `db/schema.sql` | Susunan tabel order untuk database Cloudflare D1 |
+| `apps-script/orders.gs` | Cadangan: penerima brief versi Google Sheet (tidak dipakai kalau memilih dashboard web) |
 | `rakit.ps1` | Menyalin menu dan footer ke semua halaman |
 | `ulasan.ps1` | Menyusun kartu review, jumlah, dan rata-rata cangkir matcha dari `data/reviews.json` |
 | `kompres.ps1` | Mengecilkan karya dari `bahan/ASSET` ke `site/works` |
@@ -78,7 +83,7 @@ Kalau review di `data/reviews.json` berubah, jalankan `powershell -ExecutionPoli
 ## Yang masih "belum ada"
 - Jumlah slot komisi (status sekarang "Commissions OPEN" tanpa angka slot)
 - Form review di web yang tersambung ke Sheet "Kinatarts Reviews" (perlu akun Cloudflare untuk Turnstile)
-- Form brief otomatis: kode siap, menunggu skrip Apps Script dipasang di Sheet "Kinatarts Orders" (langkah di bawah)
+- Form brief otomatis + dashboard order `/admin`: kode siap, aktif setelah web tayang di Cloudflare Pages (langkah "Dashboard order" di bawah). Sampai itu web memakai cara lama (Copy my brief + DM)
 - PayPal Smart Buttons: kode siap, menunggu Client ID dari akun PayPal Business (langkah di bawah)
 - Logo: diputuskan pemilik 2026-12-19 tetap memakai wordmark teks "Kinatarts", tidak perlu logo gambar
 
@@ -103,7 +108,24 @@ Kalau review di `data/reviews.json` berubah, jalankan `powershell -ExecutionPoli
 - Tab `Cara pakai`: ringkasan jumlah review dan rata-rata cangkir yang dihitung otomatis, plus petunjuk singkat.
 - Belum tersambung ke web: halaman Spring Day Memory Garden masih memakai `data/reviews.json` lewat `ulasan.ps1`. Langkah berikutnya: form review di web yang mengirim ke Sheet ini (Google Apps Script) dan web yang membaca baris Approved, plus Cloudflare Turnstile anti-spam.
 
-## Form brief otomatis (Google Sheet "Kinatarts Orders")
+## Dashboard order di web sendiri (pilihan pemilik 2026-12-19)
+Brief dari tombol "Send my brief" disimpan di database Cloudflare D1, lalu kamu lihat dan kelola di `https://<alamat-web>/admin`. Isinya: daftar order terbaru, filter status (Open, New, Accepted, Paid, In progress, Done, Declined), pencarian, ganti status lewat dropdown, detail brief, catatan pribadi, tombol email ke klien, dan catatan pembayaran PayPal. Halaman `/admin` dan datanya dikunci **Cloudflare Access**: untuk masuk, ketik emailmu lalu kode yang dikirim ke email itu. Tidak ada password di kode.
+
+Pratinjau tampilan di laptop: buka http://localhost:8080/admin (memakai data contoh, bukan order sungguhan). Fitur sungguhannya baru jalan setelah web tayang di Cloudflare Pages, karena laptop tidak bisa menjalankan `functions/`.
+
+Cara memasang (sekali saja, dikerjakan bersama Claude Code saat Tahap 7):
+1. Buat akun Cloudflare (gratis). **Workers & Pages → Create → Pages → Connect to Git**, pilih repo `kinatarts/kinatarts`. Build command: kosong. Build output directory: `site`. Root directory: kosong (supaya folder `functions/` ikut terbaca).
+2. **Storage & Databases → D1 → Create**, beri nama `kinatarts`. Buka tab **Console**, tempel isi `db/schema.sql`, klik **Execute**.
+3. Proyek Pages → **Settings → Bindings → Add → D1 database**. Variable name: `DB`, database: `kinatarts`.
+4. Buka **Zero Trust** dari dasbor Cloudflare, pilih nama tim (misalnya `kinatarts`) dan paket Free. **Access → Applications → Add an application → Self-hosted**. Isi alamat web dengan dua path: `admin` dan `api/admin`. Policy: **Allow**, Include → **Emails** → emailmu. Login method: **One-time PIN**. Setelah disimpan, salin **Application Audience (AUD) Tag**.
+5. Proyek Pages → **Settings → Variables and Secrets**, tambahkan (semuanya bukan rahasia): `ACCESS_TEAM` = nama tim dari langkah 4, `ACCESS_AUD` = AUD Tag, `ADMIN_EMAILS` = emailmu (boleh beberapa, pisahkan koma).
+6. Minta Claude Code mengisi `ORDER_ENDPOINT = '/api/order'` di `site/soraoto.js`, lalu push.
+7. Coba kirim satu brief di Yet To Come Station, lalu buka `/admin` dan pastikan order itu muncul.
+
+Pengaman tambahan: kalau satu saja pengaturan di langkah 5 kosong atau salah, data admin selalu ditolak (bukan terbuka). Formulir publik punya jebakan bot; Cloudflare Turnstile bisa ditambah nanti bersama form review.
+
+## Cadangan: form brief ke Google Sheet "Kinatarts Orders"
+Tidak dipakai selama memilih dashboard web. Disimpan kalau suatu saat ingin pindah ke Sheet.
 Sheet: https://docs.google.com/spreadsheets/d/1c37GKgdd9RNlPBZAksrePT84VAVvxLNQMobjvKbMRy4/edit (tab `Orders` dan `Cara pakai`, zona waktu Asia/Jakarta). Skripnya ada di `apps-script/orders.gs`.
 
 Kode web sudah siap, tapi baru aktif setelah skripnya dipasang. Caranya (sekali saja, sekitar 5 menit):
@@ -123,7 +145,7 @@ Kode sudah siap di `site/soraoto.js` (`PAYPAL_CLIENT_ID`). Selama masih kosong, 
 2. Buka https://developer.paypal.com, login dengan akun itu, lalu buka **Apps & Credentials**. Pilih tab **Live** (bukan Sandbox), lalu **Create App** (atau pakai "Default Application").
 3. Salin **Client ID** dan kirim ke Claude Code. Client ID memang publik dan aman ditaruh di web. **Jangan kirim "Secret"**, karena itu tidak dibutuhkan.
 
-Setelah aktif: di tiket muncul tombol kuning "Pay with PayPal" dan hitam "Debit or Credit Card", nominal dan Order ID terisi otomatis, dan kolom Payment di Sheet Orders terisi setelah klien membayar. Tetap cocokkan dengan notifikasi PayPal sebelum mulai kerja. Kalau tombol resmi gagal dimuat, tombol klasik muncul sebagai cadangan.
+Setelah aktif: di tiket muncul tombol kuning "Pay with PayPal" dan hitam "Debit or Credit Card", nominal dan Order ID terisi otomatis, dan kolom Payment di dashboard order terisi setelah klien membayar. Tetap cocokkan dengan notifikasi PayPal sebelum mulai kerja. Kalau tombol resmi gagal dimuat, tombol klasik muncul sebagai cadangan.
 
 ## Hak pakai komersial Live2D (keputusan 2026-12-19)
 Streaming dan konten (termasuk stream bermonetisasi) boleh. Merchandise dengan model perlu biaya lisensi tambahan 100% dari harga model. Teksnya ada di Notice Board (aturan + FAQ), Euphoria Studio (daftar Includes + catatan), `site/harga.js` (includes Live2D), dan `bahan/DESKRIPSI & TOS/Price list and TOS.md`.

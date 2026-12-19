@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order Desk Dashboard · Kinatarts</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/works/icon-32.png" sizes="32x32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&amp;family=Zen+Maru+Gothic:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/soraoto.css">
+</head>
+<body class="admin">
+<main id="main" class="adm">
+  <header class="adm-head">
+    <div>
+      <p class="adm-k">KINATARTS · ORDER DESK</p>
+      <h1>Order dashboard</h1>
+      <p class="adm-who" id="adm-who"></p>
+    </div>
+    <div class="adm-head-actions">
+      <button type="button" class="pill" id="adm-refresh">Refresh</button>
+      <a class="pill" href="/" target="_blank" rel="noopener">Open website</a>
+    </div>
+  </header>
+
+  <p class="adm-demo" id="adm-demo" hidden>Demo data: this is how the dashboard looks. Real briefs show up here once the site is live on Cloudflare.</p>
+  <p class="adm-msg" id="adm-msg" role="status"></p>
+
+  <section class="adm-tools" aria-label="Filter orders">
+    <div class="adm-filters" id="adm-filters" role="group" aria-label="Status"></div>
+    <label class="field adm-search">Search<input type="search" id="adm-search" placeholder="Name, order ID, contact, brief, note"></label>
+  </section>
+
+  <section id="adm-list" class="adm-list" aria-live="polite"></section>
+</main>
+<script src="/admin.js"></script>
+</body>
+</html>
