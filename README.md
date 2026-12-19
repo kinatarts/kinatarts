@@ -57,7 +57,7 @@ Membuka `site/index.html` dengan klik dua kali juga bisa untuk melihat tampilan,
 ## Cara mengganti status slot komisi
 Buka `site/slots.js` dan ubah teks di antara tanda kutip, misalnya:
 `var commissionStatus = "Commissions OPEN · 3 slots left";`
-Teks ini muncul di bagian atas semua halaman. Bisa juga minta ke Claude Code: "ubah status slot jadi OPEN, 3 slot".
+Teks ini muncul di bagian atas semua halaman. Kalau mengubahnya, ubah juga teks yang sama di `bagian-bersama/header.html` lalu jalankan `rakit.ps1` (teks itu yang tampil kalau JavaScript mati). Status sekarang (2026-12-19): "Commissions OPEN". Bisa juga minta ke Claude Code: "ubah status slot jadi OPEN, 3 slot".
 
 ## Cara mengganti karya, teks, dan harga
 Minta ke Claude Code dengan bahasa biasa, misalnya:
@@ -76,7 +76,7 @@ Kalau review di `data/reviews.json` berubah, jalankan `powershell -ExecutionPoli
 **Video rigging:** dua video di Magic Shop Workshop berputar sendiri tanpa suara dan berulang, dengan tombol kontrol. Kalau pengunjung memakai pengaturan kurangi gerak, video diam dan hanya gambar sampul yang tampil. Untuk mengganti video: taruh file baru di `site/video/` dengan nama yang sama (`rig-kina.mp4`, `rig-calvin.mp4`, sampul `.jpg`).
 
 ## Yang masih "belum ada"
-- Jumlah slot komisi (status masih `[OPEN / CLOSED] · [X] slots left`)
+- Jumlah slot komisi (status sekarang "Commissions OPEN" tanpa angka slot)
 - Fitur Tahap 4 yang belum: form review + Google Sheet, tombol PayPal resmi dengan pilihan kartu (Smart Buttons, menunggu Client ID PayPal Business)
 - Layanan form untuk brief order (sementara klien menyalin brief lewat tombol "Copy my brief" lalu mengirimnya lewat DM X atau Discord)
 - Hak pakai komersial untuk Live2D model (tertulis `[commercial use terms to be confirmed]`)

@@ -17,7 +17,7 @@ Kinata, artist (Live2D, maskot, ilustrasi), bukan programmer. Jelaskan setiap la
 - HTML, CSS, JavaScript biasa, tanpa alat build. Yang tayang hanya `site/`.
 - Link antarhalaman tanpa `.html` (`/euphoria-studio`, beranda `/`). Aset memakai alamat relatif (`works/...`, `soraoto.css`).
 - Menu dan footer: sumbernya `bagian-bersama/`, salin ke semua halaman dengan `rakit.ps1`. Jangan memuat menu lewat JavaScript.
-- Status slot: `site/slots.js`, satu baris.
+- Status slot: `site/slots.js`, satu baris, sekarang "Commissions OPEN" (jumlah slot belum ditentukan, jangan dikarang). Teks cadangan yang sama ada di `bagian-bersama/header.html`; ubah keduanya lalu `rakit.ps1`.
 - Video rigging: `site/video/` (Kina, Calvin; Kizza tidak dipakai), disalin dari `bahan/video-web/`. Tag `<video data-autoplay muted loop playsinline controls preload="metadata">` tanpa atribut autoplay; `soraoto.js` memutarnya hanya kalau pengunjung tidak memakai kurangi gerak.
 - Papan nama gedung di peta kota cukup satu kata pendek (EUPHORIA, MAGIC SHOP, MASCOT LAB, STATION, PARADISE + YCH, ABOUT ME, NOTICE, GALLERY, PRICE, REVIEWS), tanpa tulisan berjalan. Nama lengkap room ada di label bercahaya.
 - Pembayaran: tombol PayPal klasik (cmd=_xclick, `PAYPAL_EMAIL` di `site/soraoto.js`) dan Ko-fi di Yet To Come Station, aktif hanya kalau brief lengkap dan TOS dicentang. Brief disalin klien ("Copy my brief") lalu dikirim lewat DM, sampai ada layanan form. Smart Buttons PayPal menunggu Client ID. Refund: full refund kalau pesanan tidak bisa diterima, non-refundable setelah diterima dan dikerjakan (Notice Board + centang TOS di Yet To Come Station).
