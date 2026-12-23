@@ -128,6 +128,8 @@ Cara memasang (sekali saja, dikerjakan bersama Claude Code saat Tahap 7):
 6. Minta Claude Code mengisi `ORDER_ENDPOINT = '/api/order'` di `site/soraoto.js`, lalu push.
 7. Coba kirim satu brief di Yet To Come Station, lalu buka `/admin` dan pastikan order itu muncul.
 
+**Notifikasi order baru di Discord:** setiap brief masuk, web mengirim pesan ke channel Discord pribadimu (Order ID, nama, tiket, perkiraan harga, link dashboard; email dan isi brief tidak ikut). Cara memasang: di server Discord pribadi, buka pengaturan channel → **Integrations → Webhooks → New Webhook → Copy Webhook URL**, lalu di Cloudflare proyek Pages → **Settings → Variables and Secrets → Add**, Type **Secret**, nama `DISCORD_WEBHOOK`, tempel alamatnya, Save, lalu deploy ulang. Alamat webhook itu rahasia: jangan ditulis di file atau chat. Kalau bocor, hapus webhook-nya di Discord dan buat yang baru. Kosong = tidak ada notifikasi, order tetap masuk.
+
 **Halaman `/admin` terkunci sejak web tayang:** `functions/_middleware.js` menjawab "tidak ditemukan" (404) untuk siapa pun yang belum login lewat Cloudflare Access. Semua langkah di atas sudah terpasang 2026-12-23. Cara masuk: buka https://kinatarts.pages.dev/admin, klik tombol **Cloudflare**, lalu login dengan akun Cloudflare pemilik (berlaku 24 jam). Mengganti email: ubah di dua tempat, policy "Kinata only" di Zero Trust dan variabel `ADMIN_EMAILS` di proyek Pages, lalu deploy ulang. Contoh tampilan tetap ada di http://localhost:8080/admin. Alamat yang dijaga ada di `site/_routes.json`.
 
 Pengaman tambahan: kalau satu saja pengaturan di langkah 5 kosong atau salah, data admin selalu ditolak (bukan terbuka). Formulir publik punya jebakan bot; Cloudflare Turnstile bisa ditambah nanti bersama form review.
