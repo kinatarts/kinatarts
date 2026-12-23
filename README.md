@@ -128,7 +128,7 @@ Cara memasang (sekali saja, dikerjakan bersama Claude Code saat Tahap 7):
 6. Minta Claude Code mengisi `ORDER_ENDPOINT = '/api/order'` di `site/soraoto.js`, lalu push.
 7. Coba kirim satu brief di Yet To Come Station, lalu buka `/admin` dan pastikan order itu muncul.
 
-**Halaman `/admin` terkunci sejak web tayang:** `functions/_middleware.js` menjawab "tidak ditemukan" (404) untuk siapa pun yang belum login lewat Cloudflare Access. Sebelum langkah 4 dan 5 selesai, kamu sendiri juga belum bisa membukanya online; pakai http://localhost:8080/admin untuk melihat contohnya. Alamat yang dijaga ada di `site/_routes.json`.
+**Halaman `/admin` terkunci sejak web tayang:** `functions/_middleware.js` menjawab "tidak ditemukan" (404) untuk siapa pun yang belum login lewat Cloudflare Access. Semua langkah di atas sudah terpasang 2026-12-23. Cara masuk: buka https://kinatarts.pages.dev/admin, ketik email yang terdaftar, lalu kode dari email Cloudflare (berlaku 24 jam). Mengganti email: ubah di dua tempat, policy "Kinata only" di Zero Trust dan variabel `ADMIN_EMAILS` di proyek Pages, lalu deploy ulang. Contoh tampilan tetap ada di http://localhost:8080/admin. Alamat yang dijaga ada di `site/_routes.json`.
 
 Pengaman tambahan: kalau satu saja pengaturan di langkah 5 kosong atau salah, data admin selalu ditolak (bukan terbuka). Formulir publik punya jebakan bot; Cloudflare Turnstile bisa ditambah nanti bersama form review.
 

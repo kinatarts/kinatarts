@@ -232,7 +232,7 @@
 
   // ---------- Brief dan pembayaran (Yet To Come Station) ----------
   // ORDER_ENDPOINT: alamat penerima brief.
-  //   '/api/order' -> dashboard order di web sendiri (/admin), setelah web tayang di Cloudflare Pages dan
+  //   '/api/order' -> dashboard order di web sendiri (/admin), aktif sejak 2026-12-23. Butuh
   //                   database D1 + Cloudflare Access dipasang (README: "Dashboard order").
   //   (cadangan) Web app URL Google Apps Script dari apps-script/orders.gs, berakhiran /exec -> Google Sheet.
   //   Terisi  -> "Send my brief" mengirim brief, klien dapat Order ID, lalu tombol bayar menyala.
@@ -241,7 +241,7 @@
   // PAYPAL_CLIENT_ID: Client ID dari PayPal Developer (akun Business). Publik, aman ditaruh di sini.
   //   Terisi  -> tombol PayPal resmi (Smart Buttons) dengan pilihan kartu.
   //   Kosong  -> tombol PayPal klasik ke PAYPAL_EMAIL.
-  var ORDER_ENDPOINT = '';
+  var ORDER_ENDPOINT = '/api/order';
   var PAYPAL_CLIENT_ID = '';
   var PAYPAL_EMAIL = 'rusticsunsetstudio@gmail.com';
   var KOFI_URL = 'https://ko-fi.com/kinatarts/commissions'; // halaman komisi, bukan halaman donasi
