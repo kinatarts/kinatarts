@@ -43,7 +43,7 @@
       spot.addEventListener('click', function (e) {
         if (calm || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
         e.preventDefault();
-        map.style.transformOrigin = spot.style.left + ' ' + spot.style.top;
+        map.style.transformOrigin = spot.offsetLeft + 'px ' + spot.offsetTop + 'px';
         map.classList.add('zooming');
         setTimeout(function () { window.location.href = spot.getAttribute('href'); }, 650);
       });
