@@ -422,3 +422,120 @@
     });
   }
 })();
+
+/* ---------- Pilihan mata uang (menu atas) ----------
+   Harga resmi dan pembayaran selalu USD. Mata uang lain hanya perkiraan yang ditulis di sebelah harga.
+   Kurs dari open.er-api.com (gratis, diperbarui sehari sekali; tautan "Rates By Exchange Rate API" wajib tampil).
+   Kurs hanya diambil kalau pengunjung memilih mata uang selain USD, lalu disimpan sehari di browsernya. */
+(function () {
+  var box = document.querySelector('[data-currency]'), main = document.querySelector('main');
+  if (!box || !main || !window.fetch || !window.Intl) return;
+  var CODES = 'AED AFN ALL AMD ANG AOA ARS AUD AWG AZN BAM BBD BDT BGN BHD BIF BMD BND BOB BRL BSD BTN BWP BYN BZD CAD CDF CHF CLF CLP CNH CNY COP CRC CUP CVE CZK DJF DKK DOP DZD EGP ERN ETB EUR FJD FKP GBP GEL GHS GIP GMD GNF GTQ GYD HKD HNL HRK HTG HUF IDR ILS INR IQD IRR ISK JMD JOD JPY KES KGS KHR KMF KRW KWD KYD KZT LAK LBP LKR LRD LSL LYD MAD MDL MGA MKD MMK MNT MOP MRU MUR MVR MWK MXN MYR MZN NAD NGN NIO NOK NPR NZD OMR PAB PEN PGK PHP PKR PLN PYG QAR RON RSD RUB RWF SAR SBD SCR SDG SEK SGD SHP SLE SOS SRD SSP STN SYP SZL THB TJS TMT TND TOP TRY TTD TWD TZS UAH UGX UYU UZS VES VND VUV WST XAF XCD XCG XOF XPF YER ZAR ZMW ZWG'.split(' ');
+  var POPULAR = ['USD', 'EUR', 'GBP', 'CAD', 'AUD', 'JPY', 'SGD', 'MYR', 'PHP', 'IDR'];
+  var KEY = 'soraoto-currency', RATES = 'soraoto-rates', DAY = 864e5;
+  var sel = box.querySelector('select'), msg = box.querySelector('[data-currency-msg]');
+  var note = document.querySelector('[data-currency-note]'), cur = 'USD', data = null;
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+
+  var names = null;
+  try { names = new Intl.DisplayNames(['en'], { type: 'currency' }); } catch (e) {}
+  var label = function (c) {
+    var n = c;
+    try { n = names ? names.of(c) : c; } catch (e) {}
+    return n === c ? c : c + ' · ' + n;
+  };
+  var group = function (title, list) {
+    var g = document.createElement('optgroup');
+    g.label = title;
+    list.forEach(function (c) { var o = document.createElement('option'); o.value = c; o.textContent = label(c); g.appendChild(o); });
+    sel.appendChild(g);
+  };
+  sel.innerHTML = '';
+  group('Popular', POPULAR);
+  group('All currencies', CODES.filter(function (c) { return POPULAR.indexOf(c) < 0; }));
+
+  var format = function (usd) {
+    var v = usd * data.rates[cur], o = { style: 'currency', currency: cur };
+    if (v >= 20) { o.maximumFractionDigits = 0; o.minimumFractionDigits = 0; }
+    // Perkiraan tidak perlu sampai satuan terkecil: 2,687,431 ditulis 2,687,000
+    if (v >= 10000) { var p = Math.pow(10, Math.floor(Math.log(v) / Math.LN10) - 3); v = Math.round(v / p) * p; }
+    return new Intl.NumberFormat('en', o).format(v);
+  };
+
+  var watch = null;
+  var paint = function () {
+    box.querySelector('[data-currency-code]').textContent = cur;
+    if (watch) watch.disconnect();
+    main.querySelectorAll('.cur-x').forEach(function (e) { e.remove(); });
+    var on = cur !== 'USD' && data;
+    if (on) {
+      var walk = document.createTreeWalker(main, NodeFilter.SHOW_TEXT), found = [], n;
+      while ((n = walk.nextNode())) if (/\$\d/.test(n.nodeValue)) found.push(n);
+      found.forEach(function (t) {
+        var p = t.parentElement;
+        // Tombol bayar tetap USD, dan rincian tiket cukup totalnya saja.
+        if (p.closest('[data-pay-amt],script,style,#t-summary,#t-lines')) return;
+        var usd = Number(t.nodeValue.match(/\$(\d[\d,]*(?:\.\d+)?)/)[1].replace(/,/g, ''));
+        if (!usd) return;
+        var s = document.createElement('small');
+        s.className = 'cur-x';
+        s.textContent = ' ≈ ' + format(usd);
+        // Di dalam kalimat, tulis tepat setelah angkanya; di daftar harga, setelah teksnya.
+        var end = t.nodeValue.search(/\$\d/) + t.nodeValue.match(/\$\d[\d,]*(?:\.\d+)?/)[0].length;
+        if (p.tagName === 'P' || p.tagName === 'LI') t.splitText(end);
+        p.insertBefore(s, t.nextSibling);
+      });
+    } else main.normalize();
+    if (note) {
+      note.hidden = !on;
+      if (on) note.querySelector('[data-currency-text]').textContent = 'Amounts in ' + cur + ' are estimates using rates from ' +
+        new Date(data.time).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) +
+        '. You pay in USD, and PayPal, Ko-fi or your bank converts it at their own rate.';
+    }
+    // Estimator menulis ulang harganya setiap kali dipilih, jadi perkiraannya ikut ditulis ulang.
+    var est = document.getElementById('estimator'), tot = document.getElementById('t-total');
+    if (on && est && tot) {
+      watch = watch || new MutationObserver(paint);
+      watch.observe(est, { childList: true, subtree: true });
+      watch.observe(tot, { childList: true });
+    }
+  };
+
+  var getRates = function () {
+    var old = null;
+    try { old = JSON.parse(store.get(RATES)); } catch (e) {}
+    if (old && old.rates && Date.now() - old.got < DAY) return Promise.resolve(old);
+    return fetch('https://open.er-api.com/v6/latest/USD').then(function (r) { return r.json(); }).then(function (j) {
+      if (j.result !== 'success' || !j.rates) throw new Error('rates');
+      var d = { rates: j.rates, time: j.time_last_update_unix * 1000, got: Date.now() };
+      store.set(RATES, JSON.stringify(d));
+      return d;
+    }).catch(function (e) {
+      if (old && old.rates && Date.now() - old.got < 7 * DAY) return old;
+      throw e;
+    });
+  };
+
+  var choose = function (c, save) {
+    if (save) store.set(KEY, c);
+    msg.textContent = '';
+    sel.value = c;
+    if (c === 'USD') { cur = c; return paint(); }
+    getRates().then(function (d) {
+      if (sel.value !== c) return;
+      if (!(d.rates[c] > 0)) throw new Error('no rate');
+      data = d; cur = c; paint();
+    }).catch(function () {
+      if (sel.value !== c) return;
+      cur = 'USD'; sel.value = 'USD'; paint();
+      msg.textContent = 'Rates are napping, showing USD';
+    });
+  };
+  sel.addEventListener('change', function () { choose(sel.value, true); });
+  box.hidden = false;
+  var saved = store.get(KEY);
+  choose(saved && CODES.concat(POPULAR).indexOf(saved) >= 0 ? saved : 'USD', false);
+})();

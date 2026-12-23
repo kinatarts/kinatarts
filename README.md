@@ -80,6 +80,8 @@ Kalau menu atau footer diubah, ubah di `bagian-bersama/` lalu jalankan `powershe
 
 Kalau review di `data/reviews.json` berubah, jalankan `powershell -ExecutionPolicy Bypass -File ulasan.ps1`. Review id 20 sengaja belum tampil (menyebut platform lama); daftar review yang ditahan ada di baris `$pending` di skrip itu. Tag pilihan klien (`tags`) tampil sebagai label kecil di bawah teks review; review tanpa tag tampil tanpa label.
 
+**Mata uang:** pengunjung bisa memilih dari 157 mata uang di menu atas. Harga resmi dan pembayaran tetap USD; angka "≈" di sebelahnya hanya perkiraan dari kurs harian. Kamu cukup mengubah harga USD seperti biasa, perkiraannya ikut sendiri.
+
 **Label di peta kota:** posisi tiap label ada di `site/index.html`, angka `--x` (kiri-kanan, 0 sampai 1440) dan `--y` (atas-bawah, 0 sampai 900) di baris `class="spot"`.
 
 **Video rigging:** dua video di Magic Shop Workshop berputar sendiri tanpa suara dan berulang, dengan tombol kontrol. Kalau pengunjung memakai pengaturan kurangi gerak, video diam dan hanya gambar sampul yang tampil. Untuk mengganti video: taruh file baru di `site/video/` dengan nama yang sama (`rig-kina.mp4`, `rig-calvin.mp4`, sampul `.jpg`).

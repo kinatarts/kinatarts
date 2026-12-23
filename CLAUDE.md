@@ -7,7 +7,7 @@ Kinata, artist (Live2D, maskot, ilustrasi), bukan programmer. Jelaskan setiap la
 - Konsep: **SORAOTO TOWN** (ソラオトタウン), kota kecil ilustrasi bergaya Jepang dengan 10 room. Nama room kreatif, label layanan selalu terlihat di bawahnya. Rincian di `BLUEPRINT.md`.
 - Tagline: "⁺ your cheerful artist friend | drawing with love & endless music"
 - Gaya bahasa: hangat, seperti ngobrol dengan teman artist, emoji sedikit. Sesekali >"<, T_T, U_U, 💜.
-- Bahasa publik: Inggris. Huruf Jepang hanya sebagai hiasan kecil, tidak untuk isi. Harga USD. VGen tidak disebut di web.
+- Bahasa publik: Inggris. Huruf Jepang hanya sebagai hiasan kecil, tidak untuk isi. Harga resmi dan pembayaran USD; mata uang lain hanya perkiraan ("≈") lewat pilihan di menu atas. VGen tidak disebut di web.
 - Warna dasar: langit #AFCBFF (gradasi #1F68D0 → #D6EEFB), Cloud White #F7F8FF, navy #2D3561 untuk teks dan garis, tombol utama coral #FF8A73 dengan teks navy, matcha #9CC26A untuk cangkir rating. Warna per room ada di `BLUEPRINT.md` bagian 6 dan di atas `site/soraoto.css`. Ceria dan beragam, tidak didominasi ungu.
 - Huruf: Dela Gothic One (judul), Zen Maru Gothic (isi), dari Google Fonts.
 - Elemen khas: garis navy 3px, sudut membulat, kertas bergaris dengan selotip, karya miring seperti polaroid, halftone tipis di judul kota, ♪ dan ✦ kecil. Tanpa ikon bintang di mana pun (rating memakai cangkir matcha).
@@ -32,6 +32,8 @@ Kinata, artist (Live2D, maskot, ilustrasi), bukan programmer. Jelaskan setiap la
 - Opening: `site/opening.js`, hanya di beranda, diingat lewat `localStorage` kunci `soraoto-opening-seen`. Music player dan estimator ada di `site/soraoto.js`; status musik diingat di kunci `soraoto-music`. Lagu diputar lewat Web Audio API (AudioBufferSourceNode, loop) dari `site/music/`, coba `.ogg` dulu lalu `.mp3`.
 - Web tayang: https://kinatarts.pages.dev (Cloudflare Pages, proyek `kinatarts`). Setiap push ke `main` langsung tayang, jadi push = publikasi dan perlu persetujuan pemilik. Halaman baru jangan diawali huruf "a" tanpa mengecek `site/_routes.json`.
 - Pratinjau: `pratinjau.ps1` (server PowerShell, http://localhost:8080), atau `.claude/launch.json` nama `pratinjau`. Git terpasang di `C:\Program Files\Git\cmd\git.exe`. Laptop belum punya Python, Node, ffmpeg.
+- Mata uang: pilihan `[data-currency]` di `bagian-bersama/header.html`, kode di akhir `site/soraoto.js`. Setiap teks `$N` di dalam `main` otomatis diberi "≈" (kecuali tombol bayar dan rincian tiket). Kurs dari open.er-api.com, diambil hanya kalau bukan USD, disimpan sehari (`soraoto-currency`, `soraoto-rates`); catatan dan tautan "Rates By Exchange Rate API" di footer wajib tetap ada. Gagal ambil kurs = kembali USD.
+- Peta kota: gambar tidak boleh memotong gedung (`--svg-top` dan `max-height` di `.map`, paling banyak 45 satuan atas dan 105 satuan bawah).
 - Harga ada di halaman room layanannya, `price-board.html`, kartu "Starting prices" di beranda, dan `site/harga.js` (estimator, juga berisi `time` dan `includes` untuk kartu tier). Ubah semuanya sekaligus. Sumber resmi: `bahan/DESKRIPSI & TOS/Price list and TOS.md`.
 
 ## Aturan

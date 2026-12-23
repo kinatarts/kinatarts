@@ -84,12 +84,13 @@ p{margin:0}
 
 /* ---------- peta kota ---------- */
 .map-wrap{position:relative;z-index:1;overflow:hidden;border-top:4px solid var(--ink);border-bottom:4px solid var(--ink)}
-.map{position:relative;width:100%;aspect-ratio:1440/900;max-height:calc(100vh - 40px);margin:0 auto;transition:transform .8s cubic-bezier(.6,0,.3,1),filter .8s ease}
-.map>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.map{position:relative;width:100%;aspect-ratio:1440/900;max-height:max(calc(100vh - 40px),52.0834cqw);--svg-top:max(-3.125cqw,calc(100% - 62.5cqw));margin:0 auto;transition:transform .8s cubic-bezier(.6,0,.3,1),filter .8s ease}
+/* Gambar peta 1440x900 tidak pernah dipotong di bagian gedung: paling banyak 45 satuan langit di atas dan 105 satuan jalan di bawah. */
+.map>svg{position:absolute;left:0;top:var(--svg-top);width:100%;height:auto;aspect-ratio:1440/900;display:block}
 .map.zooming{transform:scale(2.4);filter:brightness(1.12)}
 /* --x dan --y = titik tengah label di gambar peta 1440x900; ikut bergeser kalau gambar terpotong di layar pendek */
 .map-wrap{container-type:inline-size}
-.spot{position:absolute;left:calc(var(--x)/1440*100%);top:clamp(32px,calc(50% + (var(--y) - 450)/1440*100cqw),calc(100% - 32px));transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;padding:6px 14px 6px 9px;border-radius:999px;border:var(--line);background:var(--cloud);text-decoration:none;white-space:nowrap;min-height:44px;box-shadow:0 0 0 4px rgba(247,248,255,.55),0 0 18px rgba(188,162,229,.9);transition:transform .2s ease}
+.spot{position:absolute;left:calc(var(--x)/1440*100%);top:clamp(32px,calc(var(--svg-top) + var(--y)/1440*100cqw),calc(100% - 32px));transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;padding:6px 14px 6px 9px;border-radius:999px;border:var(--line);background:var(--cloud);text-decoration:none;white-space:nowrap;min-height:44px;box-shadow:0 0 0 4px rgba(247,248,255,.55),0 0 18px rgba(188,162,229,.9);transition:transform .2s ease}
 /* tablet: label pinggir digeser ke dalam supaya tidak terpotong */
 @media (max-width:1000px){
   .spot[href="/euphoria-studio"],.spot[href="/mascot-lab"]{--x:212!important}
@@ -459,3 +460,17 @@ body.admin{background:var(--sky-pale)}
 .adm-brief p{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--cloud);border-radius:12px;padding:10px 12px}
 .adm-note textarea{min-height:80px}
 .adm-empty{background:#fff;border:var(--line);border-radius:18px;padding:20px;text-align:center;font-weight:700}
+
+/* ---------- Pilihan mata uang ---------- */
+.cur{position:relative}
+.cur[hidden]{display:none}
+.cur-code{display:flex;align-items:center;min-height:44px;padding:7px 12px;font-weight:700;font-size:13px;border:2px solid var(--ink);border-radius:999px;background:var(--cloud)}
+.cur-code::after{content:"";margin-left:7px;border:4px solid transparent;border-top-color:var(--ink);border-bottom:0}
+.cur select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font:inherit;font-size:16px;cursor:pointer}
+.cur:focus-within .cur-code{outline:3px solid var(--coral);outline-offset:2px}
+@media (max-width:480px){.top-actions{gap:10px 8px}.top-actions .pill{padding-left:12px;padding-right:12px}}
+.cur small{position:absolute;top:100%;left:0;white-space:nowrap;font-size:11px;font-weight:700}
+.cur-x{font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:.82em;color:var(--ink-soft);font-style:normal;white-space:nowrap}
+#t-total .cur-x{display:block;margin-top:8px;font-size:18px;color:#CFE4FF}
+.cur-note{flex-basis:100%;margin:0;font-size:13px}
+.cur-note[hidden]{display:none}
