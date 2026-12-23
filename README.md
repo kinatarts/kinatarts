@@ -90,7 +90,7 @@ Kalau review di `data/reviews.json` berubah, jalankan `powershell -ExecutionPoli
 - Jumlah slot komisi (status sekarang "Commissions OPEN" tanpa angka slot)
 - Form review di web yang tersambung ke Sheet "Kinatarts Reviews" (perlu akun Cloudflare untuk Turnstile)
 - Form brief otomatis + dashboard order `/admin`: kode siap, aktif setelah web tayang di Cloudflare Pages (langkah "Dashboard order" di bawah). Sampai itu web memakai cara lama (Copy my brief + DM)
-- PayPal Smart Buttons: kode siap, menunggu Client ID dari akun PayPal Business (langkah di bawah)
+- PayPal Smart Buttons: Client ID app "Kinatarts" terpasang 2026-12-23, menunggu tes pembayaran sungguhan
 - Logo: diputuskan pemilik 2026-12-19 tetap memakai wordmark teks "Kinatarts", tidak perlu logo gambar
 
 ## Fitur yang sudah jalan (Tahap 4, putaran 1)
@@ -150,6 +150,7 @@ Setelah aktif: klien menekan "Send my brief", lalu brief masuk sebagai baris bar
 Kalau skrip diubah nanti: Deploy → Manage deployments → ikon pensil → Version: **New version** → Deploy (URL tetap sama).
 
 ## PayPal Smart Buttons
+**Terpasang 2026-12-23** dengan app Live "Kinatarts" di akun PayPal Business pemilik. Uang masuk ke akun itu. App `MyApp_Ko_fi` dan `MyApp_VGen_Co` di akun yang sama milik layanan lain, jangan dihapus. Kalau tombol resmi gagal dimuat, web otomatis kembali ke tombol PayPal klasik. Langkah di bawah hanya untuk mengganti akun.
 Kode sudah siap di `site/soraoto.js` (`PAYPAL_CLIENT_ID`). Selama masih kosong, web memakai tombol PayPal klasik. Untuk mengaktifkannya:
 1. Pastikan akun PayPal penerima sudah jadi akun **Business** (bisa di-upgrade gratis dari pengaturan akun PayPal).
 2. Buka https://developer.paypal.com, login dengan akun itu, lalu buka **Apps & Credentials**. Pilih tab **Live** (bukan Sandbox), lalu **Create App** (atau pakai "Default Application").

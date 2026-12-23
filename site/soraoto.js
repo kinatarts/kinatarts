@@ -242,13 +242,13 @@
   //   Terisi  -> tombol PayPal resmi (Smart Buttons) dengan pilihan kartu.
   //   Kosong  -> tombol PayPal klasik ke PAYPAL_EMAIL.
   var ORDER_ENDPOINT = '/api/order';
-  var PAYPAL_CLIENT_ID = '';
+  var PAYPAL_CLIENT_ID = 'BAARCi4jvRqI__uoAizNUY75wLSk9OU-4g648DatJc9r69INuAAhaCu9BNN8rLfjGYHP3X4rZ-PSIEnxFI';
   var PAYPAL_EMAIL = 'rusticsunsetstudio@gmail.com';
   var KOFI_URL = 'https://ko-fi.com/kinatarts/commissions'; // halaman komisi, bukan halaman donasi
   var brief = document.getElementById('brief');
   var pay = document.getElementById('pay');
   var order = { id: '', sent: false, failed: false, paid: false };
-  var smart = { actions: null, failed: false };
+  var smart = { actions: null, failed: false, approved: false };
   var byId = function (id) { return document.getElementById(id); };
   var amount = function () { return Number(byId('f-total').value) || 0; };
   var itemName = function () {
@@ -330,6 +330,7 @@
           return actions.order.create({ purchase_units: [unit], application_context: { shipping_preference: 'NO_SHIPPING' } });
         },
         onApprove: function (data, actions) {
+          smart.approved = true;
           return actions.order.capture().then(function (d) {
             order.paid = true;
             var done = byId('pay-done');
@@ -343,11 +344,22 @@
               }) }).catch(function () {});
             }
             syncPay();
+          }, function (e) {
+            // Kartu ditolak: klien boleh memilih cara bayar lain di jendela yang sama.
+            if (/INSTRUMENT_DECLINED/.test(String(e && e.message || e))) { smart.approved = false; return actions.restart(); }
+            throw e;
           });
         },
         onError: function () {
           var done = byId('pay-done');
           done.hidden = false;
+          // Gagal setelah klien menyetujui: uang mungkin sudah terkirim, jadi jangan tawarkan bayar lagi.
+          if (smart.approved) {
+            if (order.paid) return;
+            order.paid = true;
+            done.textContent = 'I couldn’t confirm your payment T_T Please don’t pay again yet! Check your PayPal activity, then DM me on X or Discord' + (order.id ? ' with your order ID (' + order.id + ')' : '') + ' and I’ll check it for you.';
+            return syncPay();
+          }
           done.textContent = 'PayPal had a little hiccup T_T You can try the classic PayPal link or Ko-fi below.';
           giveUp();
         }
