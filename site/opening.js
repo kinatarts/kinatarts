@@ -7,11 +7,11 @@
 
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var KEY = 'soraoto-opening-seen';
+  // Satu kalimat saja (masukan mentor 2026-12-23: intro terlalu lama). Boleh ditambah baris, tombolnya menyesuaikan.
   var lines = [
-    'Oh, hi! You made it all the way up here >"< Welcome to Soraoto Town!',
-    "I'm Kinata, your cheerful artist friend. I draw Live2D models, mascots and illustrations here, usually with music on and a cup of matcha 💜",
-    'Ten little places, one shared sky. Pick a sign and come wander around!'
+    "Hi, I'm Kinata! I draw Live2D models, mascots and illustrations. Pick a sign and come wander around 💜"
   ];
+  var last = lines.length - 1;
   var scene = box.querySelector('.op-scene');
   var layers = Array.prototype.slice.call(box.querySelectorAll('.op-layer'));
   var title = box.querySelector('.op-title');
@@ -51,15 +51,15 @@
 
   var showLine = function (i) {
     line = i; chars = 0;
-    countEl.textContent = (i + 1) + ' / 3';
+    countEl.textContent = lines.length > 1 ? (i + 1) + ' / ' + lines.length : '';
     clearInterval(typer);
-    if (calm) { chars = lines[i].length; lineEl.textContent = lines[i]; nextBtn.textContent = i < 2 ? 'Next' : "Let's go!"; return; }
+    if (calm) { chars = lines[i].length; lineEl.textContent = lines[i]; nextBtn.textContent = i < last ? 'Next' : "Let's go!"; return; }
     nextBtn.textContent = 'Skip text';
     typer = setInterval(function () {
       chars++;
       lineEl.textContent = lines[i].slice(0, chars);
-      if (chars >= lines[i].length) { clearInterval(typer); nextBtn.textContent = i < 2 ? 'Next' : "Let's go!"; }
-    }, 28);
+      if (chars >= lines[i].length) { clearInterval(typer); nextBtn.textContent = i < last ? 'Next' : "Let's go!"; }
+    }, 16);
   };
 
   var close = function () {
@@ -95,8 +95,8 @@
   nextBtn.addEventListener('click', function () {
     if (chars < lines[line].length) {
       clearInterval(typer); chars = lines[line].length; lineEl.textContent = lines[line];
-      nextBtn.textContent = line < 2 ? 'Next' : "Let's go!";
-    } else if (line < 2) {
+      nextBtn.textContent = line < last ? 'Next' : "Let's go!";
+    } else if (line < last) {
       showLine(line + 1);
     } else {
       close();
