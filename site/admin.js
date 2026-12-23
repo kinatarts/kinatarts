@@ -43,7 +43,7 @@
     fetch(API, { credentials: 'same-origin', headers: { 'Accept': 'application/json' } })
       .then(function (r) { return r.json().then(function (j) { return { status: r.status, j: j }; }, function () { return { status: r.status, j: null }; }); })
       .then(function (res) {
-        if (res.status === 401) return say('Please log in again: reload this page and enter the code Cloudflare sends to your email.', true);
+        if (res.status === 401) return say('Please log in again: reload this page and sign in with your Cloudflare account.', true);
         if (!res.j || !res.j.ok) return say('The order desk is not set up yet (database or login settings). See README: "Dashboard order".', true);
         state.orders = res.j.orders || [];
         $('adm-who').textContent = 'Logged in as ' + res.j.who;
