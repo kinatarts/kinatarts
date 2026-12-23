@@ -1,7 +1,8 @@
 // Penjaga halaman admin (Cloudflare Pages Function).
 // Tanpa login Cloudflare Access yang sah, /admin dan file-filenya dijawab halaman 404 biasa.
 // Selama Access belum dipasang (ACCESS_TEAM dkk. kosong), semua orang ditolak, termasuk pemilik.
-// Alamat yang melewati penjaga ini diatur di site/_routes.json.
+// Alamat yang melewati penjaga ini diatur di site/_routes.json: "/a*" (juga mencakup /api/*) dan "/%*",
+// supaya tulisan bersandi seperti /%61dmin ikut terjaga.
 import { verifyAccess } from '../lib/access.js';
 
 export async function onRequest({ request, env, next }) {
