@@ -244,7 +244,7 @@
   var ORDER_ENDPOINT = '';
   var PAYPAL_CLIENT_ID = '';
   var PAYPAL_EMAIL = 'rusticsunsetstudio@gmail.com';
-  var KOFI_URL = 'https://ko-fi.com/kinatarts';
+  var KOFI_URL = 'https://ko-fi.com/kinatarts/commissions'; // halaman komisi, bukan halaman donasi
   var brief = document.getElementById('brief');
   var pay = document.getElementById('pay');
   var order = { id: '', sent: false, failed: false, paid: false };

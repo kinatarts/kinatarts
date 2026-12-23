@@ -101,7 +101,7 @@ Kalau review di `data/reviews.json` berubah, jalankan `powershell -ExecutionPoli
 ## Pembayaran dan tautan sosial (Tahap 4, putaran 2)
 - **Tautan:** X https://x.com/kinatarts, Ko-fi https://ko-fi.com/kinatarts, Discord (DM) https://discord.com/users/1386375317530214510. Tampil di footer semua halaman (sumber `bagian-bersama/footer.html`, lalu `rakit.ps1`), Mikrokosmos Room, Yet To Come Station, dan kotak review di Spring Day Garden.
 - **Tombol PayPal (klasik):** di tiket "HOW PAYMENT WORKS" di Yet To Come Station. Membuka checkout PayPal di tab baru ke rusticsunsetstudio@gmail.com, USD, nominal dari estimator, nama pesanan dari pilihan estimator, dan kontak X/Discord klien di kolom "Contact". Email ini terlihat di kode web.
-- **Tombol Ko-fi:** membuka ko-fi.com/kinatarts. Ko-fi tidak bisa mengisi nominal sendiri, jadi ada pengingat "please type $X as the amount".
+- **Tombol Ko-fi:** membuka halaman komisi `ko-fi.com/kinatarts/commissions`. Klien memilih komisi yang cocok dengan tiketnya; kalau tidak ada yang cocok, diminta DM dulu. Link Ko-fi di footer tetap ke halaman profil.
 - **Kapan tombol aktif:** hanya setelah nama, email, kontak, cerita karakter terisi dan TOS dicentang. Kalau JavaScript mati, yang tampil hanya ajakan menghubungi lewat X atau Discord.
 - **Brief:** form belum punya layanan pengirim. Klien menekan "Copy my brief" lalu mengirim brief lewat DM X atau Discord setelah membayar. Cocokkan dengan kolom "Contact" di notifikasi PayPal.
 - Email PayPal dan alamat Ko-fi diubah di bagian atas blok "Pembayaran" di `site/soraoto.js` (`PAYPAL_EMAIL`, `KOFI_URL`).
